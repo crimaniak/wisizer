@@ -19,8 +19,7 @@
 	.output {background-color:#DAECDA;}
 	td {padding-left:3px;}
 	input {padding-left:3px;}
-	@media print {.button, .ubutton, #canvas, #canvasheader {display:none;} }
-	.ubutton {font-size:75%;border:1px solid #999;}
+	@media print {.button, #canvas, #canvasheader {display:none;} }
 	</style>
   <meta name="robots" content="index,follow">
 <link rel="stylesheet" type="text/css" href="./assets/local.css">
@@ -54,8 +53,9 @@
     <td>Measure in<select onchange="KeyChange()" class="input" name="convert">
         <option selected="">mm </option><option>inches </option></select> </td>
   <td>design for <select onchange="Calculate()" class="input" name="design">
-  <option selected="">Whistle </option><option>Flute </option></select> </td>  
-	<td>in the key of 
+  <option selected="">Whistle </option><option>Flute </option></select> </td>
+  <td>A freq <input name="calib" value="440" size="4" onchange="KeyChange(document.forms.fluteForm.key.selectedIndex)" class="input"></td>
+	<td>in the key of
 	<select onchange="KeyChange(this.selectedIndex)" class="input" name="key">
         <option selected="">select</option><option>G&nbsp;</option><option>F#&nbsp;</option><option>F&nbsp;</option><option>E&nbsp;</option><option>D#&nbsp;
         </option><option>D&nbsp;</option><option>C#&nbsp;</option><option>C&nbsp;</option><option>B&nbsp;</option><option>Bb&nbsp;</option><option>A&nbsp;
@@ -101,120 +101,89 @@
     <td width="15%">hole diameter</td>
     <td width="15%">from end</td>
     <td width="15%" colspan="2">finger spacing</td>
-    <td width="5%">cutoff*f</td></tr>
+    <td width="7%">cutoff*f</td></tr>
 
   
   <tr>
     <td>L1&nbsp;</td>
-    <td><input name="freq1" value="" size="4" onchange="Calculate()" class="input">
+    <td><input name="freq1" type="number" value="" size="4" min="50" max="3000" step="0.5" onchange="Calculate()" class="input">
 			<input name="note1" size="1" class="output">
-			<input name="centsdiff1" size="1" class="output">
-    	<input type="button" value="+" onclick="javascript:this.form.freq1.value=RaiseFreq(this.form.freq1.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.freq1.value=LowerFreq(this.form.freq1.value);Calculate()" class="ubutton"></td>
-    <td><input name="diam1" value="" size="3" onchange="Calculate()" class="input">   	
-    	<input type="button" value="+" onclick="javascript:this.form.diam1.value=IncrDiam(this.form.diam1.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.diam1.value=DecrDiam(this.form.diam1.value);Calculate()" class="ubutton"></td>
+			<input name="centsdiff1" size="1" class="output"></td>
+    <td><input name="diam1" type="number" value="" size="3" min="0" max="25" step="0.1" onchange="Calculate()" class="input">   	</td>
     <td><input name="result1" size="6" class="output"></td>
     <td style="font-size:x-small">L1-2&nbsp;</td>
     <td><input name="spacing1" size="4" class="output"></td>
-    <td><input name="cutoff1" size="1" class="output"></td></tr>
+    <td><input name="cutoff1" size="2" class="output"></td></tr>
   <tr>
     <td>LTh&nbsp;</td>
-     <td><input name="freq2" value="" size="4" onchange="Calculate()" class="input">
+     <td><input name="freq2" type="number" value="" size="4" min="50" max="3000" step="0.5" onchange="Calculate()" class="input">
 			<input name="note2" size="1" class="output">
-			<input name="centsdiff2" size="1" class="output">
-    	<input type="button" value="+" onclick="javascript:this.form.freq2.value=RaiseFreq(this.form.freq2.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.freq2.value=LowerFreq(this.form.freq2.value);Calculate()" class="ubutton"></td>
-    <td><input name="diam2" value="" size="3" onchange="Calculate()" class="input">
-    	<input type="button" value="+" onclick="javascript:this.form.diam2.value=IncrDiam(this.form.diam2.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.diam2.value=DecrDiam(this.form.diam2.value);Calculate()" class="ubutton"></td>
+			<input name="centsdiff2" size="1" class="output"></td>
+    <td><input name="diam2" type="number" value="" size="3" min="0" max="25" step="0.1" onchange="Calculate()" class="input"></td>
     <td><input name="result2" size="6" class="output"></td>
     <td width="5%" style="font-size:x-small">L1-T&nbsp;</td>
     <td width="5%"><input name="spacing2" size="4" class="output"></td>
-    <td><input name="cutoff2" size="1" class="output"></td></tr>
+    <td><input name="cutoff2" size="2" class="output"></td></tr>
   <tr>
     <td>L2&nbsp;</td>
-    <td><input name="freq3" value="" size="4" onchange="Calculate()" class="input">
+    <td><input name="freq3" type="number" value="" size="4" min="50" max="3000" step="0.5" onchange="Calculate()" class="input">
 			<input name="note3" size="1" class="output">
-			<input name="centsdiff3" size="1" class="output">
-    	<input type="button" value="+" onclick="javascript:this.form.freq3.value=RaiseFreq(this.form.freq3.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.freq3.value=LowerFreq(this.form.freq3.value);Calculate()" class="ubutton"></td>
-    <td><input name="diam3" value="" size="3" onchange="Calculate()" class="input">
-    	<input type="button" value="+" onclick="javascript:this.form.diam3.value=IncrDiam(this.form.diam3.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.diam3.value=DecrDiam(this.form.diam3.value);Calculate()" class="ubutton"></td>
+			<input name="centsdiff3" size="1" class="output"></td>
+    <td><input name="diam3" type="number" value="" size="3" min="0" max="25" step="0.1" onchange="Calculate()" class="input"></td>
     <td><input name="result3" size="6" class="output"></td>
     <td style="font-size:x-small">L2-3&nbsp;</td>
     <td width="15%"><input name="spacing3" size="4" class="output"></td>
-    <td><input name="cutoff3" size="1" class="output"></td></tr>
+    <td><input name="cutoff3" size="2" class="output"></td></tr>
   <tr>
     <td>L3&nbsp;</td>
-    <td><input name="freq4" value="" size="4" onchange="Calculate()" class="input">
+    <td><input name="freq4" type="number" value="" size="4" min="50" max="3000" step="0.5" onchange="Calculate()" class="input">
 			<input name="note4" size="1" class="output">
-			<input name="centsdiff4" size="1" class="output">
-    	<input type="button" value="+" onclick="javascript:this.form.freq4.value=RaiseFreq(this.form.freq4.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.freq4.value=LowerFreq(this.form.freq4.value);Calculate()" class="ubutton"></td>
-    <td><input name="diam4" value="" size="3" onchange="Calculate()" class="input">
-    	<input type="button" value="+" onclick="javascript:this.form.diam4.value=IncrDiam(this.form.diam4.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.diam4.value=DecrDiam(this.form.diam4.value);Calculate()" class="ubutton"></td>
+			<input name="centsdiff4" size="1" class="output"></td>
+    <td><input name="diam4" type="number" value="" size="3" min="0" max="25" step="0.1" onchange="Calculate()" class="input"></td>
     <td><input name="result4" size="6" class="output"></td>
     <td style="font-size:x-small">L1-3&nbsp;</td>
     <td><input name="spacing4" size="4" class="output"></td>
-    <td><input name="cutoff4" size="1" class="output"></td></tr>
+    <td><input name="cutoff4" size="2" class="output"></td></tr>
   <tr>
     <td>R1&nbsp;</td>
-    <td><input name="freq5" value="" size="4" onchange="Calculate()" class="input">
+    <td><input name="freq5" type="number" value="" size="4" min="50" max="3000" step="0.5" onchange="Calculate()" class="input">
 			<input name="note5" size="1" class="output">
-			<input name="centsdiff5" size="1" class="output">
-    	<input type="button" value="+" onclick="javascript:this.form.freq5.value=RaiseFreq(this.form.freq5.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.freq5.value=LowerFreq(this.form.freq5.value);Calculate()" class="ubutton"></td>
-		<td><input name="diam5" value="" size="3" onchange="Calculate()" class="input">
-    	<input type="button" value="+" onclick="javascript:this.form.diam5.value=IncrDiam(this.form.diam5.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.diam5.value=DecrDiam(this.form.diam5.value);Calculate()" class="ubutton"></td>
+			<input name="centsdiff5" size="1" class="output"></td>
+		<td><input name="diam5" type="number" value="" size="3" min="0" max="25" step="0.1" onchange="Calculate()" class="input"></td>
     <td><input name="result5" size="6" class="output"></td>
     <td style="font-size:x-small">R1-2&nbsp;</td>
     <td><input name="spacing5" size="4" class="output"></td>
-    <td><input name="cutoff5" size="1" class="output"></td></tr>
+    <td><input name="cutoff5" size="2" class="output"></td></tr>
   <tr>
     <td>R2&nbsp;</td>
-    <td><input name="freq6" value="" size="4" onchange="Calculate()" class="input">
+    <td><input name="freq6" type="number" value="" size="4" min="50" max="3000" step="0.5" onchange="Calculate()" class="input">
     	<input name="note6" size="1" class="output">
-    	<input name="centsdiff6" size="1" class="output">
-    	<input type="button" value="+" onclick="javascript:this.form.freq6.value=RaiseFreq(this.form.freq6.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.freq6.value=LowerFreq(this.form.freq6.value);Calculate()" class="ubutton"></td>
-    <td><input name="diam6" value="" size="3" onchange="Calculate()" class="input">
-    	<input type="button" value="+" onclick="javascript:this.form.diam6.value=IncrDiam(this.form.diam6.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.diam6.value=DecrDiam(this.form.diam6.value);Calculate()" class="ubutton"></td>
+    	<input name="centsdiff6" size="1" class="output"></td>
+    <td><input name="diam6" type="number" value="" size="3" min="0" max="25" step="0.1" onchange="Calculate()" class="input"></td>
     <td><input name="result6" size="6" class="output"></td>
     <td style="font-size:x-small">R2-3&nbsp;</td>
     <td><input name="spacing6" size="4" class="output"></td>
-    <td><input name="cutoff6" size="1" class="output"></td></tr>
+    <td><input name="cutoff6" size="2" class="output"></td></tr>
   <tr>
     <td>R3&nbsp;</td>
-    <td><input name="freq7" value="" size="4" onchange="Calculate()" class="input">
+    <td><input name="freq7" type="number" value="" size="4" min="50" max="3000" step="0.5" onchange="Calculate()" class="input">
 			<input name="note7" size="1" class="output">
-			<input name="centsdiff7" size="1" class="output">
-    	<input type="button" value="+" onclick="javascript:this.form.freq7.value=RaiseFreq(this.form.freq7.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.freq7.value=LowerFreq(this.form.freq7.value);Calculate()" class="ubutton"></td>
-    <td><input name="diam7" value="" size="3" onchange="Calculate()" class="input">
-    	<input type="button" value="+" onclick="javascript:this.form.diam7.value=IncrDiam(this.form.diam7.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.diam7.value=DecrDiam(this.form.diam7.value);Calculate()" class="ubutton"></td>
+			<input name="centsdiff7" size="1" class="output"></td>
+    <td><input name="diam7" type="number" value="" size="3" min="0" max="25" step="0.1" onchange="Calculate()" class="input"></td>
     <td><input name="result7" size="6" class="output"></td>
     <td style="font-size:x-small">R1-3&nbsp;</td>
     <td><input name="spacing7" size="4" class="output"></td>
-    <td><input name="cutoff7" size="1" class="output"></td></tr>
+    <td><input name="cutoff7" size="2" class="output"></td></tr>
 	<tr>  	
     <td>End&nbsp;</td>
-    <td><input name="freqEnd" value="" size="4" onchange="Calculate()" class="input">
+    <td><input name="freqEnd" type="number" value="" size="4" min="50" max="3000" step="0.5" onchange="Calculate()" class="input">
     	<input name="noteEnd" size="1" class="output">
-    	<input name="centsdiffEnd" size="1" class="output">
-  	  <input type="button" value="+" onclick="javascript:this.form.freqEnd.value=RaiseFreq(this.form.freqEnd.value);Calculate()" class="ubutton">
-			<input type="button" value="-" onclick="javascript:this.form.freqEnd.value=LowerFreq(this.form.freqEnd.value);Calculate()" class="ubutton"></td>
+    	<input name="centsdiffEnd" size="1" class="output"></td>
     <td colspan="5"><input size="3" name="bore" class="output"> bore (cylindrical)
     	</td></tr>
   <tr>
   	<td></td>
-  <td style="font-size:90%">calib: A=<input name="calib" value="440" size="4" onchange="KeyChange(document.forms.fluteForm.key.selectedIndex)" class="input">
-   &nbsp;endeff: <input name="endEfFactor" value="0.5" size="1" onchange="Calculate()" class="input"></td>
+  <td style="font-size:90%">endeff: <input name="endEfFactor" value="0.5" size="1" onchange="Calculate()" class="input"></td>
    <td style="font-size:90%">temp: <input name="tempC" value="25" size="1" onchange="Temp(this.value)" class="input">°C
    = <input name="tempF" value="77" size="1" onchange="Temp((this.value-32)*5/9)" class="input">°F</td>
   <td colspan="4" style="font-size:90%">slide: ± <input name="slideCents" value="50" size="2" class="input" onchange="Slide()">cents
@@ -232,10 +201,8 @@
 <p></p>
 <p class="vspace"><br style="clear:both;">
 <br><br style="clear:both;">
-</p><div class="noprint"> 
-<h4>Download</h4>
-<ul><li><strong>Download calculator</strong> for off-line installation: <a class="urllink" href="https://music.bracker.uk/pub/uploads/Workshop/Whistle-Calculator-7H.zip" rel="nofollow" target="_blank">Whistle-Calculator-7H.zip </a><br>Unpack included html and js files into same folder and open html in browser.
-</li></ul><h4>Legend</h4>
+</p><div class="noprint">
+<h4>Legend</h4>
 <dl><dt> tube OD </dt><dd> outer diameter of tube
 </dd><dt> wall </dt><dd> thickness of tube wall
 </dd><dt> bore </dt><dd> inner diameter of tube, outer diameter  less 2x wall thickness

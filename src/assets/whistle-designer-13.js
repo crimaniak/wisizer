@@ -228,23 +228,6 @@ function KeyChange(key) {
 	Calculate();
 }
 
-function IncrDiam(d) {
-    let y = 0.1;
-    if (form.convert.selectedIndex == 1)
-        y = 0.01;
-    return roundTo(1 * d + y, 2);
-}
-
-function DecrDiam(d) {
-    let y = 0.25;
-    if (form.convert.selectedIndex == 1)
-         y = 0.01;
-    return roundTo(d - y, 3);
-}
-
-function RaiseFreq(f) { return Calculator.raiseFreq(f); }
-function LowerFreq(f) { return Calculator.lowerFreq(f); }
-
 function Temp(t) {
 	form.tempC.value = t;
 	form.tempF.value = t * 9 / 5 - (-1) * 32;
