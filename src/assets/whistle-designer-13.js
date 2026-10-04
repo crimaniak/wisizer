@@ -278,6 +278,7 @@ function drawHoleLabels(jg, xf, df, gy, gz) {
 }
 
 function DrawWhistle() {
+	if (!isFinite(calc.Xend) || calc.Xend <= 0 || !isFinite(calc.Xf[1])) return;
 	const jg = new jsGraphics("canvas");
 	const win = window.innerWidth;
 	let sc;
