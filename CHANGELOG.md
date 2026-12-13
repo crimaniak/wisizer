@@ -1,5 +1,11 @@
 # Changelog
 
+## Refactoring, phase 4 (units and presets)
+
+- New `units.js`: `UnitSystem` (`METRIC`, `IMPERIAL`) with `toMm`, `fromMm`, `round`, `roundValue`, `format` replaces the `{K, R, U}` triple and `roundUnit(x, K, R) + U`; `Temperature.celsiusToFahrenheit` replaces `t * 9 / 5 - (-1) * 32`
+- New `presets.js`: tube tables per unit system, key → tube size lookup, and `SizingRule` (`TUBE_SIZING`, `KEY_SIZING`); `HoleInit` and `TubeChange` now share `applySizing` and differ only in the rule
+- Rounding fix: default sizes are rounded from the exact bore × ratio; the old key-change formula lost exact ties to floating-point error (key 1 in inches: hole 3 0.375" × 0.46 = 0.1725" gave 0.172", now 0.173"). Golden fixtures change for those 3 scenarios only
+
 ## Refactoring, phase 3 (music.js)
 
 - `calculator.js` replaced by `music.js`: `Music.midiToFreq` (now the exact `calib * 2 ** (n / 12)`), `centsOffset` (number) + `formatSigned` (text) instead of the mixed-type `centsDiff`, `normalizeOctave` + `noteName` instead of `freq2Note`

@@ -1,11 +1,5 @@
 //whistle-designer-13.js
 
-// Default hole proportions (diameter / bore)
-const DEFAULT_HOLE_DIAMETERS = [0, 0.39, 0.36, 0.46, 0.43, 0.36, 0.57, 0.54];
-const DEFAULT_EMBOUCHURE_PROPS = { wallFrac: 0.16, lenFrac: 0.31, widFrac: 0.62 };
-const TUBE_CHANGE_HOLE_DIAMETERS = [0, 0.39, 0.39, 0.46, 0.43, 0.36, 0.57, 0.50];
-const TUBE_CHANGE_EMBOUCHURE_PROPS = { lenFrac: 0.32, widFrac: 0.57 };
-
 // Key/midi
 const MIDI_KEY_BASE = 68;             // First key option (F#5)
 
@@ -17,58 +11,39 @@ const LOW_FREQ_THRESHOLD = 425;
 const MAX_CANVAS_WIDTH = 1120;
 const RESPONSIVE_SCALE_FACTOR = 0.92;
 
-// Unit conversion
-const MM_PER_INCH = 25.4;
-
 const HOLE_LABELS = ['T1', 'Th', 'T2', 'T3', 'B1', 'B2', 'B3'];
-
-// key select index ranges [first, last, tube size index]
-const KEY_INDEX_RANGES = [
-	[0,1,0], [2,3,1], [4,5,2], [6,7,3], [8,9,4],
-	[10,11,6], [12,13,8], [14,16,9], [17,19,10],
-	[20,21,11], [22,25,12], [26,28,13], [29,32,14]
-];
 
 function roundTo(value, precision) {
 	const p = Math.pow(10, precision);
 	return Math.round(value * p) / p;
 }
 
-function roundUnit(value, K, R) { return Math.round(R / K * value) / R; }
-
+// unit system selected on the page
 function getUnitSystem() {
-	if (form.convert.selectedIndex == 0)
-		return { K: 1, R: 10, U: '', unitLabel: 'mm' };
-	return { K: MM_PER_INCH, R: 1000, U: '"', unitLabel: '"' };
-}
-
-// tube size index for a key select index
-function getKeyIndex(key) {
-	const range = KEY_INDEX_RANGES.find(([first, last]) => key >= first && key <= last);
-	return range ? range[2] : 0;
+	return UnitSystem.ALL[form.convert.selectedIndex];
 }
 
 // Field name of hole i (0-based) in a per-hole column: holeField('diam', 0) is 'diam1'
 function holeField(prefix, i) { return prefix + (i + 1); }
 
-// Reads the form into a WhistleDesign; lengths are converted to mm with K.
+// Reads the form into a WhistleDesign; lengths are converted to mm.
 // A hole whose frequency is 0 (or empty) is treated as closed.
-function readDesign(form, K) {
+function readDesign(form, unit) {
+	const mm = (field) => unit.toMm(form[field].value);
 	const holes = Array.from({ length: holeCount }, (_, i) => {
 		const frequency = Number(form[holeField('freq', i)].value);
-		const diameter = frequency == 0 ? 0 : K * form[holeField('diam', i)].value;
+		const diameter = frequency == 0 ? 0 : mm(holeField('diam', i));
 		return new Hole(diameter, frequency);
 	});
 	return new WhistleDesign({
-		tube: new Tube(K * form.OuterDiam.value, K * form.wall.value),
+		tube: new Tube(mm('OuterDiam'), mm('wall')),
 		holes,
-		embouchure: Embouchure.forDesign(form.design.selectedIndex,
-			K * form.diamEmb1.value, K * form.diamEmb2.value, K * form.embWall.value),
+		embouchure: Embouchure.forDesign(form.design.selectedIndex, mm('diamEmb1'), mm('diamEmb2'), mm('embWall')),
 		endFrequency: Number(form.freqEnd.value),
 		calibration: Number(form.calib.value),
 		temperature: Number(form.tempC.value),
 		endEffectFactor: Number(form.endEfFactor.value),
-		tipLength: K * form.tipLength.value,
+		tipLength: mm('tipLength'),
 	});
 }
 
@@ -80,18 +55,18 @@ function writeCentsdiff(form, design) {
 	form.centsdiffEnd.value = formatCents(design.endFrequency, design.calibration);
 }
 
-function writeDiameters(form, design, K, R) {
-	form.diamEmb1.value = roundUnit(design.embouchure.length, K, R);
-	form.diamEmb2.value = roundUnit(design.embouchure.width, K, R);
-	design.holes.forEach((hole, i) => form[holeField('diam', i)].value = roundUnit(hole.diameter, K, R));
+function writeDiameters(form, design, unit) {
+	form.diamEmb1.value = unit.round(design.embouchure.length);
+	form.diamEmb2.value = unit.round(design.embouchure.width);
+	design.holes.forEach((hole, i) => form[holeField('diam', i)].value = unit.round(hole.diameter));
 }
 
-function writeResults(form, design, result, K, R, U) {
-	form.tipLength.value = roundUnit(design.tipLength, K, R);
-	form.resultLength.value = (parseFloat(design.tipLength / K) + roundUnit(result.embouchureFromEnd, K, R)) + U;
-	form.resultEmb.value = roundUnit(result.embouchureFromEnd, K, R) + U;
+function writeResults(form, design, result, unit) {
+	form.tipLength.value = unit.round(design.tipLength);
+	form.resultLength.value = (unit.fromMm(design.tipLength) + unit.round(result.embouchureFromEnd)) + unit.suffix;
+	form.resultEmb.value = unit.format(result.embouchureFromEnd);
 	design.holes.forEach((hole, i) =>
-		form[holeField('result', i)].value = hole.isOpen ? roundUnit(result.distanceFromEnd(i), K, R) + U : 0);
+		form[holeField('result', i)].value = hole.isOpen ? unit.format(result.distanceFromEnd(i)) : 0);
 }
 
 function writeCutoffs(form, design, result) {
@@ -99,15 +74,15 @@ function writeCutoffs(form, design, result) {
 		form[holeField('cutoff', i)].value = hole.isOpen ? roundTo(10 * result.cutoffs[i], 1) : 0);
 }
 
-function writeSpacings(form, design, result, K, R, U) {
+function writeSpacings(form, design, result, unit) {
 	const x = result.holePositions;
-	form.spacing1.value = roundUnit(x[2] - x[0], K, R) + U;
-	form.spacing2.value = design.holes[1].isOpen ? roundUnit(x[1] - x[0], K, R) + U : 0;
-	form.spacing3.value = roundUnit(x[3] - x[2], K, R) + U;
-	form.spacing4.value = roundUnit(x[3] - x[0], K, R) + U;
-	form.spacing5.value = roundUnit(x[5] - x[4], K, R) + U;
-	form.spacing6.value = roundUnit(x[6] - x[5], K, R) + U;
-	form.spacing7.value = roundUnit(x[6] - x[4], K, R) + U;
+	form.spacing1.value = unit.format(x[2] - x[0]);
+	form.spacing2.value = design.holes[1].isOpen ? unit.format(x[1] - x[0]) : 0;
+	form.spacing3.value = unit.format(x[3] - x[2]);
+	form.spacing4.value = unit.format(x[3] - x[0]);
+	form.spacing5.value = unit.format(x[5] - x[4]);
+	form.spacing6.value = unit.format(x[6] - x[5]);
+	form.spacing7.value = unit.format(x[6] - x[4]);
 }
 
 function writeNotes(form, design) {
@@ -139,46 +114,30 @@ let design;   // last design read from the form
 let result;   // its calculation result
 window.addEventListener('DOMContentLoaded', HoleInit);
 
-//setting initial hole diameters relative to bore size
-//called by changes in OD and wall
+// writes default embouchure and hole sizes for the form's tube
+function applySizing(rule, unit) {
+	const tube = new Tube(unit.toMm(form.OuterDiam.value), unit.toMm(form.wall.value));
+	const sizes = rule.apply(tube, unit);
+	form.embWall.value = sizes.embouchureWall;
+	form.diamEmb1.value = sizes.embouchureLength;
+	form.diamEmb2.value = sizes.embouchureWidth;
+	sizes.holeDiameters.forEach((d, i) => form[holeField('diam', i)].value = d);
+}
+
+// tube OD or wall changed: size embouchure and holes from the new bore
 function HoleInit() {
 	form = document.forms.fluteForm;
-	const { K, R } = getUnitSystem();
-	const bore = new Tube(K * form.OuterDiam.value, K * form.wall.value).bore();
-	// metric: embouchure to 0.1 mm, holes to 0.5 mm; imperial: both to 0.001"
-	const roundEmbouchure = (mm) => K == 1 ? roundTo(mm, 1) : roundUnit(mm, K, R);
-	const roundHole = (mm) => K == 1 ? Math.round(2 * mm) / 2 : roundUnit(mm, K, R);
-	form.embWall.value = roundEmbouchure(bore * DEFAULT_EMBOUCHURE_PROPS.wallFrac);
-	form.diamEmb1.value = roundEmbouchure(bore * DEFAULT_EMBOUCHURE_PROPS.lenFrac);
-	form.diamEmb2.value = roundEmbouchure(bore * DEFAULT_EMBOUCHURE_PROPS.widFrac);
-	for (let i = 1; i <= holeCount; i++)
-		form['diam' + i].value = roundHole(bore * DEFAULT_HOLE_DIAMETERS[i]);
+	applySizing(Presets.TUBE_SIZING, getUnitSystem());
 	Calculate();
 }
 
-// setting tube diameter and wall thickness according to change in key
+// key changed: pick the tube for the key, then size embouchure and holes
 function TubeChange(key) {
-	const { K, R } = getUnitSystem();
-	const index = getKeyIndex(key);
-	let OD, WL;
-	if (K == 1)
-		OD = [12, 13, 14, 15, 16, 16.6, 18, 19, 20, 22.2, 25.4, 28, 30, 32, 35];
-	else
-		OD = [15/32, 1/2, 9/16, 19/32, 5/8, 21/32, 11/16, 3/4, 13/16, 7/8, 1, 9/8, 5/4, 11/8, 3/2];
-	WL = [1, 1, 1, 1, 1, 1.2, 1.2, 1.2, 1.2, 1.2, 1.2, 1, 1, 1.2, 1.2];
-	form.OuterDiam.value = Math.round(R * OD[index]) / R;
-	if (K == 1)
-		form.wall.value = Math.round(R / K * WL[index]) / R;
-	else
-		form.wall.value = Math.round(R * 3 / 64) / R;
-
-	const tube = new Tube(K * form.OuterDiam.value, K * form.wall.value);
-	const bore = tube.bore();
-	form.embWall.value = roundUnit(2 * tube.wall, K, R);
-	form.diamEmb1.value = Math.round(R / K * bore * TUBE_CHANGE_EMBOUCHURE_PROPS.lenFrac) / R;
-	form.diamEmb2.value = Math.round(R / K * bore * TUBE_CHANGE_EMBOUCHURE_PROPS.widFrac) / R;
-	for (let i = 1; i <= holeCount; i++)
-		form['diam' + i].value = Math.round(R / K * bore * TUBE_CHANGE_HOLE_DIAMETERS[i]) / R;
+	const unit = getUnitSystem();
+	const tube = Presets.tubeForKey(key, unit);
+	form.OuterDiam.value = tube.outDiameter;
+	form.wall.value = tube.wall;
+	applySizing(Presets.KEY_SIZING, unit);
 }
 
 // sets input frequencies according to key and intonation chosen
@@ -201,7 +160,7 @@ function KeyChange(key) {
 
 function Temp(t) {
 	form.tempC.value = t;
-	form.tempF.value = t * 9 / 5 - (-1) * 32;
+	form.tempF.value = Temperature.celsiusToFahrenheit(t);
 	Calculate();
 }
 
@@ -211,32 +170,32 @@ function Slide() {
 	const fEnd = design.endFrequency;
 	const f = fEnd * Math.pow(2, cents / 1200);
 	const slide = result.halfWavelength(fEnd) - result.halfWavelength(f);
-	const { K, R, unitLabel } = getUnitSystem();
-	form.slideLength.value = roundUnit(slide, K, R) + unitLabel;
+	const unit = getUnitSystem();
+	form.slideLength.value = unit.round(slide) + unit.label;
 }
 
 function Calculate() {
 	form = document.forms.fluteForm;
-	const { K, R, U } = getUnitSystem();
+	const unit = getUnitSystem();
 
-	design = readDesign(form, K);
+	design = readDesign(form, unit);
 	result = WhistleModel.calculate(design);
 
 	DrawWhistle();
 
 	// write results to form
 	writeCentsdiff(form, design);
-	writeDiameters(form, design, K, R);
-	writeResults(form, design, result, K, R, U);
+	writeDiameters(form, design, unit);
+	writeResults(form, design, result, unit);
 	writeCutoffs(form, design, result);
-	writeSpacings(form, design, result, K, R, U);
+	writeSpacings(form, design, result, unit);
 	writeNotes(form, design);
 	Slide();
 	const bore = design.bore;
 	const optimumBore = WhistleModel.optimumBore(design.endFrequency);
-	form.bore.value = roundUnit(bore, K, R) + U;
-	form.bore2.value = roundUnit(bore, K, R) + U;
-	form.optimumBore.value = roundUnit(optimumBore, K, R) + U;
+	form.bore.value = unit.format(bore);
+	form.bore2.value = unit.format(bore);
+	form.optimumBore.value = unit.format(optimumBore);
 	form.diff2OptBore.value = roundTo((bore / optimumBore - 1) * 100, 1);
 
 	updateHeaders(form, design);
