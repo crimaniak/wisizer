@@ -1,6 +1,6 @@
 const { test, describe } = require('node:test');
 const assert = require('node:assert');
-const { Tube } = require('../src/assets/calculator.js');
+const { Tube } = require('../src/assets/acoustics.js');
 
 describe('Tube', () => {
 	test('stores outDiameter and wall on construction', () => {

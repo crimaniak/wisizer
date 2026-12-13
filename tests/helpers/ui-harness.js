@@ -10,7 +10,13 @@ const path = require('node:path');
 const vm = require('node:vm');
 
 const SRC = path.join(__dirname, '..', '..', 'src');
-const SCRIPTS = ['assets/calculator.js', 'assets/whistle-designer-13.js'];
+// Our own scripts, in the order index.html loads them; the third-party
+// graphics and skin scripts are replaced by stubs.
+const THIRD_PARTY = ['assets/wz_jsgraphics.js', 'assets/skin.js'];
+const SCRIPTS = [...fs.readFileSync(path.join(SRC, 'index.html'), 'utf8')
+	.matchAll(/<script[^>]*\ssrc="\.\/([^"]+)"/g)]
+	.map((m) => m[1])
+	.filter((src) => !THIRD_PARTY.includes(src));
 
 const NUMBER_RE = /^-?(\d+(\.\d+)?|\.\d+)([eE][-+]?\d+)?$/;
 
@@ -127,4 +133,4 @@ function createPage({ innerWidth = 1280 } = {}) {
 	return page;
 }
 
-module.exports = { createPage, buildForm };
+module.exports = { createPage, buildForm, SCRIPTS };

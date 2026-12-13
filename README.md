@@ -18,14 +18,17 @@ A browser-based tool for calculating hole positions on whistles and flutes, base
 src/
   index.html              Main page
   assets/
-    calculator.js         Pure calculation class (no DOM)
+    acoustics.js          Acoustic model: Tube, Hole, Embouchure, WhistleDesign,
+                          WhistleModel.calculate() -> AcousticResult (no DOM)
+    calculator.js         Pitch utilities: note frequencies, cents, note names
     whistle-designer-13.js DOM interaction and UI logic
     skin.js               Graphics library (jsGraphics)
     wz_jsgraphics.js      Graphics library (jsGraphics)
     common_tubing.json    Tubing materials data
     tube_sizes.json       Standard tube sizes data
 tests/
-  calculator.test.js      Unit tests for Calculator
+  acoustics.test.js       Unit tests for the acoustic model
+  calculator.test.js      Unit tests for the pitch utilities
   tube.test.js            Unit tests for Tube
   golden.test.js          Golden (characterization) tests: calculation + page
   ui.test.js              Behaviour tests for the page script (fake DOM)
@@ -50,8 +53,9 @@ fake form built from `index.html`, and compare every visible field, header and
 drawing call with `tests/fixtures/`. They must pass unchanged while refactoring;
 when a change in behaviour is intended, regenerate and review the fixture diff.
 
-The `Calculator` class in `src/assets/calculator.js` is DOM-free: inputs are set
-via setters, results read via getters, making it fully testable in Node.
+The acoustic model in `src/assets/acoustics.js` is DOM-free: build an immutable
+`WhistleDesign` (numbers only, lengths in mm, holes indexed 0..6 from the top)
+and `WhistleModel.calculate(design)` returns an immutable `AcousticResult`.
 
 ## Usage
 

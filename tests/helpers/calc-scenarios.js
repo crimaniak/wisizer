@@ -1,7 +1,8 @@
 // calc-scenarios.js - Calculator inputs for the calculation golden test, and
 // a function that collects every computed value of one calculation.
 
-const { Tube, Calculator } = require('../../src/assets/calculator.js');
+const { Calculator } = require('../../src/assets/calculator.js');
+const { Tube, Hole, Embouchure, WhistleDesign, WhistleModel } = require('../../src/assets/acoustics.js');
 
 const ET_OFFSETS = [11, 10, 9, 7, 5, 4, 2, 0];
 const JUST_RATIOS = [15 / 8, 16 / 9, 5 / 3, 3 / 2, 4 / 3, 5 / 4, 9 / 8, 1];
@@ -39,30 +40,33 @@ const scenarios = [
 	['form-like string inputs', { calib: '440', eef: '0.5', temp: '25', scale: etScale(60).map((f) => String(Math.round(f * 10) / 10)) }],
 ].map(([name, overrides]) => ({ name, input: { ...base, ...overrides } }));
 
+// Builds the design as the page does: form text is parsed to numbers first.
+function designOf(input) {
+	const scale = input.scale.map(Number);
+	return new WhistleDesign({
+		tube: new Tube(input.OD, input.wall),
+		holes: input.holes.map((d, i) => new Hole(d, scale[i])),
+		embouchure: Embouchure.forDesign(input.design, ...input.emb, input.embWall),
+		endFrequency: scale[7],
+		calibration: Number(input.calib),
+		temperature: Number(input.temp),
+		endEffectFactor: Number(input.eef),
+	});
+}
+
+// Output keys keep the original symbol names so the fixture stays comparable.
 function calculate(input) {
-	const c = new Calculator();
-	c.tube = new Tube(input.OD, input.wall);
-	c.calibration = input.calib;
-	c.endEffectFactor = input.eef;
-	c.temperature = input.temp;
-	c.embWall = input.embWall;
-	c.designType = input.design;
-	c.setEmbouchureDiameters(...input.emb);
-	c.setHoleDiameters([0, ...input.holes]);
-	c.setHoleFrequencies([0, ...input.scale.slice(0, 7)]);
-	c.endFrequency = 1 * input.scale[7];
-	c.calculateHoleDistances();
-	const holes = [1, 2, 3, 4, 5, 6, 7];
+	const r = WhistleModel.calculate(designOf(input));
 	return {
-		Vsound: c.Vsound,
-		Xorg: c.Xorg,
-		Cend: c.Cend,
-		Cclosed: c.Cclosed,
-		Xend: c.Xend,
-		Xemb: c.Xemb,
-		Xf: holes.map((n) => c.Xf[n]),
-		fc: holes.map((n) => c.fc(n)),
+		Vsound: r.soundSpeed,
+		Xorg: r.uncorrectedLength,
+		Cend: r.endCorrection,
+		Cclosed: r.closedHoleCorrection,
+		Xend: r.tubeLength,
+		Xemb: r.embouchureCorrection,
+		Xf: [...r.holePositions],
+		fc: [...r.cutoffs],
 	};
 }
 
-module.exports = { scenarios, calculate };
+module.exports = { scenarios, calculate, designOf };

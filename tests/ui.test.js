@@ -84,3 +84,18 @@ describe('diagram', () => {
 		assert.deepStrictEqual(labels, ['T1', 'Th', 'T3', 'B1', 'B2', 'B3']);
 	});
 });
+
+describe('page lifecycle', () => {
+	test('loads exactly our scripts, in index.html order', () => {
+		const { SCRIPTS } = require('./helpers/ui-harness.js');
+		assert.deepStrictEqual(SCRIPTS, ['assets/calculator.js', 'assets/acoustics.js', 'assets/whistle-designer-13.js']);
+	});
+
+	test('resize and slide before the first calculation do nothing', () => {
+		const page = createPage();
+		page.fire('resize');
+		page.call('Slide');
+		assert.strictEqual(page.drawLog.length, 0);
+		assert.strictEqual(page.form.slideLength.value, '');
+	});
+});

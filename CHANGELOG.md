@@ -1,5 +1,14 @@
 # Changelog
 
+## Refactoring, phase 2 (domain model)
+
+- New `acoustics.js`: immutable `Tube`, `Hole`, `Embouchure` (`WhistleEmbouchure` / `FluteEmbouchure` replace the `designType` branch), `WhistleDesign` (validated numeric input, holes indexed 0..6) and `WhistleModel.calculate(design)` returning a frozen `AcousticResult` with descriptive names (`tubeLength`, `holePositions`, `cutoffs`, …; original symbols kept in comments)
+- The old stateful `Calculator` calculation (setters, getters, 1-based padded arrays) is removed; `calculator.js` now holds only the pitch utilities
+- The page script builds a `WhistleDesign` from the form (text parsed to numbers in one place, `readDesign`) and reads everything from the result; the `calc` global is gone
+- Fixed the comment that said hole positions are measured from the bottom end: they are measured from the acoustic top
+- Tests: `acoustics.test.js` replaces the old Calculator tests; the page harness now loads scripts in `index.html` order
+- Golden fixtures unchanged
+
 ## Bug fix (diagram)
 
 - `DrawWhistle` looped to hole 8 (and `drawHoleLabels` to 10) although there are 7 holes, drawing an ellipse with NaN coordinates (an invisible junk element) on every redraw; loops now stop at `holeCount`, and the unused `B4`/`X` labels are removed
