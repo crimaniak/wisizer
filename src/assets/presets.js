@@ -12,10 +12,13 @@ class SizingRule {
 		Object.freeze(this);
 	}
 
+	// steps per unit that hole diameters are rounded to
+	holeSteps(unit) { return this.snapHolesToDrillSizes ? unit.holeStepsPerUnit : unit.stepsPerUnit; }
+
 	// sizes for a tube, in the given unit system, rounded for the form
 	apply(tube, unit) {
 		const bore = tube.bore();
-		const holeSteps = this.snapHolesToDrillSizes ? unit.holeStepsPerUnit : unit.stepsPerUnit;
+		const holeSteps = this.holeSteps(unit);
 		return {
 			embouchureWall: unit.round(this.embouchureWall(tube)),
 			embouchureLength: unit.round(bore * this.embouchureLength),

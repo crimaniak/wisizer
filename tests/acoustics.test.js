@@ -294,3 +294,64 @@ describe('AcousticResult', () => {
 		close(r.halfWavelength(440), 391.5267, 0.01);
 	});
 });
+
+describe('holes too large for their note', () => {
+	const THUMB = WhistleDesign.THUMB_HOLE;
+	const withThumb = (d) => design({ holes: D_HOLES.map((h, i) => (i === THUMB ? d : h)) });
+
+	test('withHoleDiameter returns a resized copy', () => {
+		const original = design();
+		const copy = original.withHoleDiameter(THUMB, 3);
+		assert.notStrictEqual(copy, original);
+		assert.strictEqual(copy.holes[THUMB].diameter, 3);
+		assert.strictEqual(copy.holes[THUMB].frequency, original.holes[THUMB].frequency);
+		assert.strictEqual(original.holes[THUMB].diameter, 5.5);
+		assert.ok(Object.isFrozen(copy));
+		for (const k of ['tube', 'embouchure', 'endFrequency', 'calibration', 'temperature', 'endEffectFactor', 'tipLength'])
+			assert.strictEqual(copy[k], original[k], k);
+		assert.strictEqual(copy.holes[0], original.holes[0]);
+	});
+
+	test('a too large thumb hole has no position; the holes around it do', () => {
+		const r = WhistleModel.calculate(withThumb(9));
+		assert.deepStrictEqual(r.tooLarge, [false, true, false, false, false, false, false]);
+		assert.strictEqual(r.isTooLarge(THUMB), true);
+		assert.strictEqual(r.hasPosition(THUMB), false);
+		// the hole above is placed against hole 3, skipping the thumb hole
+		assert.ok([0, 2, 3, 4, 5, 6].every((i) => r.hasPosition(i) && !r.isTooLarge(i)));
+	});
+
+	test('a too large hole leaves the holes above it without a position, but not too large', () => {
+		const r = WhistleModel.calculate(design({ OD: 33.4, wall: 3.38, holes: [10.5, 9.5, 12.5, 11.5, 9.5, 15, 14.5],
+			scale: [1470, 1393.8, 1306.7, 1176, 1045.3, 980, 882, 784], embWall: 4.3 }));
+		// 1" Schedule 40 tube in key 1, Just intonation: the 4th hole is too large
+		const tooLarge = r.tooLarge.map((t, i) => (t ? i : -1)).filter((i) => i >= 0);
+		assert.strictEqual(tooLarge.length, 1);
+		const [failing] = tooLarge;
+		for (let i = 0; i < 7; i++) assert.strictEqual(r.hasPosition(i), i > failing, `hole ${i}`);
+	});
+
+	test('a closed hole and an undrawable design are never too large', () => {
+		const closed = design({ holes: [5.5, 0, 6.4, 6.0, 5.0, 8.0, 7.0] });
+		assert.ok(!WhistleModel.calculate(closed).tooLarge.some(Boolean));
+		const noNotes = design({ scale: Array(8).fill(0) });
+		const r = WhistleModel.calculate(noNotes);
+		assert.ok(!r.tooLarge.some(Boolean));
+		assert.ok(![0, 1, 2, 3, 4, 5, 6].some((i) => r.hasPosition(i)));
+	});
+
+	test('largestFittingDiameter finds the limit between fitting and too large', () => {
+		const limit = WhistleModel.largestFittingDiameter(withThumb(9), THUMB);
+		assert.ok(limit > 1 && limit < 9, String(limit));
+		assert.ok(WhistleModel.calculate(withThumb(limit)).hasPosition(THUMB));
+		assert.ok(!WhistleModel.calculate(withThumb(limit + 1e-6)).hasPosition(THUMB));
+	});
+
+	test('largestFittingDiameter keeps a hole that fits, and gives up when nothing fits', () => {
+		const fitting = withThumb(2);
+		assert.ok(WhistleModel.calculate(fitting).hasPosition(THUMB));
+		assert.strictEqual(WhistleModel.largestFittingDiameter(fitting, THUMB), 2);
+		const noNotes = design({ scale: Array(8).fill(0) });
+		assert.strictEqual(WhistleModel.largestFittingDiameter(noNotes, THUMB), null);
+	});
+});

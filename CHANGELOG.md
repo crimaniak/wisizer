@@ -3,7 +3,9 @@
 ## Holes too large for their note
 
 - A hole whose position equation has no solution (too large to sound its note above the next hole) shows "too large", with a hint to make it smaller, instead of NaN; spacings and cutoffs that depend on it show "—". The diagram leaves such a hole out instead of drawing it at a NaN position
-- Found while testing: the automatic sizing makes the thumb hole too large in key 1 and key 4 (HB-trad) and for D on the wider catalog tubes
+- Sizing caps the thumb hole: after a key or tube change, a thumb hole too large for its note is reduced to the largest size that fits, rounded down (drill sizes for a picked or typed tube, 0.1 mm / 0.001" for a key). Before, key 1 and key 4 (HB-trad) and D on the wider catalog tubes came out too large. A diameter typed by the user is never changed
+- Only the hole that is too large shows "too large"; holes above it, which cannot be placed because each hole is placed against the one below, show "—"
+- Still too large after sizing: one of the lower holes on the 1" Schedule 40 tube in keys 1–4 and the 3/4" tube in key 1 (Just and ET), 13 of 1728 key/tuning/unit/tube combinations
 
 ## Refactoring, phase 6 (SVG diagram)
 

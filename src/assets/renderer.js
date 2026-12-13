@@ -65,7 +65,7 @@ class WhistleRenderer {
 		const gy = sc * design.bore;          // bore height
 		const gz = sc * design.tube.wall;     // wall thickness
 		// a hole with no position (too large for its note) is not drawn
-		const holes = design.holes.map((hole, i) => ({ x: sc * positions[i], d: sc * hole.diameter, fits: result.holeFits(i) }));
+		const holes = design.holes.map((hole, i) => ({ x: sc * positions[i], d: sc * hole.diameter, fits: result.hasPosition(i) }));
 		const drawable = holes.filter((h) => h.fits);
 		const holeShape = ({ x, d }, fill) => ({ type: 'ellipse', x: x - d, y: gy / 2 - d / 2, width: d, height: d, fill });
 

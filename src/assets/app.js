@@ -88,6 +88,20 @@ class App {
 
 	applySizing(rule, unit) {
 		this.form.writeSizes(rule.apply(this.form.readTube(unit), unit));
+		this.capThumbHole(rule, unit);
+	}
+
+	// A sized thumb hole can be too large to sound its note above the next
+	// hole; then use the largest size that fits, rounded down to the rule's
+	// steps. Sizes typed by the user are left alone.
+	capThumbHole(rule, unit) {
+		const thumb = WhistleDesign.THUMB_HOLE;
+		const design = this.form.readDesign(unit);
+		if (!design.holes[thumb].isOpen) return;
+		const largest = WhistleModel.largestFittingDiameter(design, thumb);
+		if (largest === null || largest === design.holes[thumb].diameter) return;
+		const capped = unit.floor(largest, rule.holeSteps(unit));
+		if (capped > 0) this.form.writeHoleDiameter(thumb, capped);
 	}
 
 	setTemperature(celsius) {

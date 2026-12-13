@@ -22,6 +22,8 @@ class UnitSystem {
 
 	// a length in mm, in this unit, rounded to steps per unit (default: display precision)
 	round(mm, steps = this.stepsPerUnit) { return Math.round(steps / this.mmPerUnit * mm) / steps; }
+	// rounded down instead of to the nearest step
+	floor(mm, steps = this.stepsPerUnit) { return Math.floor(steps / this.mmPerUnit * mm) / steps; }
 
 	// a value already in this unit, rounded to display precision
 	roundValue(value) { return Math.round(this.stepsPerUnit * value) / this.stepsPerUnit; }

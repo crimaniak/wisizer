@@ -77,6 +77,12 @@ describe('SizingRule', () => {
 		assert.strictEqual(Presets.KEY_SIZING.apply(inchTube, IMPERIAL).holeDiameters[2], 0.173);
 	});
 
+	test('hole steps: drill sizes for tube sizing, form precision for key sizing', () => {
+		assert.strictEqual(Presets.TUBE_SIZING.holeSteps(METRIC), METRIC.holeStepsPerUnit);
+		assert.strictEqual(Presets.KEY_SIZING.holeSteps(METRIC), METRIC.stepsPerUnit);
+		assert.strictEqual(Presets.KEY_SIZING.holeSteps(IMPERIAL), IMPERIAL.stepsPerUnit);
+	});
+
 	test('rules have 7 hole ratios and are immutable', () => {
 		for (const rule of [Presets.TUBE_SIZING, Presets.KEY_SIZING]) {
 			assert.ok(rule instanceof SizingRule);

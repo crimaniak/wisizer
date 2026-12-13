@@ -39,6 +39,13 @@ describe('UnitSystem', () => {
 		assert.strictEqual(IMPERIAL.round(10, IMPERIAL.holeStepsPerUnit), 0.394);
 	});
 
+	test('floor rounds down to the steps', () => {
+		assert.strictEqual(METRIC.floor(5.49, METRIC.holeStepsPerUnit), 5);
+		assert.strictEqual(METRIC.floor(5.5, METRIC.holeStepsPerUnit), 5.5);
+		assert.strictEqual(METRIC.floor(3.89), 3.8);
+		assert.strictEqual(IMPERIAL.floor(25.4 * 0.1459), 0.145);
+	});
+
 	test('roundValue rounds a value already in the unit', () => {
 		assert.strictEqual(METRIC.roundValue(16.66), 16.7);
 		assert.strictEqual(IMPERIAL.roundValue(15 / 32), 0.469);

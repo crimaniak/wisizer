@@ -3,6 +3,9 @@
 const { test, describe } = require('node:test');
 const assert = require('node:assert');
 const { createPage } = require('./helpers/ui-harness.js');
+const { Presets } = require('../src/assets/presets.js');
+const { Tube } = require('../src/assets/acoustics.js');
+const { METRIC } = require('../src/assets/units.js').UnitSystem;
 
 const INCHES = 1;
 const KEY_D = 6;
@@ -109,6 +112,20 @@ describe('a hole too large for its note', () => {
 		assert.ok(!values.some((v) => /NaN/.test(v)), 'no NaN on the page');
 	});
 
+	test('holes above a too large hole show a dash, not "too large"', () => {
+		const page = createPage();
+		page.load();
+		page.change('intonation', 0);
+		page.change('key', 1);
+		page.form.tubePreset.value = '1 in PVC Schedule 40';
+		page.dispatch(page.form.tubePreset, 'change');
+		const results = [1, 2, 3, 4, 5, 6, 7].map((i) => page.form['result' + i].value);
+		assert.deepStrictEqual(results.slice(0, 4), ['—', '—', '—', 'too large']);
+		assert.ok(results.slice(4).every((v) => /^\d/.test(v)), results.join(' '));
+		assert.strictEqual(page.form.result1.title, '');
+		assert.match(page.form.result4.title, /too large/);
+	});
+
 	test('the hint goes away once the hole fits', () => {
 		const page = dPage('6');
 		page.change('diam2', '4');
@@ -120,6 +137,51 @@ describe('a hole too large for its note', () => {
 		return Object.fromEntries(['result', 'spacing', 'cutoff'].flatMap((p) =>
 			[1, 2, 3, 4, 5, 6, 7].map((i) => [p + i, f[p + i].value])));
 	}
+});
+
+describe('sizing caps the thumb hole so it fits', () => {
+	const HB_TRAD = 1;
+	function sized(setup) {
+		const page = createPage();
+		page.load();
+		setup(page);
+		return page;
+	}
+
+	test('key sizing: the largest 0.1 mm size that fits (key 1, HB-trad)', () => {
+		const page = sized((p) => { p.change('intonation', HB_TRAD); p.change('key', 1); });
+		assert.strictEqual(Number(page.form.diam2.value), 3.8);   // the rule's 3.9 mm does not fit
+		assert.match(page.form.result2.value, /^\d+(\.\d)?$/);
+	});
+
+	test('tube sizing: rounded down to a drill size', () => {
+		const page = sized((p) => {
+			p.change('key', KEY_D);
+			p.form.tubePreset.value = '20 mm pressure pipe';
+			p.dispatch(p.form.tubePreset, 'change');
+		});
+		const thumb = Number(page.form.diam2.value);
+		assert.strictEqual(thumb * 2, Math.round(thumb * 2), `${thumb} is not a 0.5 mm drill size`);
+		assert.match(page.form.result2.value, /^\d+(\.\d)?$/);
+	});
+
+	test('inches: the largest 0.001" size that fits', () => {
+		const page = sized((p) => { p.change('convert', 1); p.change('intonation', HB_TRAD); p.change('key', 1); });
+		assert.strictEqual(Number(page.form.diam2.value), 0.145);
+		assert.match(page.form.result2.value, /"$/);
+	});
+
+	test('a size typed by the user is not capped', () => {
+		const page = sized((p) => { p.change('intonation', HB_TRAD); p.change('key', 1); p.change('diam2', '3.9'); });
+		assert.strictEqual(Number(page.form.diam2.value), 3.9);
+		assert.strictEqual(page.form.result2.value, 'too large');
+	});
+
+	test('a thumb hole that fits keeps the rule\'s size', () => {
+		const page = sized((p) => p.change('key', KEY_D));
+		const plain = Presets.KEY_SIZING.apply(new Tube(Number(page.form.OuterDiam.value), Number(page.form.wall.value)), METRIC);
+		assert.strictEqual(Number(page.form.diam2.value), plain.holeDiameters[1]);
+	});
 });
 
 describe('page lifecycle', () => {

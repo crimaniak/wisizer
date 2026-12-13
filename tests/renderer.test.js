@@ -72,14 +72,14 @@ describe('WhistleRenderer.layout', () => {
 	test('labels for open holes only', () => {
 		assert.deepStrictEqual(ofType('text').map((t) => t.text), ['T1', 'Th', 'T2', 'T3', 'B1', 'B2', 'B3']);
 		const closed = dWhistle([5.5, 0, 6.4, 6.0, 5.0, 8.0, 7.0]);
-		assert.ok(closed.result.holeFits(1), 'a closed hole counts as fitting');
+		assert.ok(closed.result.hasPosition(1), 'a closed hole counts as fitting');
 		const labels = renderer().r.layout(closed.design, closed.result).shapes.filter((s) => s.type === 'text');
 		assert.deepStrictEqual(labels.map((t) => t.text), ['T1', 'T2', 'T3', 'B1', 'B2', 'B3']);
 	});
 
 	test('a hole too large for its note is left out with its label', () => {
 		const tooLarge = dWhistle([5.5, 6, 6.4, 6.0, 5.0, 8.0, 7.0]);
-		assert.strictEqual(tooLarge.result.holeFits(1), false);
+		assert.strictEqual(tooLarge.result.hasPosition(1), false);
 		const shapes = renderer().r.layout(tooLarge.design, tooLarge.result).shapes;
 		const ellipses = shapes.filter((s) => s.type === 'ellipse');
 		assert.strictEqual(ellipses.length, 6);

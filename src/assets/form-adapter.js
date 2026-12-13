@@ -135,8 +135,10 @@ class FormAdapter {
 		this.form.embWall.value = embouchureWall;
 		this.form.diamEmb1.value = embouchureLength;
 		this.form.diamEmb2.value = embouchureWidth;
-		holeDiameters.forEach((d, i) => this.form[FormAdapter.holeField('diam', i)].value = d);
+		holeDiameters.forEach((d, i) => this.writeHoleDiameter(i, d));
 	}
+
+	writeHoleDiameter(i, diameter) { this.form[FormAdapter.holeField('diam', i)].value = diameter; }
 
 	writeTemperature(celsius) {
 		this.form.tempC.value = celsius;
@@ -156,12 +158,14 @@ class FormAdapter {
 		const orDash = (value, show) => (Number.isFinite(value) ? show(value) : FormAdapter.NO_VALUE);
 
 		design.holes.forEach((h, i) => {
-			const fits = !h.isOpen || result.holeFits(i);
+			const tooLarge = result.isTooLarge(i);
 			hole('note', i).value = Music.noteName(h.frequency, calib);
 			hole('centsdiff', i).value = cents(h.frequency);
 			hole('diam', i).value = unit.round(h.diameter);
-			hole('result', i).value = !h.isOpen ? 0 : fits ? unit.format(result.distanceFromEnd(i)) : FormAdapter.TOO_LARGE;
-			hole('result', i).title = fits ? '' : FormAdapter.TOO_LARGE_HINT;
+			hole('result', i).value = !h.isOpen ? 0
+				: tooLarge ? FormAdapter.TOO_LARGE
+					: orDash(result.distanceFromEnd(i), (v) => unit.format(v));
+			hole('result', i).title = tooLarge ? FormAdapter.TOO_LARGE_HINT : '';
 			hole('cutoff', i).value = h.isOpen ? orDash(10 * result.cutoffs[i], (v) => FormAdapter.roundTo(v, 1)) : 0;
 		});
 		f.noteEnd.value = Music.noteName(design.endFrequency, calib);

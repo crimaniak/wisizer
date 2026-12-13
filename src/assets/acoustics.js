@@ -103,17 +103,24 @@ class WhistleDesign {
 	}
 
 	get bore() { return this.tube.bore(); }
+
+	// the same design with one hole resized
+	withHoleDiameter(index, diameter) {
+		const holes = this.holes.map((h, i) => (i === index ? new Hole(diameter, h.frequency) : h));
+		return new WhistleDesign({ ...this, holes });
+	}
 }
 
 // Results of the calculation (immutable).
 class AcousticResult {
-	constructor({ soundSpeed, uncorrectedLength, endCorrection, closedHoleCorrection, tubeLength, holePositions, cutoffs, embouchureCorrection }) {
+	constructor({ soundSpeed, uncorrectedLength, endCorrection, closedHoleCorrection, tubeLength, holePositions, tooLarge, cutoffs, embouchureCorrection }) {
 		this.soundSpeed = soundSpeed;                       // mm/s [Vsound]
 		this.uncorrectedLength = uncorrectedLength;         // half wavelength of the end note [Xorg]
 		this.endCorrection = endCorrection;                 // [Cend]
 		this.closedHoleCorrection = closedHoleCorrection;   // sum over all holes [Cclosed]
 		this.tubeLength = tubeLength;                       // acoustic top to bottom end [Xend]
 		this.holePositions = Object.freeze(holePositions);  // [Xf]
+		this.tooLarge = Object.freeze(tooLarge);            // per hole: has no position of its own
 		this.cutoffs = Object.freeze(cutoffs);              // cutoff frequency / note frequency [fc]
 		this.embouchureCorrection = embouchureCorrection;   // [Xemb]
 		Object.freeze(this);
@@ -121,10 +128,13 @@ class AcousticResult {
 
 	distanceFromEnd(hole) { return this.tubeLength - this.holePositions[hole]; }
 
-	// false when no position gives the hole its note: the hole is too large
-	// to sound that note above the hole below it (its position equation has
-	// no real solution)
-	holeFits(hole) { return !Number.isNaN(this.holePositions[hole]); }
+	// false when the hole has no position: it is too large itself, or a hole
+	// below it has no position (each hole is placed against the one below)
+	hasPosition(hole) { return Number.isFinite(this.holePositions[hole]); }
+
+	// true when the hole itself is too large to sound its note above the hole
+	// below it (its position equation has no real solution)
+	isTooLarge(hole) { return this.tooLarge[hole]; }
 	get embouchureFromEnd() { return this.tubeLength - this.embouchureCorrection; }
 	halfWavelength(freq) { return WhistleModel.halfWavelength(this.soundSpeed, freq); }
 }
@@ -155,6 +165,26 @@ class WhistleModel {
 	static halfWavelength(soundSpeed, freq) { return soundSpeed * 0.5 / freq; }
 
 	// solve quadratic ax² + bx + c = 0, return smaller root
+	static FIT_SEARCH_STEPS = 50;          // bisection steps: the interval shrinks by 2^-50
+	static SMALLEST_HOLE = 0.01;           // mm: the smallest diameter tried
+
+	// The largest diameter (mm) at which hole i still has a position, at most
+	// its current one; null when even the smallest hole does not fit (e.g.
+	// the notes are not set yet). Larger holes sit lower, so the hole fits
+	// below a limit diameter and not above it: bisection finds the limit.
+	static largestFittingDiameter(design, i) {
+		const fits = (d) => WhistleModel.calculate(design.withHoleDiameter(i, d)).hasPosition(i);
+		let hi = design.holes[i].diameter;
+		if (fits(hi)) return hi;
+		let lo = WhistleModel.SMALLEST_HOLE;
+		if (!fits(lo)) return null;
+		for (let step = 0; step < WhistleModel.FIT_SEARCH_STEPS; step++) {
+			const mid = (lo + hi) / 2;
+			if (fits(mid)) lo = mid; else hi = mid;
+		}
+		return lo;
+	}
+
 	static solveQuadratic(a, b, c) { return (-b - Math.sqrt(b * b - 4 * a * c)) / (2 * a); }
 
 	// indexes from..to inclusive (empty when from > to)
@@ -255,11 +285,18 @@ class WhistleModel {
 		const closedHoleCorrection = this.closedHoleCorrectionSum(0, this.lastHole);
 		const tubeLength = uncorrectedLength - endCorrection - closedHoleCorrection;
 
-		// holes are positioned bottom-up: each one is solved against the hole below
+		// holes are positioned bottom-up: each one is solved against the hole
+		// below (the lowest one against the tube end); an open hole is too
+		// large when that position is known but its own equation has no solution
 		const positions = new Array(this.holes.length);
-		positions[this.lastHole] = this.lowestHolePosition(tubeLength);
+		const tooLarge = new Array(this.holes.length).fill(false);
+		const place = (i, below, position) => {
+			positions[i] = position;
+			tooLarge[i] = this.holes[i].isOpen && Number.isFinite(below) && Number.isNaN(position);
+		};
+		place(this.lastHole, tubeLength, this.lowestHolePosition(tubeLength));
 		for (let i = this.lastHole - 1; i >= 0; i--)
-			positions[i] = this.holePosition(i, positions);
+			place(i, positions[this.lowerNeighbour(i)], this.holePosition(i, positions));
 
 		return new AcousticResult({
 			soundSpeed: this.soundSpeed,
@@ -268,6 +305,7 @@ class WhistleModel {
 			closedHoleCorrection,
 			tubeLength,
 			holePositions: positions,
+			tooLarge,
 			cutoffs: this.holes.map((_, i) => this.cutoff(i, positions, tubeLength)),
 			embouchureCorrection: this.design.embouchure.correction(this.bore),
 		});
