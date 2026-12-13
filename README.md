@@ -27,6 +27,9 @@ src/
 tests/
   calculator.test.js      Unit tests for Calculator
   tube.test.js            Unit tests for Tube
+  golden.test.js          Golden (characterization) tests: calculation + page
+  helpers/                Scenarios, fake-DOM page harness, comparison helpers
+  fixtures/               Golden fixtures and their generator
 original/                 Original source files (Windows-1252)
 ```
 
@@ -37,7 +40,14 @@ Unit tests use Node's built-in test runner (no dependencies required).
 ```sh
 npm test                  # run tests
 npm run test:coverage     # run tests with coverage report
+npm run golden:update     # regenerate golden fixtures (intended behaviour changes only)
 ```
+
+The golden tests replay user scenarios (every key, both unit systems, all
+intonations, edits) by running the real page scripts in a Node `vm` against a
+fake form built from `index.html`, and compare every visible field, header and
+drawing call with `tests/fixtures/`. They must pass unchanged while refactoring;
+when a change in behaviour is intended, regenerate and review the fixture diff.
 
 The `Calculator` class in `src/assets/calculator.js` is DOM-free: inputs are set
 via setters, results read via getters, making it fully testable in Node.
