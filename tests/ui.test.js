@@ -85,6 +85,27 @@ describe('diagram', () => {
 		assert.strictEqual(page.elements.diagram.children[0].tagName, 'SVG');
 	});
 
+	test('a design that cannot be drawn clears the old diagram', () => {
+		const page = drawnPage((p) => p.change('freqEnd', '0'));
+		assert.strictEqual(page.elements.diagram.children.length, 0);
+	});
+
+	test('a lower hole too large still redraws: the unplaced holes are left out', () => {
+		const page = createPage();
+		page.load();
+		page.change('intonation', 0);
+		page.change('key', 1);
+		page.form.tubePreset.value = '1 in PVC Schedule 40';
+		page.dispatch(page.form.tubePreset, 'change');
+		const before = page.diagram();
+		page.change('diam4', '11.5');
+		assert.strictEqual(page.form.result4.value, 'too large');
+		const after = page.diagram();
+		assert.notDeepStrictEqual(after, before, 'the diagram follows the change');
+		const labels = after.filter(([tag]) => tag === 'text').map(([, , text]) => text);
+		assert.deepStrictEqual(labels, ['B1', 'B2', 'B3']);
+	});
+
 	test('the SVG is sized to the scene and scales with its viewBox', () => {
 		const [[tag, attrs]] = drawnPage().diagram();
 		assert.strictEqual(tag, 'svg');
@@ -119,6 +140,7 @@ describe('a hole too large for its note', () => {
 		page.change('key', 1);
 		page.form.tubePreset.value = '1 in PVC Schedule 40';
 		page.dispatch(page.form.tubePreset, 'change');
+		page.change('diam4', '11.5');   // the size the tube rule gives, before capping
 		const results = [1, 2, 3, 4, 5, 6, 7].map((i) => page.form['result' + i].value);
 		assert.deepStrictEqual(results.slice(0, 4), ['—', '—', '—', 'too large']);
 		assert.ok(results.slice(4).every((v) => /^\d/.test(v)), results.join(' '));
@@ -139,7 +161,7 @@ describe('a hole too large for its note', () => {
 	}
 });
 
-describe('sizing caps the thumb hole so it fits', () => {
+describe('sizing caps holes so they fit', () => {
 	const HB_TRAD = 1;
 	function sized(setup) {
 		const page = createPage();
@@ -169,6 +191,19 @@ describe('sizing caps the thumb hole so it fits', () => {
 		const page = sized((p) => { p.change('convert', 1); p.change('intonation', HB_TRAD); p.change('key', 1); });
 		assert.strictEqual(Number(page.form.diam2.value), 0.145);
 		assert.match(page.form.result2.value, /"$/);
+	});
+
+	test('a lower hole is capped too, and the holes above it then fit (1 in tube, key 1, Just)', () => {
+		const page = sized((p) => {
+			p.change('intonation', 0);
+			p.change('key', 1);
+			p.form.tubePreset.value = '1 in PVC Schedule 40';
+			p.dispatch(p.form.tubePreset, 'change');
+		});
+		const plain = Presets.TUBE_SIZING.apply(new Tube(33.4, 3.38), METRIC).holeDiameters;
+		assert.strictEqual(plain[3], 11.5);
+		assert.strictEqual(Number(page.form.diam4.value), 10.5);   // rounded down to a drill size
+		for (let i = 1; i <= 7; i++) assert.match(page.form['result' + i].value, /^\d+(\.\d)?$/, `result${i}`);
 	});
 
 	test('a size typed by the user is not capped', () => {

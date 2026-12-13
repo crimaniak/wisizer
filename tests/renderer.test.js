@@ -18,7 +18,8 @@ function dWhistle(holes = [5.5, 4.5, 6.4, 6.0, 5.0, 8.0, 7.0]) {
 
 const renderer = (innerWidth = 1280) => {
 	const painted = [];
-	return { painted, r: new WhistleRenderer({ paint: (scene) => painted.push(scene) }, { innerWidth }) };
+	const painter = { paint: (scene) => painted.push(scene), clear: () => painted.push('clear') };
+	return { painted, r: new WhistleRenderer(painter, { innerWidth }) };
 };
 
 describe('WhistleRenderer.scale', () => {
@@ -88,13 +89,27 @@ describe('WhistleRenderer.layout', () => {
 		assert.deepStrictEqual(shapes.filter((s) => s.type === 'text').map((t) => t.text), ['T1', 'T2', 'T3', 'B1', 'B2', 'B3']);
 	});
 
+	test('holes without a position are left out; ticks reach past the top placed hole', () => {
+		const { design, result } = dWhistle();
+		const positions = [...result.holePositions];
+		positions[0] = positions[1] = positions[2] = NaN;   // as when hole 3 is too large
+		const partial = { ...result, holePositions: positions, hasPosition: (i) => Number.isFinite(positions[i]) };
+		const shapes = renderer().r.layout(design, partial).shapes;
+		assert.strictEqual(shapes.filter((s) => s.type === 'ellipse').length, 4);
+		assert.strictEqual(shapes.filter((s) => s.type === 'line').length, Math.ceil(positions[3] / 10) + 2);
+		const none = { ...result, holePositions: Array(7).fill(NaN), hasPosition: () => false };
+		const bare = renderer().r.layout(design, none).shapes;
+		assert.strictEqual(bare.filter((s) => s.type === 'ellipse').length, 0);
+		assert.strictEqual(bare.filter((s) => s.type === 'line').length, Math.ceil(result.tubeLength / 10) + 2);
+	});
+
 	test('no scene when the geometry is not drawable', () => {
 		const noKey = dWhistle();
 		const infinite = { ...noKey.result, tubeLength: Infinity };
 		assert.strictEqual(renderer().r.layout(noKey.design, infinite), null);
 		const { r, painted } = renderer();
 		r.draw(noKey.design, infinite);
-		assert.strictEqual(painted.length, 0);
+		assert.deepStrictEqual(painted, ['clear']);
 	});
 
 	test('draw hands the scene to the painter', () => {
@@ -164,6 +179,12 @@ describe('SvgPainter', () => {
 		const [rect] = paintOne({ type: 'rect', x: 1 / 3, y: 2.00049, width: 1, height: 1, fill: 'red' }).children;
 		assert.strictEqual(rect.attrs.x, '0.333');
 		assert.strictEqual(rect.attrs.y, '2');
+	});
+
+	test('clear empties the container', () => {
+		const box = container();
+		new SvgPainter(fakeDocument, box).clear();
+		assert.deepStrictEqual(box.children, []);
 	});
 
 	test('rejects an unknown shape', () => {

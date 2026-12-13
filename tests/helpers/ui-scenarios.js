@@ -132,4 +132,15 @@ add('D: typed size of a catalog tube selects it', (p) => {
 	p.change('wall', '2.3');
 });
 
+add('key 1, Just: 1 in tube, sized lower hole capped to fit', (p) => {
+	chooseKey(p, { key: 1, intonation: INTONATIONS.just });
+	p.change('tubePreset', tubeOption(p, '1 in PVC Schedule 40'));
+});
+
+add('key 1, Just: 1 in tube, typed hole too large', (p) => {
+	chooseKey(p, { key: 1, intonation: INTONATIONS.just });
+	p.change('tubePreset', tubeOption(p, '1 in PVC Schedule 40'));
+	p.change('diam4', '11.5');
+});
+
 module.exports = { scenarios };

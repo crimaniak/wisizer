@@ -38,11 +38,11 @@ class WhistleRenderer {
 		return WhistleRenderer.NARROW_FRACTION * width / length;
 	}
 
-	// Draws a design and its result; does nothing when the geometry is not
-	// drawable yet (e.g. before a key is chosen the length is infinite).
+	// Draws a design and its result; clears the diagram when the geometry is
+	// not drawable (e.g. before a key is chosen the length is infinite).
 	draw(design, result) {
 		const scene = this.layout(design, result);
-		if (scene) this.painter.paint(scene);
+		if (scene) this.painter.paint(scene); else this.painter.clear();
 	}
 
 	// The diagram as shapes in px, or null when it cannot be drawn. The tube's
@@ -56,7 +56,7 @@ class WhistleRenderer {
 	layout(design, result) {
 		const length = result.tubeLength;
 		const positions = result.holePositions;
-		if (!isFinite(length) || length <= 0 || !isFinite(positions[0])) return null;
+		if (!isFinite(length) || length <= 0) return null;
 
 		const C = WhistleRenderer.PALETTE;
 		const R = WhistleRenderer;
@@ -80,7 +80,9 @@ class WhistleRenderer {
 		];
 
 		// scale ticks every 10 mm from the bottom end up past the top hole
-		const ticks = Math.ceil(positions[0] / R.TICK_SPACING) + R.EXTRA_TICKS;
+		// (the top placed hole; the whole tube when no hole is placed)
+		const top = positions.find(Number.isFinite) ?? length;
+		const ticks = Math.ceil(top / R.TICK_SPACING) + R.EXTRA_TICKS;
 		for (let i = 1; i <= ticks; i++) {
 			const x = sc * (length - R.TICK_SPACING * i);
 			shapes.push({ type: 'line', x1: x, y1: gy - R.TICK_HEIGHT, x2: x, y2: gy, stroke: C.ticks });
@@ -149,6 +151,8 @@ class SvgPainter {
 				throw new Error(`unknown shape type: ${s.type}`);
 		}
 	}
+
+	clear() { this.container.replaceChildren(); }
 
 	paint(scene) {
 		const { x, y, width, height } = scene.bounds;
