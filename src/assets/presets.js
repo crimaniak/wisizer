@@ -25,6 +25,57 @@ class SizingRule {
 	}
 }
 
+// Standard tubes the user can pick from (see tube_sizes.json and
+// common_tubing.json); sizes are in mm. Any other tube can still be entered.
+class TubeCatalog {
+	constructor({ tubes, materials }) {
+		for (const t of tubes)
+			if (typeof t.name !== 'string' || typeof t.material !== 'string' ||
+				typeof t.outerDiameter !== 'number' || typeof t.wall !== 'number' ||
+				!(t.wall > 0) || !(t.outerDiameter > 2 * t.wall))
+				throw new TypeError(`invalid tube: ${JSON.stringify(t)}`);
+		if (new Set(tubes.map((t) => t.name)).size !== tubes.length)
+			throw new TypeError('tube names must be unique');
+		this.tubes = Object.freeze(tubes.map((t) => Object.freeze({ ...t })));
+		this.materials = Object.freeze(Object.fromEntries(materials.map((m) =>
+			[m.material, Object.freeze({ advantages: [...m.advantages], disadvantages: [...m.disadvantages] })])));
+		Object.freeze(this);
+	}
+
+	// tubes grouped by material, in catalog order
+	groups() {
+		const byMaterial = new Map();
+		for (const t of this.tubes) {
+			if (!byMaterial.has(t.material)) byMaterial.set(t.material, []);
+			byMaterial.get(t.material).push(t);
+		}
+		return [...byMaterial].map(([material, tubes]) => ({ material, tubes }));
+	}
+
+	find(name) { return this.tubes.find((t) => t.name === name); }
+
+	// a tube's size in a unit system, as written to the form
+	sizeIn(tube, unit) {
+		const steps = unit.tubeStepsPerUnit;
+		return { outDiameter: unit.round(tube.outerDiameter, steps), wall: unit.round(tube.wall, steps) };
+	}
+
+	// the catalog tube with exactly this size as shown in the form, if any
+	match(outDiameter, wall, unit) {
+		return this.tubes.find((t) => {
+			const size = this.sizeIn(t, unit);
+			return size.outDiameter === outDiameter && size.wall === wall;
+		});
+	}
+
+	// one-line pros and cons of a material, or '' when unknown
+	materialNote(material) {
+		const info = this.materials[material];
+		if (!info) return '';
+		return `${material} — pros: ${info.advantages.join(', ')}; cons: ${info.disadvantages.join(', ')}`;
+	}
+}
+
 const Presets = Object.freeze({
 	// When the user enters a tube size.
 	TUBE_SIZING: new SizingRule({
@@ -78,5 +129,5 @@ const Presets = Object.freeze({
 });
 
 if (typeof module !== 'undefined' && module.exports) {
-	module.exports = { SizingRule, Presets };
+	module.exports = { SizingRule, TubeCatalog, Presets };
 }

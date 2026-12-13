@@ -6,6 +6,10 @@
 - Events are attached from JS; the 31 inline `onchange` attributes, the Draw button's `onclick` and the inline resize script are gone; the resize listener is registered once
 - Header is built with DOM calls (calibration note is an `em.calibration-note` element) instead of an HTML string
 - Test page drives the app through change events; golden fixtures unchanged by the refactor
+- Tube picker: standard tubes from `tube_sizes.json` grouped by material, with the material's pros and cons from `common_tubing.json`; "custom size" keeps any entered OD and wall, and the picker follows the entered size (a typed catalog size selects that tube, any other size shows "custom size")
+- `tube-data.js` is generated from the JSON files (`npm run build:tubes`) because a page opened from disk cannot `fetch()` JSON; a test fails while it is out of date
+- `TubeCatalog` validates the data (numeric sizes, positive bore, unique names); catalog sizes keep 0.01 mm / 0.0001" precision
+- Golden fixtures gain the picker field (custom in all existing scenarios) and 4 picker scenarios
 
 ## Refactoring, phase 4 (units and presets)
 

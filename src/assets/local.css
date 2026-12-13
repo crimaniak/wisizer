@@ -222,3 +222,6 @@ h6, dt { cursor: pointer; }
 }
 /* calibration shown next to the key name when A is not 440 Hz */
 .calibration-note { font-size: smaller; padding-left: 1em; }
+
+/* material pros and cons under the tube picker */
+.tube-note { font-size: 83%; margin: 0.3em 0; }

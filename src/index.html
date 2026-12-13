@@ -11,6 +11,7 @@
 	<script src="./assets/units.js" type="text/javascript"></script>
 	<script src="./assets/acoustics.js" type="text/javascript"></script>
 	<script src="./assets/presets.js" type="text/javascript"></script>
+	<script src="./assets/tube-data.js" type="text/javascript"></script>
 	<script src="./assets/form-adapter.js" type="text/javascript"></script>
 	<script src="./assets/renderer.js" type="text/javascript"></script>
 	<script src="./assets/app.js" type="text/javascript"></script>
@@ -68,6 +69,7 @@
   <td>intonation: <select class="input" name="intonation">
   <option>Just</option><option selected="">HB-trad</option><option>ET</option></select>
    </td>
+  <td>tube: <select class="input" name="tubePreset" title="standard tube, or enter any OD and wall"></select></td>
   <td>tube OD: <input name="OuterDiam" value="15" size="3" class="input"></td>
   <td>wall: <input name="wall" value="1" size="3" class="input"></td>
   <td>bore: <input size="3" name="bore2" class="output"></td>
@@ -84,6 +86,8 @@
 </TABLE--> 
 
 	</tbody></table>
+
+<p id="tubeNote" class="tube-note" hidden></p>
 
 <h5>Hole locations <span style="font-size:70%"><span style="color: black;">— </span> Pink fields for input <span style="color: black;">— (for no hole enter 0 as diameter)</span> </span></h5>
 

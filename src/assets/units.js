@@ -3,11 +3,12 @@
 // the unit system the user selects. No DOM dependencies.
 
 class UnitSystem {
-	constructor({ name, mmPerUnit, stepsPerUnit, holeStepsPerUnit, suffix, label }) {
+	constructor({ name, mmPerUnit, stepsPerUnit, holeStepsPerUnit, tubeStepsPerUnit, suffix, label }) {
 		this.name = name;
 		this.mmPerUnit = mmPerUnit;
 		this.stepsPerUnit = stepsPerUnit;          // display precision: 10 → 0.1
 		this.holeStepsPerUnit = holeStepsPerUnit;  // default hole sizes snap to drill sizes
+		this.tubeStepsPerUnit = tubeStepsPerUnit;  // catalog tube sizes keep their precision
 		this.suffix = suffix;                      // appended to result fields
 		this.label = label;                        // unit name shown next to a value
 		Object.freeze(this);
@@ -28,8 +29,8 @@ class UnitSystem {
 	// a length in mm as result text: rounded, with the unit suffix
 	format(mm) { return this.round(mm) + this.suffix; }
 
-	static METRIC = new UnitSystem({ name: 'metric', mmPerUnit: 1, stepsPerUnit: 10, holeStepsPerUnit: 2, suffix: '', label: 'mm' });
-	static IMPERIAL = new UnitSystem({ name: 'imperial', mmPerUnit: 25.4, stepsPerUnit: 1000, holeStepsPerUnit: 1000, suffix: '"', label: '"' });
+	static METRIC = new UnitSystem({ name: 'metric', mmPerUnit: 1, stepsPerUnit: 10, holeStepsPerUnit: 2, tubeStepsPerUnit: 100, suffix: '', label: 'mm' });
+	static IMPERIAL = new UnitSystem({ name: 'imperial', mmPerUnit: 25.4, stepsPerUnit: 1000, holeStepsPerUnit: 1000, tubeStepsPerUnit: 10000, suffix: '"', label: '"' });
 
 	// In the order of the page's unit select.
 	static ALL = Object.freeze([UnitSystem.METRIC, UnitSystem.IMPERIAL]);

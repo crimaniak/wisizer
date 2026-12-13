@@ -107,4 +107,29 @@ add('D: resize redraw', (p) => {
 	p.resize();
 });
 
+// tube picker: option index = position among all options ("custom size" is 0)
+const tubeOption = (page, name) => page.form.tubePreset.options.findIndex((o) => o.value === name);
+
+add('D: catalog tube 16 mm pressure pipe', (p) => {
+	chooseKey(p, { key: KEY_D });
+	p.change('tubePreset', tubeOption(p, '16 mm pressure pipe'));
+});
+
+add('D inches: catalog tube 3/4 in PVC Schedule 40', (p) => {
+	chooseKey(p, { key: KEY_D, units: UNITS.inches });
+	p.change('tubePreset', tubeOption(p, '3/4 in PVC Schedule 40'));
+});
+
+add('D: catalog tube, then non-standard wall', (p) => {
+	chooseKey(p, { key: KEY_D });
+	p.change('tubePreset', tubeOption(p, '20 mm electrical conduit'));
+	p.change('wall', '1.8');
+});
+
+add('D: typed size of a catalog tube selects it', (p) => {
+	chooseKey(p, { key: KEY_D });
+	p.change('OuterDiam', '25');
+	p.change('wall', '2.3');
+});
+
 module.exports = { scenarios };

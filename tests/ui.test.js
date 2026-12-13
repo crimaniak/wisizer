@@ -83,7 +83,7 @@ describe('diagram', () => {
 describe('page lifecycle', () => {
 	test('loads exactly our scripts, in index.html order', () => {
 		const { SCRIPTS } = require('./helpers/ui-harness.js');
-		assert.deepStrictEqual(SCRIPTS, ['assets/music.js', 'assets/units.js', 'assets/acoustics.js', 'assets/presets.js', 'assets/form-adapter.js', 'assets/renderer.js', 'assets/app.js']);
+		assert.deepStrictEqual(SCRIPTS, ['assets/music.js', 'assets/units.js', 'assets/acoustics.js', 'assets/presets.js', 'assets/tube-data.js', 'assets/form-adapter.js', 'assets/renderer.js', 'assets/app.js']);
 	});
 
 	test('resize and slide before the page has loaded do nothing', () => {

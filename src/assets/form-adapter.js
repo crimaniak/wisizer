@@ -34,8 +34,11 @@ class FormAdapter {
 		return Math.round(value * p) / p;
 	}
 
-	constructor(form) {
-		this.form = form;
+	static CUSTOM_TUBE = '';              // tube picker value for a non-standard tube
+
+	constructor(document) {
+		this.document = document;
+		this.form = document.forms.fluteForm;
 	}
 
 	field(name) { return this.form[name]; }
@@ -46,6 +49,39 @@ class FormAdapter {
 	get calibration() { return Number(this.form.calib.value); }
 	get calibrationText() { return this.form.calib.value; }
 	get slideCents() { return this.form.slideCents.value; }
+	get tubePreset() { return this.form.tubePreset.value; }
+
+	// tube size as entered, in the unit's own units
+	readTubeSize() {
+		return { outDiameter: Number(this.form.OuterDiam.value), wall: Number(this.form.wall.value) };
+	}
+
+	// fills the tube picker: "custom" first, then the catalog grouped by material
+	fillTubePicker(catalog) {
+		const custom = this.document.createElement('option');
+		custom.value = FormAdapter.CUSTOM_TUBE;
+		custom.text = 'custom size';
+		const groups = catalog.groups().map(({ material, tubes }) => {
+			const group = this.document.createElement('optgroup');
+			group.label = material;
+			for (const tube of tubes) {
+				const option = this.document.createElement('option');
+				option.value = tube.name;
+				option.text = tube.name;
+				group.appendChild(option);
+			}
+			return group;
+		});
+		this.form.tubePreset.replaceChildren(custom, ...groups);
+	}
+
+	// shows which catalog tube is selected (undefined: custom) and its material note
+	showTube(tube, note) {
+		this.form.tubePreset.value = tube ? tube.name : FormAdapter.CUSTOM_TUBE;
+		const element = this.document.getElementById('tubeNote');
+		element.textContent = note;
+		element.hidden = !note;
+	}
 
 	// tube from the OD and wall fields, in mm
 	readTube(unit) {

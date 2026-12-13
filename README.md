@@ -28,13 +28,17 @@ src/
     app.js                App: event wiring and page flow (started on DOMContentLoaded)
     skin.js               Graphics library (jsGraphics)
     wz_jsgraphics.js      Graphics library (jsGraphics)
-    common_tubing.json    Tubing materials data
-    tube_sizes.json       Standard tube sizes data
+    tube_sizes.json       Standard tubes for the tube picker (edit this)
+    common_tubing.json    Material pros and cons shown by the picker (edit this)
+    tube-data.js          GENERATED from the two JSON files: npm run build:tubes
+scripts/
+  build-tube-data.js      Generates tube-data.js (pages opened from disk cannot fetch JSON)
 tests/
   acoustics.test.js       Unit tests for the acoustic model
   music.test.js           Unit tests for the pitch utilities and intonations
   units.test.js           Unit tests for unit systems and temperature
   presets.test.js         Unit tests for tube presets and sizing rules
+  tube-catalog.test.js    Tube catalog, generated data freshness, tube picker
   tube.test.js            Unit tests for Tube
   golden.test.js          Golden (characterization) tests: calculation + page
   ui.test.js              Behaviour tests for the page script (fake DOM)
@@ -51,6 +55,7 @@ Unit tests use Node's built-in test runner (no dependencies required).
 npm test                  # run tests
 npm run test:coverage     # run tests with coverage report
 npm run golden:update     # regenerate golden fixtures (intended behaviour changes only)
+npm run build:tubes       # regenerate tube-data.js after editing the tube JSON files
 ```
 
 The golden tests replay user scenarios (every key, both unit systems, all

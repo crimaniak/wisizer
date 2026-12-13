@@ -24,13 +24,15 @@ class App {
 	constructor(document, window) {
 		this.document = document;
 		this.window = window;
-		this.form = new FormAdapter(document.forms.fluteForm);
+		this.form = new FormAdapter(document);
+		this.catalog = new TubeCatalog(TUBE_DATA);
 		this.renderer = new WhistleRenderer('canvas', window);
 		this.design = null;    // last design read from the form
 		this.result = null;    // its calculation result
 	}
 
 	start() {
+		this.form.fillTubePicker(this.catalog);
 		this.bindEvents();
 		this.changeTube();
 	}
@@ -40,6 +42,7 @@ class App {
 			this.form.field(name).addEventListener('change', handler));
 		on(FormAdapter.KEY_FIELDS, () => this.changeKey());
 		on(FormAdapter.TUBE_FIELDS, () => this.changeTube());
+		on(['tubePreset'], () => this.pickTube());
 		on(FormAdapter.DESIGN_FIELDS, () => this.calculate());
 		on(['tempC'], () => this.setTemperature(this.form.field('tempC').value));
 		on(['tempF'], () => this.setTemperature(Temperature.fahrenheitToCelsius(this.form.field('tempF').value)));
@@ -65,6 +68,24 @@ class App {
 		this.calculate();
 	}
 
+	// a tube picked from the catalog: use its size; "custom" keeps the entered size
+	pickTube() {
+		const tube = this.catalog.find(this.form.tubePreset);
+		if (!tube) {
+			this.form.showTube(undefined, '');
+			return;
+		}
+		this.form.writeTube(this.catalog.sizeIn(tube, this.form.unit));
+		this.changeTube();
+	}
+
+	// selects the catalog tube that matches the entered size, or "custom"
+	syncTubePicker(unit) {
+		const { outDiameter, wall } = this.form.readTubeSize();
+		const tube = this.catalog.match(outDiameter, wall, unit);
+		this.form.showTube(tube, tube ? this.catalog.materialNote(tube.material) : '');
+	}
+
 	applySizing(rule, unit) {
 		this.form.writeSizes(rule.apply(this.form.readTube(unit), unit));
 	}
@@ -80,6 +101,7 @@ class App {
 		this.result = WhistleModel.calculate(this.design);
 		this.draw();
 		this.form.writeResults(this.design, this.result, unit);
+		this.syncTubePicker(unit);
 		this.updateSlide();
 		this.updateHeaders();
 	}
