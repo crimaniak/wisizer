@@ -4,6 +4,7 @@
 
 - A hole whose position equation has no solution (too large to sound its note above the next hole) shows "too large", with a hint to make it smaller, instead of NaN; spacings and cutoffs that depend on it show "—". The diagram leaves such a hole out instead of drawing it at a NaN position
 - Sizing caps every hole: after a key or tube change, a hole too large for its note is reduced to the largest size that fits, rounded down (drill sizes for a picked or typed tube, 0.1 mm / 0.001" for a key). Holes are capped bottom-up, since each is placed against the one below. Before, the thumb hole came out too large in key 1 and key 4 (HB-trad) and for D on the wider catalog tubes, and a lower hole on the 1" and 3/4" Schedule 40 tubes in the highest keys. Now every hole fits in all 1728 key/tuning/unit/tube combinations. A diameter typed by the user is never changed
+- A capped hole gets an ⓘ icon before its diameter; its tooltip (title, also the aria-label) gives the sized and the capped diameter and why. Typing that diameter removes the icon; the next sizing (key, tube or unit change) replaces all icons
 - Only the hole that is too large shows "too large"; holes above it, which cannot be placed because each hole is placed against the one below, show "—"
 - The diagram follows such a change: it used to keep the previous drawing whenever the top hole had no position; now unplaced holes are left out, and a design that cannot be drawn at all clears the diagram
 

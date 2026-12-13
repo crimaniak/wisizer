@@ -39,6 +39,16 @@ class FormAdapter {
 	static TOO_LARGE_HINT = 'This hole is too large to sound its note above the next hole: make it smaller.';
 	static NO_VALUE = '—';                // shown for a spacing or cutoff that cannot be calculated
 
+	// id of the info icon before hole i's diameter
+	static capNoteId(i) { return 'capNote' + (i + 1); }
+
+	// text of the info icon for a hole that sizing reduced from sized to capped
+	static capNoteText(sized, capped, unit) {
+		const size = (v) => (unit.suffix ? v + unit.suffix : `${v} ${unit.label}`);
+		return `Reduced from ${size(sized)} to ${size(capped)}: at ${size(sized)} this hole is too large ` +
+			'to sound its note above the next hole.';
+	}
+
 	constructor(document) {
 		this.document = document;
 		this.form = document.forms.fluteForm;
@@ -139,6 +149,19 @@ class FormAdapter {
 	}
 
 	writeHoleDiameter(i, diameter) { this.form[FormAdapter.holeField('diam', i)].value = diameter; }
+
+	// Shows the info icon of every hole in caps (hole index -> { sized, capped },
+	// in the unit's values) and hides the others.
+	writeCapNotes(caps, unit) {
+		for (let i = 0; i < WhistleDesign.HOLE_COUNT; i++) {
+			const icon = this.document.getElementById(FormAdapter.capNoteId(i));
+			const cap = caps.get(i);
+			const text = cap ? FormAdapter.capNoteText(cap.sized, cap.capped, unit) : '';
+			icon.hidden = !cap;
+			icon.title = text;
+			icon.setAttribute('aria-label', text);
+		}
+	}
 
 	writeTemperature(celsius) {
 		this.form.tempC.value = celsius;

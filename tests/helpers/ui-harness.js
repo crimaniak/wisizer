@@ -229,6 +229,9 @@ function createPage({ innerWidth = 1280 } = {}) {
 			[k, f instanceof FakeSelect ? f.selectedIndex : f.value])),
 		keyheader: elements.keyheader.textContent,
 		canvasheader: elements.canvasheader.textContent,
+		// info icons shown before hole diameters: { capNote3: tooltip }
+		capNotes: Object.fromEntries(Object.entries(elements)
+			.filter(([id, el]) => id.startsWith('capNote') && !el.hidden).map(([id, el]) => [id, el.title])),
 		// one line per SVG element: [tag, 'name=value ...', text?]
 		draw: page.diagram().map(([tag, attrs, ...text]) =>
 			[tag, Object.entries(attrs).map(([k, v]) => `${k}=${v}`).join(' '), ...text]),

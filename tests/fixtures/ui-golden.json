@@ -80,6 +80,7 @@
 		},
 		"keyheader": "key undefined",
 		"canvasheader": "Diagram: key undefined",
+		"capNotes": {},
 		"draw": []
 	},
 	"key 1, mm, HB-trad": {
@@ -163,6 +164,9 @@
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
+		"capNotes": {
+			"capNote2": "Reduced from 3.9 mm to 3.8 mm: at 3.9 mm this hole is too large to sound its note above the next hole."
+		},
 		"draw": [
 			["svg", "width=1155.224 height=97.467 viewBox=-15.224 -15.224 1155.224 97.467 role=img aria-label=Instrument diagram"],
 			["rect", "x=-15.224 y=-15.224 width=1155.224 height=97.467 fill=#ffffff"],
@@ -280,6 +284,7 @@
 		},
 		"keyheader": "F#",
 		"canvasheader": "Diagram: F#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1154.935 height=99.221 viewBox=-14.935 -14.935 1154.935 99.221 role=img aria-label=Instrument diagram"],
 			["rect", "x=-14.935 y=-14.935 width=1154.935 height=99.221 fill=#ffffff"],
@@ -398,6 +403,7 @@
 		},
 		"keyheader": "F",
 		"canvasheader": "Diagram: F",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1154.652 height=95.819 viewBox=-14.652 -14.652 1154.652 95.819 role=img aria-label=Instrument diagram"],
 			["rect", "x=-14.652 y=-14.652 width=1154.652 height=95.819 fill=#ffffff"],
@@ -516,6 +522,9 @@
 		},
 		"keyheader": "E",
 		"canvasheader": "Diagram: E",
+		"capNotes": {
+			"capNote2": "Reduced from 4.7 mm to 4.6 mm: at 4.7 mm this hole is too large to sound its note above the next hole."
+		},
 		"draw": [
 			["svg", "width=1154.393 height=97.11 viewBox=-14.393 -14.393 1154.393 97.11 role=img aria-label=Instrument diagram"],
 			["rect", "x=-14.393 y=-14.393 width=1154.393 height=97.11 fill=#ffffff"],
@@ -635,6 +644,7 @@
 		},
 		"keyheader": "Eb",
 		"canvasheader": "Diagram: Eb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1154.141 height=93.83 viewBox=-14.141 -14.141 1154.141 93.83 role=img aria-label=Instrument diagram"],
 			["rect", "x=-14.141 y=-14.141 width=1154.141 height=93.83 fill=#ffffff"],
@@ -755,6 +765,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.91 height=94.734 viewBox=-13.91 -13.91 1153.91 94.734 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.91 y=-13.91 width=1153.91 height=94.734 fill=#ffffff"],
@@ -876,6 +887,7 @@
 		},
 		"keyheader": "C#",
 		"canvasheader": "Diagram: C#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.686 height=91.599 viewBox=-13.686 -13.686 1153.686 91.599 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.686 y=-13.686 width=1153.686 height=91.599 fill=#ffffff"],
@@ -997,6 +1009,7 @@
 		},
 		"keyheader": "C",
 		"canvasheader": "Diagram: C",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.48 height=92.198 viewBox=-13.48 -13.48 1153.48 92.198 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.48 y=-13.48 width=1153.48 height=92.198 fill=#ffffff"],
@@ -1119,6 +1132,7 @@
 		},
 		"keyheader": "B",
 		"canvasheader": "Diagram: B",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.28 height=89.202 viewBox=-13.28 -13.28 1153.28 89.202 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.28 y=-13.28 width=1153.28 height=89.202 fill=#ffffff"],
@@ -1242,6 +1256,7 @@
 		},
 		"keyheader": "Bb",
 		"canvasheader": "Diagram: Bb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.72 height=92.078 viewBox=-13.72 -13.72 1153.72 92.078 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.72 y=-13.72 width=1153.72 height=92.078 fill=#ffffff"],
@@ -1366,6 +1381,7 @@
 		},
 		"keyheader": "A",
 		"canvasheader": "Diagram: A",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.506 height=89.089 viewBox=-13.506 -13.506 1153.506 89.089 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.506 y=-13.506 width=1153.506 height=89.089 fill=#ffffff"],
@@ -1491,6 +1507,7 @@
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.314 height=91.914 viewBox=-13.314 -13.314 1153.314 91.914 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.314 y=-13.314 width=1153.314 height=91.914 fill=#ffffff"],
@@ -1617,6 +1634,7 @@
 		},
 		"keyheader": "Low G",
 		"canvasheader": "Diagram: Low G",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.124 height=88.939 viewBox=-13.124 -13.124 1153.124 88.939 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.124 y=-13.124 width=1153.124 height=88.939 fill=#ffffff"],
@@ -1745,6 +1763,7 @@
 		},
 		"keyheader": "Low F#",
 		"canvasheader": "Diagram: Low F#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.952 height=91.661 viewBox=-12.952 -12.952 1152.952 91.661 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.952 y=-12.952 width=1152.952 height=91.661 fill=#ffffff"],
@@ -1874,6 +1893,7 @@
 		},
 		"keyheader": "Low F",
 		"canvasheader": "Diagram: Low F",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.783 height=88.694 viewBox=-12.783 -12.783 1152.783 88.694 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.783 y=-12.783 width=1152.783 height=88.694 fill=#ffffff"],
@@ -2004,6 +2024,7 @@
 		},
 		"keyheader": "Low E",
 		"canvasheader": "Diagram: Low E",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.623 height=85.906 viewBox=-12.623 -12.623 1152.623 85.906 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.623 y=-12.623 width=1152.623 height=85.906 fill=#ffffff"],
@@ -2136,6 +2157,7 @@
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.48 height=90.023 viewBox=-12.48 -12.48 1152.48 90.023 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.48 y=-12.48 width=1152.48 height=90.023 fill=#ffffff"],
@@ -2269,6 +2291,7 @@
 		},
 		"keyheader": "Low D",
 		"canvasheader": "Diagram: Low D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.339 height=87.167 viewBox=-12.339 -12.339 1152.339 87.167 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.339 y=-12.339 width=1152.339 height=87.167 fill=#ffffff"],
@@ -2404,6 +2427,7 @@
 		},
 		"keyheader": "Low C#",
 		"canvasheader": "Diagram: Low C#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.205 height=84.466 viewBox=-12.205 -12.205 1152.205 84.466 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.205 y=-12.205 width=1152.205 height=84.466 fill=#ffffff"],
@@ -2541,6 +2565,7 @@
 		},
 		"keyheader": "Low C",
 		"canvasheader": "Diagram: Low C",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.736 height=86.871 viewBox=-11.736 -11.736 1151.736 86.871 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.736 y=-11.736 width=1151.736 height=86.871 fill=#ffffff"],
@@ -2680,6 +2705,7 @@
 		},
 		"keyheader": "Low B",
 		"canvasheader": "Diagram: Low B",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.636 height=84.185 viewBox=-11.636 -11.636 1151.636 84.185 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.636 y=-11.636 width=1151.636 height=84.185 fill=#ffffff"],
@@ -2821,6 +2847,7 @@
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.545 height=84.819 viewBox=-11.545 -11.545 1151.545 84.819 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.545 y=-11.545 width=1151.545 height=84.819 fill=#ffffff"],
@@ -2964,6 +2991,7 @@
 		},
 		"keyheader": "Bass A",
 		"canvasheader": "Diagram: Bass A",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.457 height=82.253 viewBox=-11.457 -11.457 1151.457 82.253 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.457 y=-11.457 width=1151.457 height=82.253 fill=#ffffff"],
@@ -3109,6 +3137,7 @@
 		},
 		"keyheader": "Bass G#",
 		"canvasheader": "Diagram: Bass G#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.374 height=79.849 viewBox=-11.374 -11.374 1151.374 79.849 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.374 y=-11.374 width=1151.374 height=79.849 fill=#ffffff"],
@@ -3256,6 +3285,7 @@
 		},
 		"keyheader": "Bass G",
 		"canvasheader": "Diagram: Bass G",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.295 height=77.567 viewBox=-11.295 -11.295 1151.295 77.567 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.295 y=-11.295 width=1151.295 height=77.567 fill=#ffffff"],
@@ -3406,6 +3436,7 @@
 		},
 		"keyheader": "Bass F#",
 		"canvasheader": "Diagram: Bass F#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.467 height=77.66 viewBox=-11.467 -11.467 1151.467 77.66 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.467 y=-11.467 width=1151.467 height=77.66 fill=#ffffff"],
@@ -3558,6 +3589,7 @@
 		},
 		"keyheader": "Bass F",
 		"canvasheader": "Diagram: Bass F",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.384 height=75.51 viewBox=-11.384 -11.384 1151.384 75.51 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.384 y=-11.384 width=1151.384 height=75.51 fill=#ffffff"],
@@ -3713,6 +3745,7 @@
 		},
 		"keyheader": "Bass E",
 		"canvasheader": "Diagram: Bass E",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.305 height=73.487 viewBox=-11.305 -11.305 1151.305 73.487 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.305 y=-11.305 width=1151.305 height=73.487 fill=#ffffff"],
@@ -3871,6 +3904,7 @@
 		},
 		"keyheader": "Bass Eb",
 		"canvasheader": "Diagram: Bass Eb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.233 height=74.717 viewBox=-11.233 -11.233 1151.233 74.717 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.233 y=-11.233 width=1151.233 height=74.717 fill=#ffffff"],
@@ -4032,6 +4066,7 @@
 		},
 		"keyheader": "Bass D",
 		"canvasheader": "Diagram: Bass D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.162 height=72.725 viewBox=-11.162 -11.162 1151.162 72.725 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.162 y=-11.162 width=1151.162 height=72.725 fill=#ffffff"],
@@ -4197,6 +4232,7 @@
 		},
 		"keyheader": "Bass C#",
 		"canvasheader": "Diagram: Bass C#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.096 height=70.872 viewBox=-11.096 -11.096 1151.096 70.872 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.096 y=-11.096 width=1151.096 height=70.872 fill=#ffffff"],
@@ -4366,6 +4402,7 @@
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.034 height=69.112 viewBox=-11.034 -11.034 1151.034 69.112 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.034 y=-11.034 width=1151.034 height=69.112 fill=#ffffff"],
@@ -4539,6 +4576,7 @@
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1155.224 height=97.467 viewBox=-15.224 -15.224 1155.224 97.467 role=img aria-label=Instrument diagram"],
 			["rect", "x=-15.224 y=-15.224 width=1155.224 height=97.467 fill=#ffffff"],
@@ -4656,6 +4694,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.91 height=94.734 viewBox=-13.91 -13.91 1153.91 94.734 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.91 y=-13.91 width=1153.91 height=94.734 fill=#ffffff"],
@@ -4776,6 +4815,7 @@
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.314 height=91.914 viewBox=-13.314 -13.314 1153.314 91.914 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.314 y=-13.314 width=1153.314 height=91.914 fill=#ffffff"],
@@ -4902,6 +4942,7 @@
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.48 height=90.023 viewBox=-12.48 -12.48 1152.48 90.023 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.48 y=-12.48 width=1152.48 height=90.023 fill=#ffffff"],
@@ -5035,6 +5076,7 @@
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.545 height=84.819 viewBox=-11.545 -11.545 1151.545 84.819 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.545 y=-11.545 width=1151.545 height=84.819 fill=#ffffff"],
@@ -5177,6 +5219,7 @@
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.034 height=69.112 viewBox=-11.034 -11.034 1151.034 69.112 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.034 y=-11.034 width=1151.034 height=69.112 fill=#ffffff"],
@@ -5349,6 +5392,7 @@
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1155.224 height=97.467 viewBox=-15.224 -15.224 1155.224 97.467 role=img aria-label=Instrument diagram"],
 			["rect", "x=-15.224 y=-15.224 width=1155.224 height=97.467 fill=#ffffff"],
@@ -5466,6 +5510,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.91 height=94.734 viewBox=-13.91 -13.91 1153.91 94.734 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.91 y=-13.91 width=1153.91 height=94.734 fill=#ffffff"],
@@ -5586,6 +5631,7 @@
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.314 height=91.914 viewBox=-13.314 -13.314 1153.314 91.914 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.314 y=-13.314 width=1153.314 height=91.914 fill=#ffffff"],
@@ -5712,6 +5758,7 @@
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.48 height=90.023 viewBox=-12.48 -12.48 1152.48 90.023 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.48 y=-12.48 width=1152.48 height=90.023 fill=#ffffff"],
@@ -5845,6 +5892,7 @@
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.545 height=84.819 viewBox=-11.545 -11.545 1151.545 84.819 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.545 y=-11.545 width=1151.545 height=84.819 fill=#ffffff"],
@@ -5987,6 +6035,7 @@
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.034 height=69.112 viewBox=-11.034 -11.034 1151.034 69.112 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.034 y=-11.034 width=1151.034 height=69.112 fill=#ffffff"],
@@ -6159,6 +6208,7 @@
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1156.232 height=95.954 viewBox=-16.232 -16.232 1156.232 95.954 role=img aria-label=Instrument diagram"],
 			["rect", "x=-16.232 y=-16.232 width=1156.232 height=95.954 fill=#ffffff"],
@@ -6276,6 +6326,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1154.666 height=94.303 viewBox=-14.666 -14.666 1154.666 94.303 role=img aria-label=Instrument diagram"],
 			["rect", "x=-14.666 y=-14.666 width=1154.666 height=94.303 fill=#ffffff"],
@@ -6396,6 +6447,7 @@
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.299 height=93.771 viewBox=-13.299 -13.299 1153.299 93.771 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.299 y=-13.299 width=1153.299 height=93.771 fill=#ffffff"],
@@ -6522,6 +6574,7 @@
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.468 height=90.036 viewBox=-12.468 -12.468 1152.468 90.036 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.468 y=-12.468 width=1152.468 height=90.036 fill=#ffffff"],
@@ -6655,6 +6708,7 @@
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.847 height=87.273 viewBox=-11.847 -11.847 1151.847 87.273 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.847 y=-11.847 width=1151.847 height=87.273 fill=#ffffff"],
@@ -6797,6 +6851,7 @@
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.029 height=71.826 viewBox=-11.029 -11.029 1151.029 71.826 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.029 y=-11.029 width=1151.029 height=71.826 fill=#ffffff"],
@@ -6969,6 +7024,9 @@
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
+		"capNotes": {
+			"capNote2": "Reduced from 0.146\" to 0.145\": at 0.146\" this hole is too large to sound its note above the next hole."
+		},
 		"draw": [
 			["svg", "width=1156.232 height=95.954 viewBox=-16.232 -16.232 1156.232 95.954 role=img aria-label=Instrument diagram"],
 			["rect", "x=-16.232 y=-16.232 width=1156.232 height=95.954 fill=#ffffff"],
@@ -7086,6 +7144,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1154.666 height=94.303 viewBox=-14.666 -14.666 1154.666 94.303 role=img aria-label=Instrument diagram"],
 			["rect", "x=-14.666 y=-14.666 width=1154.666 height=94.303 fill=#ffffff"],
@@ -7206,6 +7265,7 @@
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.299 height=93.771 viewBox=-13.299 -13.299 1153.299 93.771 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.299 y=-13.299 width=1153.299 height=93.771 fill=#ffffff"],
@@ -7332,6 +7392,7 @@
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.468 height=90.036 viewBox=-12.468 -12.468 1152.468 90.036 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.468 y=-12.468 width=1152.468 height=90.036 fill=#ffffff"],
@@ -7465,6 +7526,7 @@
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.847 height=87.273 viewBox=-11.847 -11.847 1151.847 87.273 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.847 y=-11.847 width=1151.847 height=87.273 fill=#ffffff"],
@@ -7607,6 +7669,7 @@
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.029 height=71.826 viewBox=-11.029 -11.029 1151.029 71.826 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.029 y=-11.029 width=1151.029 height=71.826 fill=#ffffff"],
@@ -7779,6 +7842,7 @@
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1156.232 height=95.954 viewBox=-16.232 -16.232 1156.232 95.954 role=img aria-label=Instrument diagram"],
 			["rect", "x=-16.232 y=-16.232 width=1156.232 height=95.954 fill=#ffffff"],
@@ -7896,6 +7960,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1154.666 height=94.303 viewBox=-14.666 -14.666 1154.666 94.303 role=img aria-label=Instrument diagram"],
 			["rect", "x=-14.666 y=-14.666 width=1154.666 height=94.303 fill=#ffffff"],
@@ -8016,6 +8081,7 @@
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.299 height=93.771 viewBox=-13.299 -13.299 1153.299 93.771 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.299 y=-13.299 width=1153.299 height=93.771 fill=#ffffff"],
@@ -8142,6 +8208,7 @@
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1152.468 height=90.036 viewBox=-12.468 -12.468 1152.468 90.036 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.468 y=-12.468 width=1152.468 height=90.036 fill=#ffffff"],
@@ -8275,6 +8342,7 @@
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.847 height=87.273 viewBox=-11.847 -11.847 1151.847 87.273 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.847 y=-11.847 width=1151.847 height=87.273 fill=#ffffff"],
@@ -8417,6 +8485,7 @@
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1151.029 height=71.826 viewBox=-11.029 -11.029 1151.029 71.826 role=img aria-label=Instrument diagram"],
 			["rect", "x=-11.029 y=-11.029 width=1151.029 height=71.826 fill=#ffffff"],
@@ -8588,6 +8657,7 @@
 		},
 		"keyheader": "D A=442",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.928 height=94.992 viewBox=-13.928 -13.928 1153.928 94.992 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.928 y=-13.928 width=1153.928 height=94.992 fill=#ffffff"],
@@ -8708,6 +8778,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.91 height=94.734 viewBox=-13.91 -13.91 1153.91 94.734 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.91 y=-13.91 width=1153.91 height=94.734 fill=#ffffff"],
@@ -8829,6 +8900,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.909 height=94.727 viewBox=-13.909 -13.909 1153.909 94.727 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.909 y=-13.909 width=1153.909 height=94.727 fill=#ffffff"],
@@ -8949,6 +9021,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.909 height=94.722 viewBox=-13.909 -13.909 1153.909 94.722 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.909 y=-13.909 width=1153.909 height=94.722 fill=#ffffff"],
@@ -9069,6 +9142,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.909 height=94.727 viewBox=-13.909 -13.909 1153.909 94.727 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.909 y=-13.909 width=1153.909 height=94.727 fill=#ffffff"],
@@ -9190,6 +9264,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.928 height=94.992 viewBox=-13.928 -13.928 1153.928 94.992 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.928 y=-13.928 width=1153.928 height=94.992 fill=#ffffff"],
@@ -9308,6 +9383,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.944 height=95.215 viewBox=-13.944 -13.944 1153.944 95.215 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.944 y=-13.944 width=1153.944 height=95.215 fill=#ffffff"],
@@ -9428,6 +9504,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1154.015 height=96.216 viewBox=-14.015 -14.015 1154.015 96.216 role=img aria-label=Instrument diagram"],
 			["rect", "x=-14.015 y=-14.015 width=1154.015 height=96.216 fill=#ffffff"],
@@ -9548,6 +9625,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.927 height=94.984 viewBox=-13.927 -13.927 1153.927 94.984 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.927 y=-13.927 width=1153.927 height=94.984 fill=#ffffff"],
@@ -9669,6 +9747,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.91 height=94.734 viewBox=-13.91 -13.91 1153.91 94.734 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.91 y=-13.91 width=1153.91 height=94.734 fill=#ffffff"],
@@ -9790,6 +9869,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.91 height=94.734 viewBox=-13.91 -13.91 1153.91 94.734 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.91 y=-13.91 width=1153.91 height=94.734 fill=#ffffff"],
@@ -9911,6 +9991,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.916 height=98.747 viewBox=-13.916 -13.916 1153.916 98.747 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.916 y=-13.916 width=1153.916 height=98.747 fill=#ffffff"],
@@ -10031,6 +10112,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1154.672 height=97.461 viewBox=-14.672 -14.672 1154.672 97.461 role=img aria-label=Instrument diagram"],
 			["rect", "x=-14.672 y=-14.672 width=1154.672 height=97.461 fill=#ffffff"],
@@ -10151,6 +10233,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=768.569 height=75.968 viewBox=-12.569 -12.569 768.569 75.968 role=img aria-label=Instrument diagram"],
 			["rect", "x=-12.569 y=-12.569 width=768.569 height=75.968 fill=#ffffff"],
@@ -10272,6 +10355,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1153.91 height=94.734 viewBox=-13.91 -13.91 1153.91 94.734 role=img aria-label=Instrument diagram"],
 			["rect", "x=-13.91 y=-13.91 width=1153.91 height=94.734 fill=#ffffff"],
@@ -10393,6 +10477,7 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1157.816 height=94.709 viewBox=-17.816 -17.816 1157.816 94.709 role=img aria-label=Instrument diagram"],
 			["rect", "x=-17.816 y=-17.816 width=1157.816 height=94.709 fill=#ffffff"],
@@ -10513,6 +10598,9 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {
+			"capNote2": "Reduced from 0.297\" to 0.27\": at 0.297\" this hole is too large to sound its note above the next hole."
+		},
 		"draw": [
 			["svg", "width=1161.405 height=134.572 viewBox=-21.405 -21.405 1161.405 134.572 role=img aria-label=Instrument diagram"],
 			["rect", "x=-21.405 y=-21.405 width=1161.405 height=134.572 fill=#ffffff"],
@@ -10633,6 +10721,9 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {
+			"capNote2": "Reduced from 6 mm to 5.5 mm: at 6 mm this hole is too large to sound its note above the next hole."
+		},
 		"draw": [
 			["svg", "width=1157.087 height=111.652 viewBox=-17.087 -17.087 1157.087 111.652 role=img aria-label=Instrument diagram"],
 			["rect", "x=-17.087 y=-17.087 width=1157.087 height=111.652 fill=#ffffff"],
@@ -10753,6 +10844,9 @@
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
+		"capNotes": {
+			"capNote2": "Reduced from 7.5 mm to 6.5 mm: at 7.5 mm this hole is too large to sound its note above the next hole."
+		},
 		"draw": [
 			["svg", "width=1159.124 height=130.055 viewBox=-19.124 -19.124 1159.124 130.055 role=img aria-label=Instrument diagram"],
 			["rect", "x=-19.124 y=-19.124 width=1159.124 height=130.055 fill=#ffffff"],
@@ -10873,6 +10967,9 @@
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
+		"capNotes": {
+			"capNote4": "Reduced from 11.5 mm to 10.5 mm: at 11.5 mm this hole is too large to sound its note above the next hole."
+		},
 		"draw": [
 			["svg", "width=1168.445 height=203.826 viewBox=-28.445 -28.445 1168.445 203.826 role=img aria-label=Instrument diagram"],
 			["rect", "x=-28.445 y=-28.445 width=1168.445 height=203.826 fill=#ffffff"],
@@ -10988,6 +11085,7 @@
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
+		"capNotes": {},
 		"draw": [
 			["svg", "width=1168.448 height=203.847 viewBox=-28.448 -28.448 1168.448 203.847 role=img aria-label=Instrument diagram"],
 			["rect", "x=-28.448 y=-28.448 width=1168.448 height=203.847 fill=#ffffff"],

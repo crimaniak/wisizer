@@ -229,3 +229,7 @@ h6, dt { cursor: pointer; }
 /* instrument diagram (SVG) */
 .diagram { margin: 0.5em 0; overflow-x: auto; }
 .diagram svg { display: block; }
+
+/* info icon before a hole diameter that sizing reduced; keeps its space when hidden */
+.cap-note { cursor: help; color: #7a5c00; margin-right: 0.2em; }
+.cap-note[hidden] { display: inline; visibility: hidden; }

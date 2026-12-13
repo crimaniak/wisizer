@@ -219,6 +219,57 @@ describe('sizing caps holes so they fit', () => {
 	});
 });
 
+describe('info icon on a capped hole', () => {
+	const HB_TRAD = 1;
+	const icon = (page, n) => page.elements['capNote' + n];
+	const shown = (page) => [1, 2, 3, 4, 5, 6, 7].filter((n) => !icon(page, n).hidden);
+	function cappedPage() {   // key 1, HB-trad: the thumb hole is reduced from 3.9 to 3.8 mm
+		const page = createPage();
+		page.load();
+		page.change('intonation', HB_TRAD);
+		page.change('key', 1);
+		return page;
+	}
+
+	test('shown before the capped diameter, with the sizes in its tooltip', () => {
+		const page = cappedPage();
+		assert.deepStrictEqual(shown(page), [2]);
+		const text = 'Reduced from 3.9 mm to 3.8 mm: at 3.9 mm this hole is too large to sound its note above the next hole.';
+		assert.strictEqual(icon(page, 2).title, text);
+		assert.strictEqual(icon(page, 2).getAttribute('aria-label'), text);
+		assert.strictEqual(icon(page, 1).title, '');
+	});
+
+	test('in inches the sizes are in inches', () => {
+		const page = cappedPage();
+		page.change('convert', INCHES);
+		assert.deepStrictEqual(shown(page), [2]);
+		assert.match(icon(page, 2).title, /^Reduced from 0\.146" to 0\.145": at 0\.146" /);
+	});
+
+	test('typing that diameter removes the icon; typing another one does not', () => {
+		const page = cappedPage();
+		page.change('diam3', '4.5');
+		assert.deepStrictEqual(shown(page), [2]);
+		page.change('diam2', '3.8');
+		assert.deepStrictEqual(shown(page), []);
+		assert.strictEqual(icon(page, 2).title, '');
+	});
+
+	test('resizing without a cap removes the icon', () => {
+		const page = cappedPage();
+		page.change('key', KEY_D);
+		assert.deepStrictEqual(shown(page), []);
+	});
+
+	test('other changes keep it', () => {
+		const page = cappedPage();
+		page.change('tempC', '20');
+		page.change('freq3', '1320');
+		assert.deepStrictEqual(shown(page), [2]);
+	});
+});
+
 describe('page lifecycle', () => {
 	test('loads exactly our scripts, in index.html order', () => {
 		const { SCRIPTS } = require('./helpers/ui-harness.js');

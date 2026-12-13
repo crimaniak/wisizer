@@ -29,6 +29,7 @@ class App {
 		this.renderer = new WhistleRenderer(new SvgPainter(document, document.getElementById('diagram')), window);
 		this.design = null;    // last design read from the form
 		this.result = null;    // its calculation result
+		this.caps = new Map(); // holes reduced by the last sizing: index -> { sized, capped }
 	}
 
 	start() {
@@ -44,6 +45,7 @@ class App {
 		on(FormAdapter.TUBE_FIELDS, () => this.changeTube());
 		on(['tubePreset'], () => this.pickTube());
 		on(FormAdapter.DESIGN_FIELDS, () => this.calculate());
+		FormAdapter.holeFields('diam').forEach((name, i) => on([name], () => this.typeHoleDiameter(i)));
 		on(['tempC'], () => this.setTemperature(this.form.field('tempC').value));
 		on(['tempF'], () => this.setTemperature(Temperature.fahrenheitToCelsius(this.form.field('tempF').value)));
 		on(['slideCents'], () => this.updateSlide());
@@ -87,15 +89,19 @@ class App {
 	}
 
 	applySizing(rule, unit) {
-		this.form.writeSizes(rule.apply(this.form.readTube(unit), unit));
-		this.capHoles(rule, unit);
+		const sizes = rule.apply(this.form.readTube(unit), unit);
+		this.form.writeSizes(sizes);
+		this.capHoles(rule, unit, sizes.holeDiameters);
+		this.form.writeCapNotes(this.caps, unit);
 	}
 
 	// A sized hole can be too large to sound its note above the next hole;
-	// then use the largest size that fits, rounded down to the rule's steps.
+	// then use the largest size that fits, rounded down to the rule's steps,
+	// and remember both sizes in this.caps (hole index -> { sized, capped }).
 	// Holes are capped bottom-up, because each one is placed against the hole
 	// below it. Sizes typed by the user are left alone.
-	capHoles(rule, unit) {
+	capHoles(rule, unit, sized) {
+		this.caps = new Map();
 		for (let i = WhistleDesign.HOLE_COUNT - 1; i >= 0; i--) {
 			const design = this.form.readDesign(unit);
 			const hole = design.holes[i];
@@ -103,8 +109,16 @@ class App {
 			const largest = WhistleModel.largestFittingDiameter(design, i);
 			if (largest === null || largest === hole.diameter) continue;
 			const capped = unit.floor(largest, rule.holeSteps(unit));
-			if (capped > 0) this.form.writeHoleDiameter(i, capped);
+			if (capped <= 0) continue;
+			this.form.writeHoleDiameter(i, capped);
+			this.caps.set(i, { sized: sized[i], capped });
 		}
+	}
+
+	// a diameter typed by the user replaces the capped size: drop its note
+	typeHoleDiameter(i) {
+		if (!this.caps.delete(i)) return;
+		this.form.writeCapNotes(this.caps, this.form.unit);
 	}
 
 	setTemperature(celsius) {
