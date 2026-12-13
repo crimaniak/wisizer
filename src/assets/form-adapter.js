@@ -35,6 +35,9 @@ class FormAdapter {
 	}
 
 	static CUSTOM_TUBE = '';              // tube picker value for a non-standard tube
+	static TOO_LARGE = 'too large';       // shown instead of the distance of a hole that does not fit
+	static TOO_LARGE_HINT = 'This hole is too large to sound its note above the next hole: make it smaller.';
+	static NO_VALUE = '—';                // shown for a spacing or cutoff that cannot be calculated
 
 	constructor(document) {
 		this.document = document;
@@ -149,19 +152,24 @@ class FormAdapter {
 		const cents = (freq) => Music.formatSigned(Music.centsOffset(freq, calib));
 		const hole = (prefix, i) => f[FormAdapter.holeField(prefix, i)];
 
+		// a value that cannot be calculated (no position for a hole) shows a dash
+		const orDash = (value, show) => (Number.isFinite(value) ? show(value) : FormAdapter.NO_VALUE);
+
 		design.holes.forEach((h, i) => {
+			const fits = !h.isOpen || result.holeFits(i);
 			hole('note', i).value = Music.noteName(h.frequency, calib);
 			hole('centsdiff', i).value = cents(h.frequency);
 			hole('diam', i).value = unit.round(h.diameter);
-			hole('result', i).value = h.isOpen ? unit.format(result.distanceFromEnd(i)) : 0;
-			hole('cutoff', i).value = h.isOpen ? FormAdapter.roundTo(10 * result.cutoffs[i], 1) : 0;
+			hole('result', i).value = !h.isOpen ? 0 : fits ? unit.format(result.distanceFromEnd(i)) : FormAdapter.TOO_LARGE;
+			hole('result', i).title = fits ? '' : FormAdapter.TOO_LARGE_HINT;
+			hole('cutoff', i).value = h.isOpen ? orDash(10 * result.cutoffs[i], (v) => FormAdapter.roundTo(v, 1)) : 0;
 		});
 		f.noteEnd.value = Music.noteName(design.endFrequency, calib);
 		f.centsdiffEnd.value = cents(design.endFrequency);
 
 		const x = result.holePositions;
 		for (const { field, from, to, ifOpen } of FormAdapter.SPACINGS)
-			f[field].value = ifOpen === undefined || design.holes[ifOpen].isOpen ? unit.format(x[to] - x[from]) : 0;
+			f[field].value = ifOpen === undefined || design.holes[ifOpen].isOpen ? orDash(x[to] - x[from], (v) => unit.format(v)) : 0;
 
 		f.diamEmb1.value = unit.round(design.embouchure.length);
 		f.diamEmb2.value = unit.round(design.embouchure.width);

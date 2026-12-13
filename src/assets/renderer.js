@@ -64,7 +64,9 @@ class WhistleRenderer {
 		const gx = sc * length;               // tube length
 		const gy = sc * design.bore;          // bore height
 		const gz = sc * design.tube.wall;     // wall thickness
-		const holes = design.holes.map((hole, i) => ({ x: sc * positions[i], d: sc * hole.diameter }));
+		// a hole with no position (too large for its note) is not drawn
+		const holes = design.holes.map((hole, i) => ({ x: sc * positions[i], d: sc * hole.diameter, fits: result.holeFits(i) }));
+		const drawable = holes.filter((h) => h.fits);
 		const holeShape = ({ x, d }, fill) => ({ type: 'ellipse', x: x - d, y: gy / 2 - d / 2, width: d, height: d, fill });
 
 		const bounds = {
@@ -86,10 +88,11 @@ class WhistleRenderer {
 
 		const emb = design.embouchure;
 		shapes.push({ type: 'rect', x: 0, y: (gy - sc * emb.width) / 2, width: sc * emb.length, height: sc * emb.width, fill: C.embouchure });
-		shapes.push(...holes.map((hole) => holeShape(hole, C.hole)));
-		shapes.push(holeShape(holes[WhistleDesign.THUMB_HOLE], C.thumbHole));
-		holes.forEach(({ x, d }, i) => {
-			if (d > 0) shapes.push({ type: 'text', x: x - d + R.LABEL_OFFSET, y: gy + gz, text: R.HOLE_LABELS[i], fill: C.labels });
+		shapes.push(...drawable.map((hole) => holeShape(hole, C.hole)));
+		const thumb = holes[WhistleDesign.THUMB_HOLE];
+		if (thumb.fits) shapes.push(holeShape(thumb, C.thumbHole));
+		holes.forEach(({ x, d, fits }, i) => {
+			if (d > 0 && fits) shapes.push({ type: 'text', x: x - d + R.LABEL_OFFSET, y: gy + gz, text: R.HOLE_LABELS[i], fill: C.labels });
 		});
 		return { bounds, shapes };
 	}

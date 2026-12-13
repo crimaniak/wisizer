@@ -120,6 +120,11 @@ class AcousticResult {
 	}
 
 	distanceFromEnd(hole) { return this.tubeLength - this.holePositions[hole]; }
+
+	// false when no position gives the hole its note: the hole is too large
+	// to sound that note above the hole below it (its position equation has
+	// no real solution)
+	holeFits(hole) { return !Number.isNaN(this.holePositions[hole]); }
 	get embouchureFromEnd() { return this.tubeLength - this.embouchureCorrection; }
 	halfWavelength(freq) { return WhistleModel.halfWavelength(this.soundSpeed, freq); }
 }

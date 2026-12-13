@@ -1,5 +1,10 @@
 # Changelog
 
+## Holes too large for their note
+
+- A hole whose position equation has no solution (too large to sound its note above the next hole) shows "too large", with a hint to make it smaller, instead of NaN; spacings and cutoffs that depend on it show "—". The diagram leaves such a hole out instead of drawing it at a NaN position
+- Found while testing: the automatic sizing makes the thumb hole too large in key 1 and key 4 (HB-trad) and for D on the wider catalog tubes
+
 ## Refactoring, phase 6 (SVG diagram)
 
 - The diagram is drawn as SVG; the jsGraphics library (`wz_jsgraphics.js`, 2005) is removed

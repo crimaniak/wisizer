@@ -5,7 +5,7 @@ const { Tube, Hole, Embouchure, WhistleDesign, WhistleModel } = require('../src/
 global.WhistleDesign = WhistleDesign;   // renderer.js expects the page's globals
 const { WhistleRenderer, SvgPainter } = require('../src/assets/renderer.js');
 
-function dWhistle(holes = [5.5, 5.5, 6.4, 6.0, 5.0, 8.0, 7.0]) {
+function dWhistle(holes = [5.5, 4.5, 6.4, 6.0, 5.0, 8.0, 7.0]) {
 	const scale = Music.INTONATIONS[2].scale(62, 440);
 	const design = new WhistleDesign({
 		tube: new Tube(16, 1),
@@ -72,8 +72,20 @@ describe('WhistleRenderer.layout', () => {
 	test('labels for open holes only', () => {
 		assert.deepStrictEqual(ofType('text').map((t) => t.text), ['T1', 'Th', 'T2', 'T3', 'B1', 'B2', 'B3']);
 		const closed = dWhistle([5.5, 0, 6.4, 6.0, 5.0, 8.0, 7.0]);
+		assert.ok(closed.result.holeFits(1), 'a closed hole counts as fitting');
 		const labels = renderer().r.layout(closed.design, closed.result).shapes.filter((s) => s.type === 'text');
 		assert.deepStrictEqual(labels.map((t) => t.text), ['T1', 'T2', 'T3', 'B1', 'B2', 'B3']);
+	});
+
+	test('a hole too large for its note is left out with its label', () => {
+		const tooLarge = dWhistle([5.5, 6, 6.4, 6.0, 5.0, 8.0, 7.0]);
+		assert.strictEqual(tooLarge.result.holeFits(1), false);
+		const shapes = renderer().r.layout(tooLarge.design, tooLarge.result).shapes;
+		const ellipses = shapes.filter((s) => s.type === 'ellipse');
+		assert.strictEqual(ellipses.length, 6);
+		assert.ok(ellipses.every((e) => e.fill === '#990000'), 'no thumb highlight');
+		assert.ok(shapes.every((s) => Object.values(s).every((v) => typeof v !== 'number' || Number.isFinite(v))));
+		assert.deepStrictEqual(shapes.filter((s) => s.type === 'text').map((t) => t.text), ['T1', 'T2', 'T3', 'B1', 'B2', 'B3']);
 	});
 
 	test('no scene when the geometry is not drawable', () => {

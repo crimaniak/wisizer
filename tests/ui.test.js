@@ -91,6 +91,37 @@ describe('diagram', () => {
 	});
 });
 
+describe('a hole too large for its note', () => {
+	function dPage(thumb) {
+		const page = createPage();
+		page.load();
+		page.change('key', KEY_D);
+		page.change('diam2', thumb);
+		return page;
+	}
+
+	test('shows "too large" with a hint instead of NaN', () => {
+		const f = dPage('6').form;
+		assert.strictEqual(f.result2.value, 'too large');
+		assert.match(f.result2.title, /too large .* make it smaller/);
+		for (const name of ['spacing2', 'cutoff1', 'cutoff2']) assert.strictEqual(f[name].value, '—', name);
+		const values = Object.values(page_fields(f));
+		assert.ok(!values.some((v) => /NaN/.test(v)), 'no NaN on the page');
+	});
+
+	test('the hint goes away once the hole fits', () => {
+		const page = dPage('6');
+		page.change('diam2', '4');
+		assert.match(page.form.result2.value, /^\d+(\.\d)?$/);
+		assert.strictEqual(page.form.result2.title, '');
+	});
+
+	function page_fields(f) {
+		return Object.fromEntries(['result', 'spacing', 'cutoff'].flatMap((p) =>
+			[1, 2, 3, 4, 5, 6, 7].map((i) => [p + i, f[p + i].value])));
+	}
+});
+
 describe('page lifecycle', () => {
 	test('loads exactly our scripts, in index.html order', () => {
 		const { SCRIPTS } = require('./helpers/ui-harness.js');
