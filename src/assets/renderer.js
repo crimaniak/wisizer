@@ -1,5 +1,8 @@
-// renderer.js - draws the instrument diagram (side view to scale: tube, bore,
-// embouchure, holes, 10 mm ticks) with the jsGraphics library.
+// renderer.js - the instrument diagram (side view to scale: tube, bore,
+// embouchure, holes, 10 mm ticks).
+//
+// WhistleRenderer.layout() turns a design and its result into a scene: plain
+// shapes in px. A painter draws a scene; the renderer does not know how.
 
 class WhistleRenderer {
 	static PALETTE = Object.freeze({
@@ -23,8 +26,8 @@ class WhistleRenderer {
 	static MARGIN = 10;                  // px of background around the tube
 	static LABEL_OFFSET = 2;             // px from the hole's left edge
 
-	constructor(containerId, window) {
-		this.containerId = containerId;
+	constructor(painter, window) {
+		this.painter = painter;
 		this.window = window;
 	}
 
@@ -38,54 +41,100 @@ class WhistleRenderer {
 	// Draws a design and its result; does nothing when the geometry is not
 	// drawable yet (e.g. before a key is chosen the length is infinite).
 	draw(design, result) {
+		const scene = this.layout(design, result);
+		if (scene) this.painter.paint(scene);
+	}
+
+	// The diagram as shapes in px, or null when it cannot be drawn. The tube's
+	// top end is at x = 0, the bore spans y = 0..bore; the background (bounds)
+	// extends past it on every side. Shapes are listed back to front:
+	//   rect     { x, y, width, height, fill }
+	//   frame    { x, y, width, height, thickness, stroke }  border outside the rect
+	//   line     { x1, y1, x2, y2, stroke }                  1 px
+	//   ellipse  { x, y, width, height, fill }               bounding box
+	//   text     { x, y, text, fill }                        top-left corner
+	layout(design, result) {
 		const length = result.tubeLength;
 		const positions = result.holePositions;
-		if (!isFinite(length) || length <= 0 || !isFinite(positions[0])) return;
+		if (!isFinite(length) || length <= 0 || !isFinite(positions[0])) return null;
 
 		const C = WhistleRenderer.PALETTE;
 		const R = WhistleRenderer;
-		const jg = new jsGraphics(this.containerId);
 		const sc = this.scale(length);
 		const gx = sc * length;               // tube length
 		const gy = sc * design.bore;          // bore height
 		const gz = sc * design.tube.wall;     // wall thickness
 		const holes = design.holes.map((hole, i) => ({ x: sc * positions[i], d: sc * hole.diameter }));
-		const fillHole = ({ x, d }) => jg.fillEllipse(x - d, gy / 2 - d / 2, d, d);
+		const holeShape = ({ x, d }, fill) => ({ type: 'ellipse', x: x - d, y: gy / 2 - d / 2, width: d, height: d, fill });
 
-		jg.setColor(C.background);
-		jg.fillRect(-1 * (gz + R.MARGIN), -1 * (gz + R.MARGIN), gx + gz + 3 * R.MARGIN, gy + gz + 4 * R.MARGIN);
-		jg.setColor(C.bore);
-		jg.fillRect(0, 0, gx, gy);
-		jg.setColor(C.tube);
-		jg.setStroke(gz);
-		jg.drawRect(-1 * gz, -1 * gz, gx + gz, gy + gz);
-		jg.setStroke(1);
+		const bounds = {
+			x: -1 * (gz + R.MARGIN), y: -1 * (gz + R.MARGIN),
+			width: gx + gz + 3 * R.MARGIN, height: gy + gz + 4 * R.MARGIN,
+		};
+		const shapes = [
+			{ type: 'rect', ...bounds, fill: C.background },
+			{ type: 'rect', x: 0, y: 0, width: gx, height: gy, fill: C.bore },
+			{ type: 'frame', x: 0, y: 0, width: gx, height: gy, thickness: gz, stroke: C.tube },
+		];
 
 		// scale ticks every 10 mm from the bottom end up past the top hole
 		const ticks = Math.ceil(positions[0] / R.TICK_SPACING) + R.EXTRA_TICKS;
-		jg.setColor(C.ticks);
 		for (let i = 1; i <= ticks; i++) {
 			const x = sc * (length - R.TICK_SPACING * i);
-			jg.drawLine(x, gy - R.TICK_HEIGHT, x, gy);
+			shapes.push({ type: 'line', x1: x, y1: gy - R.TICK_HEIGHT, x2: x, y2: gy, stroke: C.ticks });
 		}
 
 		const emb = design.embouchure;
-		jg.setColor(C.embouchure);
-		jg.fillRect(0, (gy - sc * emb.width) / 2, sc * emb.length, sc * emb.width);
-
-		jg.setColor(C.hole);
-		holes.forEach(fillHole);
-		jg.setColor(C.thumbHole);
-		fillHole(holes[WhistleDesign.THUMB_HOLE]);
-
-		jg.setColor(C.labels);
+		shapes.push({ type: 'rect', x: 0, y: (gy - sc * emb.width) / 2, width: sc * emb.length, height: sc * emb.width, fill: C.embouchure });
+		shapes.push(...holes.map((hole) => holeShape(hole, C.hole)));
+		shapes.push(holeShape(holes[WhistleDesign.THUMB_HOLE], C.thumbHole));
 		holes.forEach(({ x, d }, i) => {
-			if (d > 0) jg.drawString(R.HOLE_LABELS[i], x - d + R.LABEL_OFFSET, gy + gz);
+			if (d > 0) shapes.push({ type: 'text', x: x - d + R.LABEL_OFFSET, y: gy + gz, text: R.HOLE_LABELS[i], fill: C.labels });
 		});
+		return { bounds, shapes };
+	}
+}
+
+// Paints a scene with the jsGraphics library into the element with the given id.
+class JsGraphicsPainter {
+	constructor(containerId) {
+		this.containerId = containerId;
+	}
+
+	paint(scene) {
+		const jg = new jsGraphics(this.containerId);
+		let color = null;
+		const setColor = (c) => { if (c !== color) jg.setColor(color = c); };
+		for (const s of scene.shapes) {
+			switch (s.type) {
+				case 'rect':
+					setColor(s.fill);
+					jg.fillRect(s.x, s.y, s.width, s.height);
+					break;
+				case 'frame':
+					setColor(s.stroke);
+					jg.setStroke(s.thickness);
+					jg.drawRect(s.x - s.thickness, s.y - s.thickness, s.width + s.thickness, s.height + s.thickness);
+					jg.setStroke(1);
+					break;
+				case 'line':
+					setColor(s.stroke);
+					jg.drawLine(s.x1, s.y1, s.x2, s.y2);
+					break;
+				case 'ellipse':
+					setColor(s.fill);
+					jg.fillEllipse(s.x, s.y, s.width, s.height);
+					break;
+				case 'text':
+					setColor(s.fill);
+					jg.drawString(s.text, s.x, s.y);
+					break;
+			}
+		}
 		jg.paint();
 	}
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-	module.exports = { WhistleRenderer };
+	module.exports = { WhistleRenderer, JsGraphicsPainter };
 }
