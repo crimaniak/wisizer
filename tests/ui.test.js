@@ -53,3 +53,34 @@ describe('inch mode', () => {
 		assert.ok(Math.abs(lengthInches * MM_PER_INCH - lengthMm) < 1, `${lengthInches}" vs ${lengthMm} mm`);
 	});
 });
+
+describe('diagram', () => {
+	function drawnPage(setup = () => {}) {
+		const page = createPage();
+		page.load();
+		page.select('key', KEY_D);
+		page.call('KeyChange');
+		setup(page);
+		return page;
+	}
+	const numbersOf = (log) => log.flat().filter((v) => typeof v === 'number');
+	const holeEllipses = (log) => {
+		// hole ellipses are filled in "#990000"; the thumb hole is redrawn in "#FF9494"
+		const start = log.findIndex((c) => c[0] === 'setColor' && c[1] === '#990000');
+		const end = log.findIndex((c, i) => i > start && c[0] === 'setColor');
+		return log.slice(start + 1, end).filter((c) => c[0] === 'fillEllipse');
+	};
+
+	test('draws exactly one ellipse per hole, all with finite coordinates', () => {
+		const { drawLog } = drawnPage();
+		assert.strictEqual(holeEllipses(drawLog).length, 7);
+		assert.ok(numbersOf(drawLog).every(Number.isFinite), 'non-finite drawing coordinate');
+	});
+
+	test('a closed hole is drawn with zero size and no label', () => {
+		const { drawLog } = drawnPage((p) => { p.set('diam3', '0'); p.call('Calculate'); });
+		assert.ok(numbersOf(drawLog).every(Number.isFinite), 'non-finite drawing coordinate');
+		const labels = drawLog.filter((c) => c[0] === 'drawString').map((c) => c[1]);
+		assert.deepStrictEqual(labels, ['T1', 'Th', 'T3', 'B1', 'B2', 'B3']);
+	});
+});

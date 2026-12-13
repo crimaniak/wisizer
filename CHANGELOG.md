@@ -1,5 +1,10 @@
 # Changelog
 
+## Bug fix (diagram)
+
+- `DrawWhistle` looped to hole 8 (and `drawHoleLabels` to 10) although there are 7 holes, drawing an ellipse with NaN coordinates (an invisible junk element) on every redraw; loops now stop at `holeCount`, and the unused `B4`/`X` labels are removed
+- Added diagram regression tests in `tests/ui.test.js`; golden fixtures lose only the 77 NaN ellipse calls
+
 ## Bug fixes (inch mode)
 
 - Key change in inch mode wrote the embouchure wall height in mm into an inch field (2.3876" instead of 0.094"), giving a negative total length; it is now converted to the selected unit

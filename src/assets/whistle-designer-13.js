@@ -20,7 +20,7 @@ const RESPONSIVE_SCALE_FACTOR = 0.92;
 // Unit conversion
 const MM_PER_INCH = 25.4;
 
-const HOLE_LABELS = ['T1', 'Th', 'T2', 'T3', 'B1', 'B2', 'B3', 'B4', 'X', 'X'];
+const HOLE_LABELS = ['T1', 'Th', 'T2', 'T3', 'B1', 'B2', 'B3'];
 const INTONATION_NAMES = ['Just', 'HB-trad', 'ET'];
 
 const KEY_INDEX_RANGES = [
@@ -271,7 +271,7 @@ function Calculate() {
 
 function drawHoleLabels(jg, xf, df, gy, gz) {
 	jg.setColor("maroon");
-	for (let i = 1; i <= 10; i++)
+	for (let i = 1; i <= calc.holeCount; i++)
 		if (calc.Df[i] > 0) jg.drawString(HOLE_LABELS[i - 1], xf[i] - df[i] + 2, gy + gz);
 }
 
@@ -287,9 +287,9 @@ function DrawWhistle() {
 	const gz = sc * calc.tube.wall;
 	const xf = new Array(10);
 	const df = new Array(10);
-	for (let i = 1; i <= calc.holeCount + 1; i++)
+	for (let i = 1; i <= calc.holeCount; i++)
 		xf[i] = sc * calc.Xf[i];
-	for (let i = 1; i <= calc.holeCount + 1; i++)
+	for (let i = 1; i <= calc.holeCount; i++)
 		df[i] = sc * calc.Df[i];
 	jg.setColor("#ffffff");
 	jg.fillRect(-1 * (gz + 10), -1 * (gz + 10), gx + gz + 30, gy + gz + 40);
@@ -306,7 +306,7 @@ function DrawWhistle() {
 	jg.setColor("maroon");
 	jg.fillRect(0, (gy - sc * calc.Demb2) / 2, sc * calc.Demb1, sc * calc.Demb2);
 	jg.setColor("#990000");
-	for (let i = 1; i <= calc.holeCount + 1; i++)
+	for (let i = 1; i <= calc.holeCount; i++)
 		jg.fillEllipse(xf[i] - df[i], gy / 2 - df[i] / 2, df[i], df[i]);
 	jg.setColor("#FF9494");
 	jg.fillEllipse(xf[2] - df[2], gy / 2 - df[2] / 2, df[2], df[2]);
