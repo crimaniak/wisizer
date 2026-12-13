@@ -11,9 +11,8 @@ const MM_PER_INCH = 25.4;
 function inchPageInKeyD() {
 	const page = createPage();
 	page.load();
-	page.select('convert', INCHES);
-	page.select('key', KEY_D);
-	page.call('KeyChange');
+	page.change('convert', INCHES);
+	page.change('key', KEY_D);
 	return page;
 }
 
@@ -26,8 +25,7 @@ describe('inch mode', () => {
 
 	test('tube change (HoleInit) sizes holes from the bore in inches', () => {
 		const page = inchPageInKeyD();
-		page.set('OuterDiam', '0.625');
-		page.call('HoleInit');
+		page.change('OuterDiam', '0.625');
 		const { form } = page;
 		const boreInches = 0.625 - 2 * Number(form.wall.value);
 		// DEFAULT_HOLE_DIAMETERS[1] = 0.39 of the bore, rounded to 0.001"
@@ -40,13 +38,11 @@ describe('inch mode', () => {
 		const inch = inchPageInKeyD();
 		const mm = createPage();
 		mm.load();
-		mm.select('key', KEY_D);
-		mm.call('KeyChange');
-		// use the inch tube in metric mode, then let HoleInit size everything
-		mm.set('OuterDiam', String(Number(inch.form.OuterDiam.value) * MM_PER_INCH));
-		mm.set('wall', String(Number(inch.form.wall.value) * MM_PER_INCH));
-		mm.call('HoleInit');
-		inch.call('HoleInit');
+		mm.change('key', KEY_D);
+		// use the inch tube in metric mode; a tube change sizes everything from the bore
+		mm.change('OuterDiam', String(Number(inch.form.OuterDiam.value) * MM_PER_INCH));
+		mm.change('wall', String(Number(inch.form.wall.value) * MM_PER_INCH));
+		inch.change('wall', inch.form.wall.value);
 		const lengthMm = parseFloat(mm.form.resultLength.value);
 		const lengthInches = parseFloat(inch.form.resultLength.value);
 		// metric rounds holes to 0.5 mm, imperial to 0.001": allow 1 mm
@@ -58,8 +54,7 @@ describe('diagram', () => {
 	function drawnPage(setup = () => {}) {
 		const page = createPage();
 		page.load();
-		page.select('key', KEY_D);
-		page.call('KeyChange');
+		page.change('key', KEY_D);
 		setup(page);
 		return page;
 	}
@@ -78,7 +73,7 @@ describe('diagram', () => {
 	});
 
 	test('a closed hole is drawn with zero size and no label', () => {
-		const { drawLog } = drawnPage((p) => { p.set('diam3', '0'); p.call('Calculate'); });
+		const { drawLog } = drawnPage((p) => p.change('diam3', '0'));
 		assert.ok(numbersOf(drawLog).every(Number.isFinite), 'non-finite drawing coordinate');
 		const labels = drawLog.filter((c) => c[0] === 'drawString').map((c) => c[1]);
 		assert.deepStrictEqual(labels, ['T1', 'Th', 'T3', 'B1', 'B2', 'B3']);
@@ -91,10 +86,10 @@ describe('page lifecycle', () => {
 		assert.deepStrictEqual(SCRIPTS, ['assets/music.js', 'assets/units.js', 'assets/acoustics.js', 'assets/presets.js', 'assets/whistle-designer-13.js']);
 	});
 
-	test('resize and slide before the first calculation do nothing', () => {
+	test('resize and slide before the page has loaded do nothing', () => {
 		const page = createPage();
-		page.fire('resize');
-		page.call('Slide');
+		page.resize();
+		page.change('slideCents', '30');
 		assert.strictEqual(page.drawLog.length, 0);
 		assert.strictEqual(page.form.slideLength.value, '');
 	});

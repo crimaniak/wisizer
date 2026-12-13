@@ -1,6 +1,7 @@
 // ui-scenarios.js - user interaction scenarios replayed by the UI golden test.
-// Each scenario drives a fresh page and returns nothing; the snapshot taken
-// afterwards is compared with tests/fixtures/ui-golden.json.
+// Each scenario drives a fresh page the way a user does (load, then change
+// events on fields); the snapshot taken afterwards is compared with
+// tests/fixtures/ui-golden.json.
 
 const UNITS = { mm: 0, inches: 1 };
 const INTONATIONS = { just: 0, hbTrad: 1, et: 2 };
@@ -10,10 +11,9 @@ const SAMPLE_KEYS = [1, 6, 12, 17, 22, 32];
 
 function chooseKey(page, { key, units = UNITS.mm, intonation = INTONATIONS.hbTrad }) {
 	page.load();
-	page.select('convert', units);
-	page.select('intonation', intonation);
-	page.select('key', key);
-	page.call('KeyChange');
+	page.change('convert', units);
+	page.change('intonation', intonation);
+	page.change('key', key);
 }
 
 const scenarios = [];
@@ -33,89 +33,78 @@ for (const [unitName, units] of Object.entries(UNITS))
 
 add('D: calibration 442', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.set('calib', '442');
-	p.call('KeyChange');
+	p.change('calib', '442');
 });
 
 add('D: flute design', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.select('design', 1);
-	p.call('Calculate');
+	p.change('design', 1);
 });
 
 add('D: thumb hole closed', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.set('diam2', '0');
-	p.call('Calculate');
+	p.change('diam2', '0');
 });
 
 add('D: lowest hole closed', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.set('diam7', '0');
-	p.call('Calculate');
+	p.change('diam7', '0');
 });
 
 add('D: hole 1 frequency zero closes the hole', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.set('freq1', '0');
-	p.call('Calculate');
+	p.change('freq1', '0');
 });
 
 add('D: edited frequencies', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.set('freq3', '990');
-	p.set('freqEnd', '590');
-	p.call('Calculate');
+	p.change('freq3', '990');
+	p.change('freqEnd', '590');
 });
 
 add('D: temperature 20 C', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.call('Temp', '20');
+	p.change('tempC', '20');
 });
 
 add('D: temperature from 50 F', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.call('Temp', (50 - 32) * 5 / 9);
+	p.change('tempF', '50');
 });
 
 add('D: end effect and tip length', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.set('endEfFactor', '0.6');
-	p.set('tipLength', '12');
-	p.call('Calculate');
+	p.change('endEfFactor', '0.6');
+	p.change('tipLength', '12');
 });
 
 add('D: slide 25 cents', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.set('slideCents', '25');
-	p.call('Slide');
+	p.change('slideCents', '25');
 });
 
 add('D: embouchure edited', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.set('diamEmb1', '5');
-	p.set('diamEmb2', '9');
-	p.set('embWall', '3');
-	p.call('Calculate');
+	p.change('diamEmb1', '5');
+	p.change('diamEmb2', '9');
+	p.change('embWall', '3');
 });
 
 add('D mm: tube OD changed (HoleInit)', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.set('OuterDiam', '16');
-	p.call('HoleInit');
+	p.change('OuterDiam', '16');
 });
 
 add('D inches: tube OD changed (HoleInit)', (p) => {
 	chooseKey(p, { key: KEY_D, units: UNITS.inches });
-	p.set('OuterDiam', '0.625');
-	p.call('HoleInit');
+	p.change('OuterDiam', '0.625');
 });
 
 add('D: narrow window', (p) => chooseKey(p, { key: KEY_D }), { innerWidth: 800 });
 
 add('D: resize redraw', (p) => {
 	chooseKey(p, { key: KEY_D });
-	p.fire('resize');
+	p.resize();
 });
 
 module.exports = { scenarios };

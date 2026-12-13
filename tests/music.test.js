@@ -129,7 +129,7 @@ describe('intonations', () => {
 
 	test('in the order of the page select', () => {
 		const page = createPage();
-		assert.deepStrictEqual(Music.INTONATIONS.map((i) => i.name), page.form.intonation.options);
+		assert.deepStrictEqual(Music.INTONATIONS.map((i) => i.name), page.form.intonation.options.map((o) => o.text));
 	});
 
 	test('types and immutability', () => {

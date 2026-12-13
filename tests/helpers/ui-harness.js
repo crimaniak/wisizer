@@ -1,24 +1,28 @@
-// ui-harness.js - runs the real browser scripts (music.js, acoustics.js,
-// whistle-designer-13.js) in a Node vm context against a fake DOM whose form
-// is built from the <form name="fluteForm"> markup in src/index.html.
+// ui-harness.js - runs our page scripts (in index.html order) in a Node vm
+// context against a small fake DOM built from src/index.html: the
+// <form name="fluteForm"> fields plus every element with an id.
 //
-// Field values behave like the browser: they are always strings, and
-// type="number" inputs drop anything that is not a valid number.
+// It behaves like a browser where the page relies on it:
+// - field values are strings; type="number" inputs drop non-numbers
+// - change events run addEventListener listeners and inline on* attributes
+// - <option> without a value attribute takes its text as value
+// The third-party graphics library is replaced by a recorder.
 
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
 
 const SRC = path.join(__dirname, '..', '..', 'src');
-// Our own scripts, in the order index.html loads them; the third-party
-// graphics and skin scripts are replaced by stubs.
+const HTML = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
+
+// Our own scripts, in the order index.html loads them.
 const THIRD_PARTY = ['assets/wz_jsgraphics.js', 'assets/skin.js'];
-const SCRIPTS = [...fs.readFileSync(path.join(SRC, 'index.html'), 'utf8')
-	.matchAll(/<script[^>]*\ssrc="\.\/([^"]+)"/g)]
+const SCRIPTS = [...HTML.matchAll(/<script[^>]*\ssrc="\.\/([^"]+)"/g)]
 	.map((m) => m[1])
 	.filter((src) => !THIRD_PARTY.includes(src));
 
 const NUMBER_RE = /^-?(\d+(\.\d+)?|\.\d+)([eE][-+]?\d+)?$/;
+const stripAscii = (s) => s.replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, '');
 
 function parseAttrs(tag) {
 	const attrs = {};
@@ -30,8 +34,40 @@ function decodeText(html) {
 	return html.replace(/&nbsp;/g, ' ').replace(/<[^>]*>/g, '');
 }
 
-class FakeInput {
+class FakeElement {
+	constructor(tagName, attrs = {}) {
+		this.tagName = tagName.toUpperCase();
+		this.attrs = { ...attrs };
+		this.id = attrs.id ?? '';
+		this.children = [];
+		this.listeners = {};
+		this.hidden = 'hidden' in attrs;
+		this.title = attrs.title ?? '';
+		this._text = '';
+		this._html = null;
+	}
+	setAttribute(name, value) { this.attrs[name] = String(value); }
+	getAttribute(name) { return this.attrs[name] ?? null; }
+	appendChild(child) { this.children.push(child); child.parentNode = this; return child; }
+	replaceChildren(...nodes) { this.children = []; this._text = ''; this._html = null; nodes.forEach((n) => this.appendChild(n)); }
+	get textContent() {
+		if (this._html !== null) return decodeText(this._html);
+		return this._text + this.children.map((c) => c.textContent).join('');
+	}
+	set textContent(v) { this.children = []; this._html = null; this._text = String(v); }
+	get innerHTML() { return this._html ?? this.textContent; }
+	set innerHTML(v) { this.children = []; this._html = String(v); }
+	// like the browser, adding the same listener twice has no effect
+	addEventListener(type, fn) {
+		const list = (this.listeners[type] ??= []);
+		if (!list.includes(fn)) list.push(fn);
+	}
+	removeEventListener(type, fn) { this.listeners[type] = (this.listeners[type] ?? []).filter((f) => f !== fn); }
+}
+
+class FakeInput extends FakeElement {
 	constructor(attrs) {
+		super('input', attrs);
 		this.name = attrs.name;
 		this.type = attrs.type || 'text';
 		this.value = attrs.value ?? '';
@@ -43,29 +79,65 @@ class FakeInput {
 	}
 }
 
-class FakeSelect {
-	constructor(name, options, selectedIndex) {
-		this.name = name;
-		this.options = options;
-		this.selectedIndex = selectedIndex;
+class FakeOption extends FakeElement {
+	constructor(text = '', value) {
+		super('option', value === undefined ? {} : { value });
+		this.text = text;
 	}
-	// <option> without a value attribute: value is its text, ASCII whitespace stripped
-	get value() { return this.options[this.selectedIndex].replace(/^[\t\n\f\r ]+|[\t\n\f\r ]+$/g, ''); }
+	get text() { return this._text; }
+	set text(v) { this._text = String(v); }
+	get value() { return this.attrs.value ?? stripAscii(this._text); }
+	set value(v) { this.attrs.value = String(v); }
+}
+
+class FakeOptgroup extends FakeElement {
+	constructor() { super('optgroup'); }
+	get label() { return this.attrs.label ?? ''; }
+	set label(v) { this.attrs.label = String(v); }
+}
+
+class FakeSelect extends FakeElement {
+	constructor(attrs) {
+		super('select', attrs);
+		this.name = attrs.name;
+		this.selectedIndex = -1;
+	}
+	get options() {
+		return this.children.flatMap((c) => (c instanceof FakeOptgroup ? c.children : [c]));
+	}
+	appendChild(child) {
+		super.appendChild(child);
+		if (this.selectedIndex < 0 && this.options.length) this.selectedIndex = 0;
+		return child;
+	}
+	replaceChildren(...nodes) { super.replaceChildren(...nodes); this.selectedIndex = this.options.length ? 0 : -1; }
+	get value() { return this.selectedIndex < 0 ? '' : this.options[this.selectedIndex].value; }
+	set value(v) { this.selectedIndex = this.options.findIndex((o) => o.value === String(v)); }
+}
+
+function createElement(tag) {
+	switch (tag.toLowerCase()) {
+		case 'option': return new FakeOption();
+		case 'optgroup': return new FakeOptgroup();
+		case 'select': return new FakeSelect({});
+		case 'input': return new FakeInput({});
+		default: return new FakeElement(tag);
+	}
 }
 
 function buildForm() {
-	const html = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
-	const formHtml = html.match(/<form name="fluteForm"[\s\S]*?<\/form>/)[0];
+	const formHtml = HTML.match(/<form name="fluteForm"[\s\S]*?<\/form>/)[0];
 	const form = {};
 	for (const m of formHtml.matchAll(/<select([^>]*)>([\s\S]*?)<\/select>/g)) {
-		const name = parseAttrs(m[1]).name;
-		const options = [];
+		const select = new FakeSelect(parseAttrs(m[1]));
 		let selected = 0;
 		for (const o of m[2].matchAll(/<option([^>]*)>([\s\S]*?)(?=<option|<\/select>|$)/g)) {
-			if (/\bselected\b/.test(o[1])) selected = options.length;
-			options.push(decodeText(o[2].replace(/<\/option>[\s\S]*$/, '')));
+			const attrs = parseAttrs(o[1]);
+			if (/\bselected\b/.test(o[1])) selected = select.options.length;
+			select.appendChild(new FakeOption(decodeText(o[2].replace(/<\/option>[\s\S]*$/, '')), attrs.value));
 		}
-		form[name] = new FakeSelect(name, options, selected);
+		select.selectedIndex = select.options.length ? selected : -1;
+		form[select.name] = select;
 	}
 	for (const [tag] of formHtml.matchAll(/<input[^>]*>/g)) {
 		const attrs = parseAttrs(tag);
@@ -74,15 +146,22 @@ function buildForm() {
 	return form;
 }
 
+// every element with an id that is not a form field
+function buildElements() {
+	const elements = {};
+	for (const m of HTML.matchAll(/<(\w+)([^>]*\sid="([^"]+)"[^>]*)>/g)) {
+		const [, tag, attrText, id] = m;
+		if (/^(input|select)$/i.test(tag)) continue;
+		elements[id] = new FakeElement(tag, parseAttrs(attrText));
+	}
+	return elements;
+}
+
 class RecordingGraphics {
 	constructor(log, id) {
-		this.log = log;
 		log.push(['new', id]);
 		return new Proxy(this, {
-			get: (target, prop) => {
-				if (prop in target) return target[prop];
-				return (...args) => { log.push([prop, ...args]); };
-			},
+			get: (target, prop) => (prop in target ? target[prop] : (...args) => { log.push([prop, ...args]); }),
 		});
 	}
 }
@@ -90,22 +169,22 @@ class RecordingGraphics {
 // Creates a fresh page. Options: { innerWidth }.
 function createPage({ innerWidth = 1280 } = {}) {
 	const form = buildForm();
-	const elements = { keyheader: { innerHTML: '' }, canvasheader: { innerHTML: '' } };
-	const listeners = {};
+	const elements = buildElements();
 	const page = { form, elements, drawLog: [] };
 
-	const window = {
-		innerWidth,
-		addEventListener(type, fn) { (listeners[type] ??= new Set()).add(fn); },
-	};
-	const document = {
+	const window = new FakeElement('window');
+	window.innerWidth = innerWidth;
+	const document = new FakeElement('document');
+	Object.assign(document, {
 		forms: { fluteForm: form },
-		getElementById: (id) => elements[id],
-	};
+		getElementById: (id) => elements[id] ?? Object.values(form).find((f) => f.id === id) ?? null,
+		createElement,
+	});
 	const context = vm.createContext({
 		window,
 		document,
 		console,
+		Option: function (text, value) { return new FakeOption(text, value); },
 		jsGraphics: function (id) { page.drawLog = []; return new RecordingGraphics(page.drawLog, id); },
 	});
 	for (const file of SCRIPTS) {
@@ -113,13 +192,32 @@ function createPage({ innerWidth = 1280 } = {}) {
 		vm.runInContext(code, context, { filename: path.join(SRC, file) });
 	}
 
+	const inlineHandlers = new Map();
+	function dispatch(target, type) {
+		const event = { type, target, currentTarget: target, preventDefault() {} };
+		const code = target.attrs && target.attrs['on' + type];
+		if (code) {
+			if (!inlineHandlers.has(code))
+				inlineHandlers.set(code, vm.runInContext(`(function (event) {\n${code}\n})`, context));
+			inlineHandlers.get(code).call(target, event);
+		}
+		for (const fn of [...(target.listeners[type] ?? [])]) fn.call(target, event);
+	}
+
 	page.context = context;
-	page.call = (fnName, ...args) => context[fnName](...args);
-	page.fire = (type) => { for (const fn of listeners[type] ?? []) fn(); };
-	page.load = () => page.fire('DOMContentLoaded');
-	page.select = (name, index) => { form[name].selectedIndex = index; };
-	page.set = (name, value) => { form[name].value = value; };
-	page.listenerCount = (type) => (listeners[type] ? listeners[type].size : 0);
+	page.window = window;
+	page.document = document;
+	page.dispatch = dispatch;
+	page.load = () => { dispatch(document, 'DOMContentLoaded'); dispatch(window, 'DOMContentLoaded'); };
+	page.resize = () => dispatch(window, 'resize');
+	// user edits a field: a select takes an option index, an input a value
+	page.change = (name, value) => {
+		const field = form[name];
+		if (field instanceof FakeSelect) field.selectedIndex = value;
+		else field.value = value;
+		dispatch(field, 'change');
+	};
+	page.listenerCount = (target, type) => (target.listeners[type] ?? []).length;
 
 	// Plain snapshot of everything a user can see.
 	page.snapshot = () => ({

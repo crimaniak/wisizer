@@ -9,7 +9,7 @@ describe('UnitSystem', () => {
 	test('in the order of the page unit select, immutable', () => {
 		const page = createPage();
 		assert.deepStrictEqual(UnitSystem.ALL.map((u) => u.label.trim()),
-			page.form.convert.options.map((o) => (o.trim() === 'mm' ? 'mm' : '"')));
+			page.form.convert.options.map((o) => (o.value === 'mm' ? 'mm' : '"')));
 		assert.ok(Object.isFrozen(UnitSystem.ALL));
 		assert.ok(Object.isFrozen(METRIC) && Object.isFrozen(IMPERIAL));
 	});
