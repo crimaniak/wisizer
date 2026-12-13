@@ -24,10 +24,9 @@ src/
     units.js              UnitSystem (METRIC, IMPERIAL), Temperature
     presets.js            Default tube per key, default embouchure/hole sizing
     form-adapter.js       FormAdapter: the only code that knows the form's field names
-    renderer.js           WhistleRenderer: the instrument diagram
+    renderer.js           WhistleRenderer (diagram layout as shapes) and SvgPainter
     app.js                App: event wiring and page flow (started on DOMContentLoaded)
-    skin.js               Graphics library (jsGraphics)
-    wz_jsgraphics.js      Graphics library (jsGraphics)
+    skin.js               Site skin behaviour (menus, swipes; third-party, PmWiki skin)
     tube_sizes.json       Standard tubes for the tube picker (edit this)
     common_tubing.json    Material pros and cons shown by the picker (edit this)
     tube-data.js          GENERATED from the two JSON files: npm run build:tubes
@@ -39,6 +38,7 @@ tests/
   units.test.js           Unit tests for unit systems and temperature
   presets.test.js         Unit tests for tube presets and sizing rules
   tube-catalog.test.js    Tube catalog, generated data freshness, tube picker
+  renderer.test.js        Diagram layout and SVG painting
   tube.test.js            Unit tests for Tube
   golden.test.js          Golden (characterization) tests: calculation + page
   ui.test.js              Behaviour tests for the page script (fake DOM)

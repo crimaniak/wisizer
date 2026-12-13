@@ -58,25 +58,36 @@ describe('diagram', () => {
 		setup(page);
 		return page;
 	}
-	const numbersOf = (log) => log.flat().filter((v) => typeof v === 'number');
-	const holeEllipses = (log) => {
-		// hole ellipses are filled in "#990000"; the thumb hole is redrawn in "#FF9494"
-		const start = log.findIndex((c) => c[0] === 'setColor' && c[1] === '#990000');
-		const end = log.findIndex((c, i) => i > start && c[0] === 'setColor');
-		return log.slice(start + 1, end).filter((c) => c[0] === 'fillEllipse');
-	};
+	// numeric SVG attributes (coordinates, sizes) of the diagram
+	const numbersOf = (svg) => svg.flatMap(([, attrs]) =>
+		Object.entries(attrs).filter(([k]) => !/fill|stroke$|font|baseline|role|aria/.test(k)).flatMap(([, v]) => v.split(' ')));
+	const holeEllipses = (svg) => svg.filter(([tag, attrs]) => tag === 'ellipse' && attrs.fill === '#990000');
 
 	test('draws exactly one ellipse per hole, all with finite coordinates', () => {
-		const { drawLog } = drawnPage();
-		assert.strictEqual(holeEllipses(drawLog).length, 7);
-		assert.ok(numbersOf(drawLog).every(Number.isFinite), 'non-finite drawing coordinate');
+		const svg = drawnPage().diagram();
+		assert.strictEqual(holeEllipses(svg).length, 7);
+		assert.ok(numbersOf(svg).every((v) => Number.isFinite(Number(v))), 'non-finite drawing coordinate');
 	});
 
 	test('a closed hole is drawn with zero size and no label', () => {
-		const { drawLog } = drawnPage((p) => p.change('diam3', '0'));
-		assert.ok(numbersOf(drawLog).every(Number.isFinite), 'non-finite drawing coordinate');
-		const labels = drawLog.filter((c) => c[0] === 'drawString').map((c) => c[1]);
+		const svg = drawnPage((p) => p.change('diam3', '0')).diagram();
+		assert.ok(numbersOf(svg).every((v) => Number.isFinite(Number(v))), 'non-finite drawing coordinate');
+		const labels = svg.filter(([tag]) => tag === 'text').map(([, , text]) => text);
 		assert.deepStrictEqual(labels, ['T1', 'Th', 'T3', 'B1', 'B2', 'B3']);
+	});
+
+	test('redrawing replaces the diagram instead of adding to it', () => {
+		const page = drawnPage((p) => { p.change('diam3', '6'); p.change('tempC', '20'); p.resize(); });
+		assert.strictEqual(page.elements.diagram.children.length, 1);
+		assert.strictEqual(page.elements.diagram.children[0].tagName, 'SVG');
+	});
+
+	test('the SVG is sized to the scene and scales with its viewBox', () => {
+		const [[tag, attrs]] = drawnPage().diagram();
+		assert.strictEqual(tag, 'svg');
+		const [, , w, h] = attrs.viewBox.split(' ');
+		assert.strictEqual(attrs.width, w);
+		assert.strictEqual(attrs.height, h);
 	});
 });
 
@@ -90,7 +101,7 @@ describe('page lifecycle', () => {
 		const page = createPage();
 		page.resize();
 		page.change('slideCents', '30');
-		assert.strictEqual(page.drawLog.length, 0);
+		assert.strictEqual(page.diagram().length, 0);
 		assert.strictEqual(page.form.slideLength.value, '');
 	});
 });

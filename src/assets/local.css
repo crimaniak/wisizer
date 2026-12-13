@@ -225,3 +225,7 @@ h6, dt { cursor: pointer; }
 
 /* material pros and cons under the tube picker */
 .tube-note { font-size: 83%; margin: 0.3em 0; }
+
+/* instrument diagram (SVG) */
+.diagram { margin: 0.5em 0; overflow-x: auto; }
+.diagram svg { display: block; }

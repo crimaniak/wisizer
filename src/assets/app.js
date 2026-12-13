@@ -26,7 +26,7 @@ class App {
 		this.window = window;
 		this.form = new FormAdapter(document);
 		this.catalog = new TubeCatalog(TUBE_DATA);
-		this.renderer = new WhistleRenderer(new JsGraphicsPainter('canvas'), window);
+		this.renderer = new WhistleRenderer(new SvgPainter(document, document.getElementById('diagram')), window);
 		this.design = null;    // last design read from the form
 		this.result = null;    // its calculation result
 	}

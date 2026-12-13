@@ -3,7 +3,7 @@ const assert = require('node:assert');
 const { Music } = require('../src/assets/music.js');
 const { Tube, Hole, Embouchure, WhistleDesign, WhistleModel } = require('../src/assets/acoustics.js');
 global.WhistleDesign = WhistleDesign;   // renderer.js expects the page's globals
-const { WhistleRenderer } = require('../src/assets/renderer.js');
+const { WhistleRenderer, SvgPainter } = require('../src/assets/renderer.js');
 
 function dWhistle(holes = [5.5, 5.5, 6.4, 6.0, 5.0, 8.0, 7.0]) {
 	const scale = Music.INTONATIONS[2].scale(62, 440);
@@ -89,6 +89,82 @@ describe('WhistleRenderer.layout', () => {
 		const { r, painted } = renderer();
 		r.draw(design, result);
 		assert.deepStrictEqual(painted, [scene]);
+	});
+});
+
+describe('SvgPainter', () => {
+	// minimal DOM: elements record namespace, attributes, text and children
+	const fakeDocument = {
+		createElementNS: (ns, tag) => ({
+			ns, tag, attrs: {}, children: [], textContent: '',
+			setAttribute(k, v) { this.attrs[k] = v; },
+			appendChild(c) { this.children.push(c); },
+		}),
+	};
+	const container = () => ({ children: ['old drawing'], replaceChildren(...c) { this.children = c; } });
+	const paintOne = (shape, bounds = { x: -5, y: -5, width: 110, height: 60 }) => {
+		const box = container();
+		new SvgPainter(fakeDocument, box).paint({ bounds, shapes: [shape] });
+		return box.children[0];
+	};
+
+	test('replaces the container content with one SVG sized to the bounds', () => {
+		const svg = paintOne({ type: 'rect', x: 0, y: 0, width: 10, height: 5, fill: 'red' });
+		assert.strictEqual(svg.tag, 'svg');
+		assert.strictEqual(svg.ns, 'http://www.w3.org/2000/svg');
+		assert.strictEqual(svg.attrs.viewBox, '-5 -5 110 60');
+		assert.strictEqual(svg.attrs.width, '110');
+		assert.strictEqual(svg.attrs.height, '60');
+		assert.strictEqual(svg.attrs.role, 'img');
+	});
+
+	test('rect', () => {
+		const [rect] = paintOne({ type: 'rect', x: 1, y: 2, width: 3, height: 4, fill: 'red' }).children;
+		assert.deepStrictEqual([rect.tag, rect.attrs], ['rect', { x: '1', y: '2', width: '3', height: '4', fill: 'red' }]);
+	});
+
+	test('frame: the stroke lies outside the rect', () => {
+		const [frame] = paintOne({ type: 'frame', x: 0, y: 0, width: 100, height: 20, thickness: 4, stroke: 'green' }).children;
+		assert.deepStrictEqual(frame.attrs, {
+			x: '-2', y: '-2', width: '104', height: '24', fill: 'none', stroke: 'green', 'stroke-width': '4',
+		});
+	});
+
+	test('line', () => {
+		const [line] = paintOne({ type: 'line', x1: 1, y1: 2, x2: 1, y2: 7, stroke: 'white' }).children;
+		assert.deepStrictEqual(line.attrs, { x1: '1', y1: '2', x2: '1', y2: '7', stroke: 'white', 'stroke-width': '1' });
+	});
+
+	test('ellipse from its bounding box', () => {
+		const [e] = paintOne({ type: 'ellipse', x: 10, y: 20, width: 6, height: 4, fill: '#990000' }).children;
+		assert.deepStrictEqual(e.attrs, { cx: '13', cy: '22', rx: '3', ry: '2', fill: '#990000' });
+	});
+
+	test('text hangs from its top-left corner in 12px Verdana', () => {
+		const [t] = paintOne({ type: 'text', x: 5, y: 6, text: 'Th', fill: 'maroon' }).children;
+		assert.strictEqual(t.textContent, 'Th');
+		assert.strictEqual(t.attrs['dominant-baseline'], 'hanging');
+		assert.strictEqual(t.attrs['font-size'], '12');
+		assert.match(t.attrs['font-family'], /^verdana/);
+	});
+
+	test('coordinates are rounded to 0.001 px', () => {
+		const [rect] = paintOne({ type: 'rect', x: 1 / 3, y: 2.00049, width: 1, height: 1, fill: 'red' }).children;
+		assert.strictEqual(rect.attrs.x, '0.333');
+		assert.strictEqual(rect.attrs.y, '2');
+	});
+
+	test('rejects an unknown shape', () => {
+		assert.throws(() => paintOne({ type: 'star' }), /unknown shape/);
+	});
+
+	test('paints a whole whistle scene', () => {
+		const { design, result } = dWhistle();
+		const scene = renderer().r.layout(design, result);
+		const box = container();
+		new SvgPainter(fakeDocument, box).paint(scene);
+		assert.strictEqual(box.children.length, 1);
+		assert.strictEqual(box.children[0].children.length, scene.shapes.length);
 	});
 });
 

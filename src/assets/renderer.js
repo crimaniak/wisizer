@@ -95,46 +95,70 @@ class WhistleRenderer {
 	}
 }
 
-// Paints a scene with the jsGraphics library into the element with the given id.
-class JsGraphicsPainter {
-	constructor(containerId) {
-		this.containerId = containerId;
+// Paints a scene as an SVG image into a container element, replacing the
+// previous drawing.
+class SvgPainter {
+	static NS = 'http://www.w3.org/2000/svg';
+	static FONT_FAMILY = 'verdana,geneva,helvetica,sans-serif';
+	static FONT_SIZE = 12;               // px
+	static PRECISION = 1000;             // coordinates rounded to 0.001 px
+
+	static number(v) { return String(Math.round(v * SvgPainter.PRECISION) / SvgPainter.PRECISION); }
+
+	constructor(document, container) {
+		this.document = document;
+		this.container = container;
+	}
+
+	element(tag, attributes, text) {
+		const el = this.document.createElementNS(SvgPainter.NS, tag);
+		for (const [name, value] of Object.entries(attributes))
+			el.setAttribute(name, typeof value === 'number' ? SvgPainter.number(value) : value);
+		if (text !== undefined) el.textContent = text;
+		return el;
+	}
+
+	// SVG element for one scene shape
+	shape(s) {
+		switch (s.type) {
+			case 'rect':
+				return this.element('rect', { x: s.x, y: s.y, width: s.width, height: s.height, fill: s.fill });
+			case 'frame': {
+				// an SVG stroke is centred on the outline: move it out by half its width
+				const t = s.thickness;
+				return this.element('rect', {
+					x: s.x - t / 2, y: s.y - t / 2, width: s.width + t, height: s.height + t,
+					fill: 'none', stroke: s.stroke, 'stroke-width': t,
+				});
+			}
+			case 'line':
+				return this.element('line', { x1: s.x1, y1: s.y1, x2: s.x2, y2: s.y2, stroke: s.stroke, 'stroke-width': 1 });
+			case 'ellipse':
+				return this.element('ellipse', {
+					cx: s.x + s.width / 2, cy: s.y + s.height / 2, rx: s.width / 2, ry: s.height / 2, fill: s.fill,
+				});
+			case 'text':
+				return this.element('text', {
+					x: s.x, y: s.y, fill: s.fill, 'dominant-baseline': 'hanging',
+					'font-family': SvgPainter.FONT_FAMILY, 'font-size': SvgPainter.FONT_SIZE,
+				}, s.text);
+			default:
+				throw new Error(`unknown shape type: ${s.type}`);
+		}
 	}
 
 	paint(scene) {
-		const jg = new jsGraphics(this.containerId);
-		let color = null;
-		const setColor = (c) => { if (c !== color) jg.setColor(color = c); };
-		for (const s of scene.shapes) {
-			switch (s.type) {
-				case 'rect':
-					setColor(s.fill);
-					jg.fillRect(s.x, s.y, s.width, s.height);
-					break;
-				case 'frame':
-					setColor(s.stroke);
-					jg.setStroke(s.thickness);
-					jg.drawRect(s.x - s.thickness, s.y - s.thickness, s.width + s.thickness, s.height + s.thickness);
-					jg.setStroke(1);
-					break;
-				case 'line':
-					setColor(s.stroke);
-					jg.drawLine(s.x1, s.y1, s.x2, s.y2);
-					break;
-				case 'ellipse':
-					setColor(s.fill);
-					jg.fillEllipse(s.x, s.y, s.width, s.height);
-					break;
-				case 'text':
-					setColor(s.fill);
-					jg.drawString(s.text, s.x, s.y);
-					break;
-			}
-		}
-		jg.paint();
+		const { x, y, width, height } = scene.bounds;
+		const n = SvgPainter.number;
+		const svg = this.element('svg', {
+			width, height, viewBox: `${n(x)} ${n(y)} ${n(width)} ${n(height)}`,
+			role: 'img', 'aria-label': 'Instrument diagram',
+		});
+		for (const s of scene.shapes) svg.appendChild(this.shape(s));
+		this.container.replaceChildren(svg);
 	}
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-	module.exports = { WhistleRenderer, JsGraphicsPainter };
+	module.exports = { WhistleRenderer, SvgPainter };
 }

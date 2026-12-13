@@ -6,7 +6,6 @@
 // - field values are strings; type="number" inputs drop non-numbers
 // - change events run addEventListener listeners and inline on* attributes
 // - <option> without a value attribute takes its text as value
-// The third-party graphics library is replaced by a recorder.
 
 const fs = require('node:fs');
 const path = require('node:path');
@@ -16,7 +15,7 @@ const SRC = path.join(__dirname, '..', '..', 'src');
 const HTML = fs.readFileSync(path.join(SRC, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 
 // Our own scripts, in the order index.html loads them.
-const THIRD_PARTY = ['assets/wz_jsgraphics.js', 'assets/skin.js'];
+const THIRD_PARTY = ['assets/skin.js'];
 const SCRIPTS = [...HTML.matchAll(/<script[^>]*\ssrc="\.\/([^"]+)"/g)]
 	.map((m) => m[1])
 	.filter((src) => !THIRD_PARTY.includes(src));
@@ -162,20 +161,19 @@ function buildElements() {
 	return elements;
 }
 
-class RecordingGraphics {
-	constructor(log, id) {
-		log.push(['new', id]);
-		return new Proxy(this, {
-			get: (target, prop) => (prop in target ? target[prop] : (...args) => { log.push([prop, ...args]); }),
-		});
-	}
+// An element tree as plain data: [tag, attributes, text?] for each element, depth first.
+function describeTree(element) {
+	return element.children.flatMap((child) => [
+		[child.tagName.toLowerCase(), { ...child.attrs }, ...(child._text ? [child._text] : [])],
+		...describeTree(child),
+	]);
 }
 
 // Creates a fresh page. Options: { innerWidth }.
 function createPage({ innerWidth = 1280 } = {}) {
 	const form = buildForm();
 	const elements = buildElements();
-	const page = { form, elements, drawLog: [] };
+	const page = { form, elements };
 
 	const window = new FakeElement('window');
 	window.innerWidth = innerWidth;
@@ -184,13 +182,13 @@ function createPage({ innerWidth = 1280 } = {}) {
 		forms: { fluteForm: form },
 		getElementById: (id) => elements[id] ?? Object.values(form).find((f) => f.id === id) ?? null,
 		createElement,
+		createElementNS: (ns, tag) => Object.assign(new FakeElement(tag), { namespaceURI: ns }),
 	});
 	const context = vm.createContext({
 		window,
 		document,
 		console,
 		Option: function (text, value) { return new FakeOption(text, value); },
-		jsGraphics: function (id) { page.drawLog = []; return new RecordingGraphics(page.drawLog, id); },
 	});
 	for (const file of SCRIPTS) {
 		const code = fs.readFileSync(path.join(SRC, file), 'utf8');
@@ -223,6 +221,7 @@ function createPage({ innerWidth = 1280 } = {}) {
 		dispatch(field, 'change');
 	};
 	page.listenerCount = (target, type) => (target.listeners[type] ?? []).length;
+	page.diagram = () => describeTree(elements.diagram);
 
 	// Plain snapshot of everything a user can see.
 	page.snapshot = () => ({
@@ -230,8 +229,9 @@ function createPage({ innerWidth = 1280 } = {}) {
 			[k, f instanceof FakeSelect ? f.selectedIndex : f.value])),
 		keyheader: elements.keyheader.textContent,
 		canvasheader: elements.canvasheader.textContent,
-		draw: page.drawLog.map((call) => call.map((v) =>
-			typeof v === 'number' && Number.isFinite(v) ? Math.round(v * 1e6) / 1e6 : (typeof v === 'number' ? String(v) : v))),
+		// one line per SVG element: [tag, 'name=value ...', text?]
+		draw: page.diagram().map(([tag, attrs, ...text]) =>
+			[tag, Object.entries(attrs).map(([k, v]) => `${k}=${v}`).join(' '), ...text]),
 	});
 	return page;
 }

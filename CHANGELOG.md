@@ -1,5 +1,13 @@
 # Changelog
 
+## Refactoring, phase 6 (SVG diagram)
+
+- The diagram is drawn as SVG; the jsGraphics library (`wz_jsgraphics.js`, 2005) is removed
+- `WhistleRenderer.layout()` describes the diagram as plain shapes in px; `SvgPainter` turns them into an `<svg>` (coordinates rounded to 0.001 px); a first step painted the same shapes with jsGraphics and reproduced every golden drawing exactly
+- Fixes a DOM leak: every recalculation added a new layer of drawing elements on top of the old ones (97 → 633 elements after five changes); each draw now replaces the single SVG
+- The Draw button moved out of the diagram area (it sat inside the drawing container); the stray "canvas" label next to it is gone
+- Golden fixtures: diagram entries are now the SVG elements; a one-off check confirmed they match the previous jsGraphics geometry within 0.001 px in all 81 drawn scenarios
+
 ## Refactoring, phase 5 (UI layer)
 
 - `whistle-designer-13.js` replaced by three classes: `FormAdapter` (reads the form into a `WhistleDesign`, writes results; spacing fields are a data table), `WhistleRenderer` (diagram; named palette and layout constants) and `App` (event wiring and page flow, no globals)
