@@ -64,4 +64,10 @@ describe('Temperature', () => {
 		assert.strictEqual(Temperature.celsiusToFahrenheit('25'), 77);
 		assert.strictEqual(Temperature.celsiusToFahrenheit(-40), -40);
 	});
+
+	test('fahrenheitToCelsius accepts numbers and form text', () => {
+		assert.strictEqual(Temperature.fahrenheitToCelsius(32), 0);
+		assert.strictEqual(Temperature.fahrenheitToCelsius('212'), 100);
+		assert.strictEqual(Temperature.fahrenheitToCelsius(-40), -40);
+	});
 });

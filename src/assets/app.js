@@ -1,0 +1,122 @@
+// app.js - page controller: listens to the form, runs the model, writes the
+// results and draws the diagram. Started on DOMContentLoaded.
+
+class App {
+	static MIDI_KEY_BASE = 68;           // pitch number of the first key option
+	static BASS_BELOW = 240;             // Hz: end notes below this are "Bass" instruments
+	static LOW_BELOW = 425;              // Hz: end notes below this are "Low" instruments
+	static STANDARD_CALIBRATION = 440;
+	static CENTS_PER_OCTAVE = Music.SEMITONES_PER_OCTAVE * Music.CENTS_PER_SEMITONE;
+
+	// Starts the page once its DOM is ready.
+	static boot(document, window) {
+		document.addEventListener('DOMContentLoaded', () => new App(document, window).start());
+	}
+
+	// prefix of the instrument name for an end note frequency
+	static rangePrefix(endFrequency) {
+		if (endFrequency == 0) return 'key ';
+		if (endFrequency < App.BASS_BELOW) return 'Bass ';
+		if (endFrequency < App.LOW_BELOW) return 'Low ';
+		return '';
+	}
+
+	constructor(document, window) {
+		this.document = document;
+		this.window = window;
+		this.form = new FormAdapter(document.forms.fluteForm);
+		this.renderer = new WhistleRenderer('canvas', window);
+		this.design = null;    // last design read from the form
+		this.result = null;    // its calculation result
+	}
+
+	start() {
+		this.bindEvents();
+		this.changeTube();
+	}
+
+	bindEvents() {
+		const on = (names, handler) => names.forEach((name) =>
+			this.form.field(name).addEventListener('change', handler));
+		on(FormAdapter.KEY_FIELDS, () => this.changeKey());
+		on(FormAdapter.TUBE_FIELDS, () => this.changeTube());
+		on(FormAdapter.DESIGN_FIELDS, () => this.calculate());
+		on(['tempC'], () => this.setTemperature(this.form.field('tempC').value));
+		on(['tempF'], () => this.setTemperature(Temperature.fahrenheitToCelsius(this.form.field('tempF').value)));
+		on(['slideCents'], () => this.updateSlide());
+		this.document.getElementById('drawButton').addEventListener('click', () => this.calculate());
+		this.window.addEventListener('resize', () => this.draw());
+	}
+
+	// key, intonation, calibration or units changed: new scale and tube
+	changeKey() {
+		const unit = this.form.unit;
+		const keyIndex = this.form.keyIndex;
+		this.form.writeKeyName();
+		this.form.writeScale(this.form.intonation.scale(App.MIDI_KEY_BASE - keyIndex, this.form.calibration));
+		this.form.writeTube(Presets.tubeForKey(keyIndex, unit));
+		this.applySizing(Presets.KEY_SIZING, unit);
+		this.calculate();
+	}
+
+	// tube OD or wall changed: size embouchure and holes from the new bore
+	changeTube() {
+		this.applySizing(Presets.TUBE_SIZING, this.form.unit);
+		this.calculate();
+	}
+
+	applySizing(rule, unit) {
+		this.form.writeSizes(rule.apply(this.form.readTube(unit), unit));
+	}
+
+	setTemperature(celsius) {
+		this.form.writeTemperature(celsius);
+		this.calculate();
+	}
+
+	calculate() {
+		const unit = this.form.unit;
+		this.design = this.form.readDesign(unit);
+		this.result = WhistleModel.calculate(this.design);
+		this.draw();
+		this.form.writeResults(this.design, this.result, unit);
+		this.updateSlide();
+		this.updateHeaders();
+	}
+
+	draw() {
+		if (this.result) this.renderer.draw(this.design, this.result);
+	}
+
+	// length change for sliding the head joint by ± the given cents
+	updateSlide() {
+		if (!this.result) return;
+		const fEnd = this.design.endFrequency;
+		const f = fEnd * Math.pow(2, this.form.slideCents / App.CENTS_PER_OCTAVE);
+		const slide = this.result.halfWavelength(fEnd) - this.result.halfWavelength(f);
+		const unit = this.form.unit;
+		this.form.writeSlide(unit.round(slide) + unit.label);
+	}
+
+	updateHeaders() {
+		const name = App.rangePrefix(this.design.endFrequency) +
+			Music.noteName(this.design.endFrequency, this.design.calibration);
+		const calibration = this.form.calibrationText;
+		const header = this.document.getElementById('keyheader');
+		if (calibration == App.STANDARD_CALIBRATION) {
+			header.replaceChildren(name);
+		} else {
+			const note = this.document.createElement('em');
+			note.className = 'calibration-note';
+			note.textContent = ' A=' + calibration;
+			header.replaceChildren(name, note);
+		}
+		this.document.getElementById('canvasheader').textContent = 'Diagram: ' + name;
+	}
+}
+
+if (typeof module !== 'undefined' && module.exports) {
+	module.exports = { App };
+} else {
+	App.boot(document, window);
+}

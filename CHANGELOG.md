@@ -1,5 +1,12 @@
 # Changelog
 
+## Refactoring, phase 5 (UI layer)
+
+- `whistle-designer-13.js` replaced by three classes: `FormAdapter` (reads the form into a `WhistleDesign`, writes results; spacing fields are a data table), `WhistleRenderer` (diagram; named palette and layout constants) and `App` (event wiring and page flow, no globals)
+- Events are attached from JS; the 31 inline `onchange` attributes, the Draw button's `onclick` and the inline resize script are gone; the resize listener is registered once
+- Header is built with DOM calls (calibration note is an `em.calibration-note` element) instead of an HTML string
+- Test page drives the app through change events; golden fixtures unchanged by the refactor
+
 ## Refactoring, phase 4 (units and presets)
 
 - New `units.js`: `UnitSystem` (`METRIC`, `IMPERIAL`) with `toMm`, `fromMm`, `round`, `roundValue`, `format` replaces the `{K, R, U}` triple and `roundUnit(x, K, R) + U`; `Temperature.celsiusToFahrenheit` replaces `t * 9 / 5 - (-1) * 32`

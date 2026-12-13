@@ -220,3 +220,5 @@ h6, dt { cursor: pointer; }
   *[data-pmtoggle="closed"] + * { display: inherit; }
   *[data-pmtoggle="closed"]::before { content: "\025BE\00A0"; }
 }
+/* calibration shown next to the key name when A is not 440 Hz */
+.calibration-note { font-size: smaller; padding-left: 1em; }

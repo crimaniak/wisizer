@@ -23,7 +23,9 @@ src/
     music.js              Pitch utilities and intonations (Just, HB-trad, ET)
     units.js              UnitSystem (METRIC, IMPERIAL), Temperature
     presets.js            Default tube per key, default embouchure/hole sizing
-    whistle-designer-13.js DOM interaction and UI logic
+    form-adapter.js       FormAdapter: the only code that knows the form's field names
+    renderer.js           WhistleRenderer: the instrument diagram
+    app.js                App: event wiring and page flow (started on DOMContentLoaded)
     skin.js               Graphics library (jsGraphics)
     wz_jsgraphics.js      Graphics library (jsGraphics)
     common_tubing.json    Tubing materials data

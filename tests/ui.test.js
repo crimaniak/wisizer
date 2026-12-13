@@ -83,7 +83,7 @@ describe('diagram', () => {
 describe('page lifecycle', () => {
 	test('loads exactly our scripts, in index.html order', () => {
 		const { SCRIPTS } = require('./helpers/ui-harness.js');
-		assert.deepStrictEqual(SCRIPTS, ['assets/music.js', 'assets/units.js', 'assets/acoustics.js', 'assets/presets.js', 'assets/whistle-designer-13.js']);
+		assert.deepStrictEqual(SCRIPTS, ['assets/music.js', 'assets/units.js', 'assets/acoustics.js', 'assets/presets.js', 'assets/form-adapter.js', 'assets/renderer.js', 'assets/app.js']);
 	});
 
 	test('resize and slide before the page has loaded do nothing', () => {
@@ -92,5 +92,65 @@ describe('page lifecycle', () => {
 		page.change('slideCents', '30');
 		assert.strictEqual(page.drawLog.length, 0);
 		assert.strictEqual(page.form.slideLength.value, '');
+	});
+});
+
+describe('event wiring', () => {
+	const fs = require('node:fs');
+	const path = require('node:path');
+
+	function loadedPage() {
+		const page = createPage();
+		page.load();
+		page.change('key', KEY_D);
+		return page;
+	}
+
+	test('index.html has no inline event handlers or inline scripts calling page code', () => {
+		const html = fs.readFileSync(path.join(__dirname, '..', 'src', 'index.html'), 'utf8');
+		const form = html.match(/<form name="fluteForm"[\s\S]*?<\/form>/)[0];
+		assert.deepStrictEqual(form.match(/\son\w+="/g), null);
+		assert.ok(!/DrawWhistle|Calculate\(|KeyChange|HoleInit/.test(html));
+	});
+
+	test('one resize listener, however often the page recalculates', () => {
+		const page = loadedPage();
+		page.change('diam3', '6');
+		page.change('tempC', '20');
+		assert.strictEqual(page.listenerCount(page.window, 'resize'), 1);
+	});
+
+	test('the Draw button recalculates from the current fields', () => {
+		const page = loadedPage();
+		const before = page.form.result1.value;
+		page.form.freq1.value = '1100';          // edited without a change event
+		page.dispatch(page.elements.drawButton, 'click');
+		assert.notStrictEqual(page.form.result1.value, before);
+	});
+
+	test('a temperature in °F is converted to °C', () => {
+		const page = loadedPage();
+		page.change('tempF', '68');
+		assert.strictEqual(page.form.tempC.value, '20');
+		assert.strictEqual(page.form.tempF.value, '68');
+	});
+
+	test('a non-standard calibration is shown as a separate note in the header', () => {
+		const page = loadedPage();
+		page.change('calib', '442');
+		const header = page.elements.keyheader;
+		assert.strictEqual(header.children[1].className, 'calibration-note');
+		assert.strictEqual(header.children[1].textContent, ' A=442');
+		page.change('calib', '440');
+		assert.strictEqual(header.textContent, 'D');
+	});
+
+	test('header names the instrument range from the end note', () => {
+		const page = createPage();
+		page.load();
+		page.change('key', 18);                  // Low D
+		assert.strictEqual(page.elements.keyheader.textContent, 'Low D');
+		page.change('key', 30);                  // Bass D
+		assert.strictEqual(page.elements.canvasheader.textContent, 'Diagram: Bass D');
 	});
 });

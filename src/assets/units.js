@@ -37,6 +37,7 @@ class UnitSystem {
 
 const Temperature = Object.freeze({
 	celsiusToFahrenheit: (c) => Number(c) * 9 / 5 + 32,
+	fahrenheitToCelsius: (f) => (Number(f) - 32) * 5 / 9,
 });
 
 if (typeof module !== 'undefined' && module.exports) {

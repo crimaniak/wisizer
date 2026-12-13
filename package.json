@@ -5,7 +5,7 @@
   "description": "Whistle & Flute hole position calculator",
   "scripts": {
     "test": "node --test tests/*.test.js",
-    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/assets/music.js --test-coverage-include=src/assets/acoustics.js --test-coverage-include=src/assets/units.js --test-coverage-include=src/assets/presets.js --test-coverage-include=src/assets/whistle-designer-13.js tests/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage --test-coverage-include=src/assets/music.js --test-coverage-include=src/assets/acoustics.js --test-coverage-include=src/assets/units.js --test-coverage-include=src/assets/presets.js --test-coverage-include=src/assets/form-adapter.js --test-coverage-include=src/assets/renderer.js --test-coverage-include=src/assets/app.js tests/*.test.js",
     "golden:update": "node tests/fixtures/generate-golden.js"
   }
 }
