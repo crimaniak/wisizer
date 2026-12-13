@@ -1,5 +1,12 @@
 # Changelog
 
+## Bug fixes (inch mode)
+
+- Key change in inch mode wrote the embouchure wall height in mm into an inch field (2.3876" instead of 0.094"), giving a negative total length; it is now converted to the selected unit
+- Changing tube OD/wall in inch mode (`HoleInit`) ignored the unit and rounded to 0.5, zeroing the hole diameters; it now converts to inches and rounds to 0.001" (metric rounding unchanged)
+- Added `tests/ui.test.js` regression tests; golden fixtures updated for the 19 inch-mode scenarios only
+- `npm run golden:update` keeps existing fixture entries that still match within tolerance
+
 ## Refactoring, phase 1 (calculator.js)
 
 - `calculateHoleDistances()` split into named steps: `speedOfSound()`, `closedCorrectionSum()`, `effectiveLength()`, `lowestHolePosition()`, `holePosition()`, `lowerNeighbour()`; four copies of the closed-correction loop replaced by one `reduce`

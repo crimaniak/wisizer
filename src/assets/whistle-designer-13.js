@@ -145,23 +145,21 @@ window.addEventListener('DOMContentLoaded', HoleInit);
 //called by changes in OD and wall
 function HoleInit() {
     form = document.forms.fluteForm;
-    const C = 1;
-	tube = new Tube(C * form.OuterDiam.value, C * form.wall.value);
+	const { K, R } = getUnitSystem();
+	tube = new Tube(K * form.OuterDiam.value, K * form.wall.value);
 	calc.tube = tube;
 	calc.calibration = form.calib.value;
 	calc.temperature = form.tempC.value;
 	calc.endEffectFactor = form.endEfFactor.value;
 	const bore = tube.bore();
-	form.embWall.value = roundTo(bore * DEFAULT_EMBOUCHURE_PROPS.wallFrac, 1) / C;
-	form.diamEmb1.value = roundTo(bore * DEFAULT_EMBOUCHURE_PROPS.lenFrac, 1) / C;
-	form.diamEmb2.value = roundTo(bore * DEFAULT_EMBOUCHURE_PROPS.widFrac, 1) / C;
-	form.diam1.value = Math.round(2 * bore * DEFAULT_HOLE_DIAMETERS[1]) / 2 / C;
-	form.diam2.value = Math.round(2 * bore * DEFAULT_HOLE_DIAMETERS[2]) / 2 / C;
-	form.diam3.value = Math.round(2 * bore * DEFAULT_HOLE_DIAMETERS[3]) / 2 / C;
-	form.diam4.value = Math.round(2 * bore * DEFAULT_HOLE_DIAMETERS[4]) / 2 / C;
-	form.diam5.value = Math.round(2 * bore * DEFAULT_HOLE_DIAMETERS[5]) / 2 / C;
-	form.diam6.value = Math.round(2 * bore * DEFAULT_HOLE_DIAMETERS[6]) / 2 / C;
-	form.diam7.value = Math.round(2 * bore * DEFAULT_HOLE_DIAMETERS[7]) / 2 / C;
+	// metric: embouchure to 0.1 mm, holes to 0.5 mm; imperial: both to 0.001"
+	const roundEmbouchure = (mm) => K == 1 ? roundTo(mm, 1) : roundUnit(mm, K, R);
+	const roundHole = (mm) => K == 1 ? Math.round(2 * mm) / 2 : roundUnit(mm, K, R);
+	form.embWall.value = roundEmbouchure(bore * DEFAULT_EMBOUCHURE_PROPS.wallFrac);
+	form.diamEmb1.value = roundEmbouchure(bore * DEFAULT_EMBOUCHURE_PROPS.lenFrac);
+	form.diamEmb2.value = roundEmbouchure(bore * DEFAULT_EMBOUCHURE_PROPS.widFrac);
+	for (let i = 1; i <= holeCount; i++)
+		form['diam' + i].value = roundHole(bore * DEFAULT_HOLE_DIAMETERS[i]);
 	Calculate();
 }
 
@@ -185,7 +183,7 @@ function TubeChange(key) {
 	calc.tube = tube;
 	const bore = tube.bore();
 	const wall = tube.wall;
-	form.embWall.value = 2 * wall;
+	form.embWall.value = roundUnit(2 * wall, K, R);
 	form.diamEmb1.value = Math.round(R / K * bore * TUBE_CHANGE_EMBOUCHURE_PROPS.lenFrac) / R;
 	form.diamEmb2.value = Math.round(R / K * bore * TUBE_CHANGE_EMBOUCHURE_PROPS.widFrac) / R;
 	form.diam1.value = Math.round(R / K * bore * TUBE_CHANGE_HOLE_DIAMETERS[1]) / R;

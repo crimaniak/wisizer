@@ -28,6 +28,7 @@ tests/
   calculator.test.js      Unit tests for Calculator
   tube.test.js            Unit tests for Tube
   golden.test.js          Golden (characterization) tests: calculation + page
+  ui.test.js              Behaviour tests for the page script (fake DOM)
   helpers/                Scenarios, fake-DOM page harness, comparison helpers
   fixtures/               Golden fixtures and their generator
 original/                 Original source files (Windows-1252)
