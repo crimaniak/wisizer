@@ -9204,7 +9204,7 @@
 			"slideLength": "8.3mm",
 			"key2": "D "
 		},
-		"keyheader": "D<span style='font-size:smaller; padding-left:1em;'><em> A=442</em></span>",
+		"keyheader": "D A=442",
 		"canvasheader": "Diagram: D",
 		"draw": [
 			["new", "canvas"],

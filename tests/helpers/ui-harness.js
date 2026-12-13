@@ -45,11 +45,16 @@ class FakeElement {
 		this.title = attrs.title ?? '';
 		this._text = '';
 		this._html = null;
+		this.className = attrs.class ?? '';
+		this.style = {};
 	}
 	setAttribute(name, value) { this.attrs[name] = String(value); }
 	getAttribute(name) { return this.attrs[name] ?? null; }
 	appendChild(child) { this.children.push(child); child.parentNode = this; return child; }
-	replaceChildren(...nodes) { this.children = []; this._text = ''; this._html = null; nodes.forEach((n) => this.appendChild(n)); }
+	replaceChildren(...nodes) {
+		this.children = []; this._text = ''; this._html = null;
+		nodes.forEach((n) => this.appendChild(typeof n === 'string' ? Object.assign(new FakeElement('#text'), { _text: n }) : n));
+	}
 	get textContent() {
 		if (this._html !== null) return decodeText(this._html);
 		return this._text + this.children.map((c) => c.textContent).join('');
@@ -151,7 +156,7 @@ function buildElements() {
 	const elements = {};
 	for (const m of HTML.matchAll(/<(\w+)([^>]*\sid="([^"]+)"[^>]*)>/g)) {
 		const [, tag, attrText, id] = m;
-		if (/^(input|select)$/i.test(tag)) continue;
+		if (/^(input|select)$/i.test(tag) && /\sname="/.test(attrText)) continue;
 		elements[id] = new FakeElement(tag, parseAttrs(attrText));
 	}
 	return elements;
@@ -223,8 +228,8 @@ function createPage({ innerWidth = 1280 } = {}) {
 	page.snapshot = () => ({
 		fields: Object.fromEntries(Object.entries(form).map(([k, f]) =>
 			[k, f instanceof FakeSelect ? f.selectedIndex : f.value])),
-		keyheader: elements.keyheader.innerHTML,
-		canvasheader: elements.canvasheader.innerHTML,
+		keyheader: elements.keyheader.textContent,
+		canvasheader: elements.canvasheader.textContent,
 		draw: page.drawLog.map((call) => call.map((v) =>
 			typeof v === 'number' && Number.isFinite(v) ? Math.round(v * 1e6) / 1e6 : (typeof v === 'number' ? String(v) : v))),
 	});
