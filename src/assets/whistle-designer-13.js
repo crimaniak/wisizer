@@ -237,7 +237,7 @@ function Temp(t) {
 function Slide() {
 	const cents = form.slideCents.value;
 	const f = calc.Fend * Math.pow(2, cents / 1200);
-	const slide = calc.quarterWavelength(calc.Fend) - calc.quarterWavelength(f);
+	const slide = calc.halfWavelength(calc.Fend) - calc.halfWavelength(f);
 	const { K, R, unitLabel } = getUnitSystem();
 	form.slideLength.value = roundUnit(slide, K, R) + unitLabel;
 }

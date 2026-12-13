@@ -24,18 +24,25 @@ class Calculator {
 	static WHISTLE_EMBOUCHURE_COEFF = 0.3;
 	static FLUTE_EMBOUCHURE_COEFF = 11.5;
 
+	// Instrument layout: holes are numbered 1..7 from the top (embouchure) end
+	static HOLE_COUNT = 7;
+	static THUMB_HOLE = 2;                   // skipped when positioning the hole above it
+
 	// Music theory
+	static SEMITONES_PER_OCTAVE = 12;
+	static CENTS_PER_SEMITONE = 100;
 	static MIDI_A4 = 57;                     // MIDI code for A4 (440 Hz)
-	static LOG2_INV = 1.442741049;           // 1/ln(2) — converts ln ratio to octaves
+	static LOG2_INV = 1.442741049;           // ≈ 1/ln(2) (legacy approximation of 1.442695…)
 	static SEMITONE_RATIO = 1.0293;          // ≈ 2^(1/24) — ratio for 50 cents
 	static CENT_RATIO = 1.00057778950655;    // ≈ 2^(1/1200) — ratio for 1 cent
+	static NOTE_NAMES = ['A', 'Bb', 'B', 'C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#'];
 
 	// Optimum bore (empirical)
 	static OPTIMUM_BORE_COEFF = 2620;
 	static OPTIMUM_BORE_EXP = -5 / 6;
 
 	constructor() {
-		this._holeCount = 7;
+		this._holeCount = Calculator.HOLE_COUNT;
 		this._tube = null;
 		this._Df = new Array(10);
 		this._Demb1 = 0;
@@ -105,32 +112,35 @@ class Calculator {
 		return (this._Df[n] / bore) ** 2;
 	}
 
-	// quarter wavelength for open pipe at given frequency
-	quarterWavelength(freq) { return this._Vsound * 0.5 / freq; }
+	// half wavelength (open pipe resonating length) at given frequency
+	halfWavelength(freq) { return this._Vsound * 0.5 / freq; }
 
 	// solve quadratic ax² + bx + c = 0, return smaller root
 	static solveQuadratic(a, b, c) { return (-b - Math.sqrt(b * b - 4 * a * c)) / (2 * a); }
 
+	// speed of sound (mm/s) at given temperature in °C
+	static speedOfSound(tempC) {
+		return Calculator.SOUND_SPEED_FACTOR * Math.sqrt(Number(tempC) + Calculator.ABS_ZERO_OFFSET);
+	}
+
+	// hole numbers from..to inclusive (empty when from > to)
+	static holeRange(from, to) {
+		return Array.from({ length: Math.max(0, to - from + 1) }, (_, i) => from + i);
+	}
+
 	// closed hole correction for tone hole n
 	Cc(n) {
-		const bore = this._tube.bore();
 		return Calculator.CLOSED_HOLE_COEFF * this._tube.wall * this.holeDiameterRatio(n);
+	}
+
+	// sum of closed hole corrections for holes from..to inclusive
+	closedCorrectionSum(from, to) {
+		return Calculator.holeRange(from, to).reduce((sum, n) => sum + this.Cc(n), 0);
 	}
 
 	// end correction
 	CendCalc() {
 		return this._EndEfFactor * this._tube.bore();
-	}
-
-	// single hole correction
-	Cs() {
-		return this.te(1) / (this.holeDiameterRatio(1) + this.te(1) / (this._Xend - this._Xf[1]));
-	}
-
-	// open hole correction for hole n
-	Co(n) {
-		const bore = this._tube.bore();
-		return ((this._Xf[n - 1] - this._Xf[n]) / 2) * (Math.sqrt(1 + 4 * (this.te(n) / (this._Xf[n - 1] - this._Xf[n])) * (bore / this._Df[n]) * (bore / this._Df[n])) - 1);
 	}
 
 	// embouchure correction
@@ -139,81 +149,80 @@ class Calculator {
 		const Le = this._embWall;
 		const Bd = (bore * bore) / (this._Demb1 * this._Demb2);
 		const De = this._Demb1 / 2 + this._Demb2 / 2;
-		let Ec;
-		if (this._designType == 0) {
-			Ec = Bd * (1 * Le + Calculator.WHISTLE_EMBOUCHURE_COEFF * De);
-		} else {
-			Ec = Bd * Calculator.FLUTE_EMBOUCHURE_COEFF * Le * De / (1 * bore + 2 * Le);
-		}
-		return Ec;
+		if (this._designType == 0)
+			return Bd * (1 * Le + Calculator.WHISTLE_EMBOUCHURE_COEFF * De);
+		return Bd * Calculator.FLUTE_EMBOUCHURE_COEFF * Le * De / (1 * bore + 2 * Le);
 	}
 
-	// cutoff frequency
+	// cutoff frequency (relative to the hole's note frequency)
 	fc(n) {
 		if (this._Df[n] == 0) return 0;
 		const bore = this._tube.bore();
-		let s;
-		if (n == this._holeCount) s = this._Xend - this._Xf[this._holeCount];
-		else {
-			if (this._Df[n + 1] > 0) s = this._Xf[n + 1] - this._Xf[n];
-			else s = this._Xf[n + 2] - this._Xf[n];
-		}
-		const a = this._Vsound / 2 / Math.PI * this._Df[n] / bore / Math.sqrt(this.te(n) * s);
+		let spacing;
+		if (n == this._holeCount) spacing = this._Xend - this._Xf[this._holeCount];
+		else if (this._Df[n + 1] > 0) spacing = this._Xf[n + 1] - this._Xf[n];
+		else spacing = this._Xf[n + 2] - this._Xf[n];
+		const a = this._Vsound / 2 / Math.PI * this._Df[n] / bore / Math.sqrt(this.te(n) * spacing);
 		return a / this._Ff[n];
+	}
+
+	// resonating length for hole n's note, less the closed holes above it
+	effectiveLength(n) {
+		return this.halfWavelength(this._Ff[n]) - this.closedCorrectionSum(1, n - 1);
+	}
+
+	// the already positioned hole below hole n that its position is solved against
+	lowerNeighbour(n) {
+		return n + 1 === Calculator.THUMB_HOLE ? n + 2 : n + 1;
+	}
+
+	// position of the lowest hole, solved against the open tube end
+	lowestHolePosition() {
+		const n = this._holeCount;
+		if (this._Df[n] == 0) return this._Xend;
+		const L = this.effectiveLength(n);
+		const a = this.holeDiameterRatio(n);
+		const b = -(this._Xend + L) * a;
+		const c = this._Xend * L * a + this.te(n) * (L - this._Xend);
+		return Calculator.solveQuadratic(a, b, c);
+	}
+
+	// position of hole n, solved against the open hole below it;
+	// a closed hole takes the position of the hole below
+	holePosition(n) {
+		if (this._Df[n] == 0) return this._Xf[n + 1];
+		const L = this.effectiveLength(n);
+		const teRatio = this.te(n) / this.holeDiameterRatio(n);
+		const below = this._Xf[this.lowerNeighbour(n)];
+		const b = -below - 3 * L + teRatio;
+		const c = below * (L - teRatio) + L * L;
+		return Calculator.solveQuadratic(2, b, c);
 	}
 
 	// main calculation: hole locations measured from bottom end
 	calculateHoleDistances() {
-		const bore = this._tube.bore();
-		let a, b, c, i, L, holeNum;
-
-		this._Vsound = Calculator.SOUND_SPEED_FACTOR * Math.sqrt(1 * this._temperature + Calculator.ABS_ZERO_OFFSET);
-		this._Xorg = this.quarterWavelength(this._Fend);
+		this._Vsound = Calculator.speedOfSound(this._temperature);
+		this._Xorg = this.halfWavelength(this._Fend);
 		this._Cend = this.CendCalc();
-		this._Xend = this._Xorg - this._Cend;
-		this._Cclosed = 0;
-		for (i = 1; i <= this._holeCount; i++) this._Cclosed = this._Cclosed + this.Cc(i);
-		for (i = 1; i <= this._holeCount; i++) this._Xend = this._Xend - this.Cc(i);
+		this._Cclosed = this.closedCorrectionSum(1, this._holeCount);
+		this._Xend = this._Xorg - this._Cend - this._Cclosed;
 
-		// first hole (from end) location
-		L = this.quarterWavelength(this._Ff[this._holeCount]);
-		for (i = 2; i <= this._holeCount; i++) L = L - this.Cc(i - 1);
-		a = this.holeDiameterRatio(this._holeCount);
-		if (this._Df[this._holeCount] == 0) this._Xf[this._holeCount] = this._Xend;
-		else {
-			b = -(this._Xend + L) * a;
-			c = this._Xend * L * a + this.te(this._holeCount) * (L - this._Xend);
-			this._Xf[this._holeCount] = Calculator.solveQuadratic(a, b, c);
-		}
+		// holes are positioned bottom-up: each one is solved against the hole below
+		this._Xf[this._holeCount] = this.lowestHolePosition();
+		for (let n = this._holeCount - 1; n >= 1; n--)
+			this._Xf[n] = this.holePosition(n);
 
-		// subsequent finger hole locations
-		if (this._holeCount >= 2)
-			for (holeNum = this._holeCount - 1; holeNum > 0; holeNum--) {
-				if (this._Df[holeNum] == 0) { this._Xf[holeNum] = this._Xf[holeNum + 1]; continue; }
-				L = this.quarterWavelength(this._Ff[holeNum]);
-				if (holeNum > 1 && holeNum <= this._holeCount) for (i = 1; i < holeNum; i++) L = L - this.Cc(i);
-				a = 2;
-				const ratio = 1 / this.holeDiameterRatio(holeNum);
-				if (holeNum == 1) {
-					b = -this._Xf[holeNum + 2] - 3 * L + this.te(holeNum) * ratio;
-					c = this._Xf[holeNum + 2] * (L - this.te(holeNum) * ratio) + (L * L);
-				} else {
-					b = -this._Xf[holeNum + 1] - 3 * L + this.te(holeNum) * ratio;
-					c = this._Xf[holeNum + 1] * (L - this.te(holeNum) * ratio) + (L * L);
-				}
-				this._Xf[holeNum] = Calculator.solveQuadratic(a, b, c);
-			}
 		this._Xemb = this.Cemb();
 	}
 
 	// --- Pure utility (static, no state) ---
 	static midiCodeToFreq(midiCode, calib) {
-		return calib * Math.pow(Math.pow(2.0, 1.0 / 12.0), midiCode - Calculator.MIDI_A4);
+		return calib * Math.pow(Math.pow(2.0, 1.0 / Calculator.SEMITONES_PER_OCTAVE), midiCode - Calculator.MIDI_A4);
 	}
 
 	static centsDiff(f, calib) {
-		let cv = 12 * Calculator.LOG2_INV * Math.log(f / calib);
-		cv = 100 * (cv - Math.round(cv));
+		let cv = Calculator.SEMITONES_PER_OCTAVE * Calculator.LOG2_INV * Math.log(f / calib);
+		cv = Calculator.CENTS_PER_SEMITONE * (cv - Math.round(cv));
 		cv = Math.round(cv);
 		if (cv < 0) { cv = -1 * cv; cv = '-' + cv.toString(); }
 		if (cv > 0) cv = '+' + cv.toString();
@@ -223,16 +232,15 @@ class Calculator {
 	static freq2Note(f, calib) {
 		const a = calib / Calculator.SEMITONE_RATIO;
 		const b = calib * Calculator.SEMITONE_RATIO;
-		const Nn = ["A", "Bb", "B", "C", "C#", "D", "Eb", "E", "F", "F#", "G", "G#"];
+		// shift into the octave above a (only one octave down: higher notes give undefined)
 		if (f < a / 4) f = f * 8;
 		else if (f < a / 2) f = f * 4;
 		else if (f < a) f = f * 2;
 		else if (f > 2 * a) f = f / 2;
-		else if (f > 4 * a) f = f / 2;
-		for (let c = 0; c < 12; c++) {
-			const d = Math.pow(2, c / 12);
-			if (f > a * d && f < b * d) return Nn[c];
-		}
+		return Calculator.NOTE_NAMES.find((_, semitone) => {
+			const step = Math.pow(2, semitone / Calculator.SEMITONES_PER_OCTAVE);
+			return f > a * step && f < b * step;
+		});
 	}
 
 	static raiseFreq(f) {

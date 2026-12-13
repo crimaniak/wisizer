@@ -1,5 +1,19 @@
 # Changelog
 
+## Refactoring, phase 1 (calculator.js)
+
+- `calculateHoleDistances()` split into named steps: `speedOfSound()`, `closedCorrectionSum()`, `effectiveLength()`, `lowestHolePosition()`, `holePosition()`, `lowerNeighbour()`; four copies of the closed-correction loop replaced by one `reduce`
+- Merged the duplicated hole-1 / other-holes branches (the only difference, skipping the thumb hole, is now `lowerNeighbour()`)
+- Renamed `quarterWavelength()` to `halfWavelength()` (it computes V/2f)
+- Removed unused code: `Cs()`, `Co()`, unused `bore` locals, unreachable `f > 4*a` branch in `freq2Note`
+- Named constants: `HOLE_COUNT`, `THUMB_HOLE`, `SEMITONES_PER_OCTAVE`, `CENTS_PER_SEMITONE`, `NOTE_NAMES`
+- Branch coverage of `calculator.js` now 100%
+
+## Refactoring, phase 0 (safety net)
+
+- Added golden tests (`tests/golden.test.js`): 18 calculation scenarios at full precision and 78 page scenarios replayed through the real UI scripts against a fake DOM
+- Added `npm run golden:update`; coverage now also reports `whistle-designer-13.js`
+
 ## Tests
 
 - Added `tests/tube.test.js` (7 tests) and `tests/calculator.test.js` (74 tests) using Node's built-in `node:test` runner — zero dependencies

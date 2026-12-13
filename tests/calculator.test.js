@@ -47,7 +47,15 @@ describe('Calculator', () => {
 			assert.strictEqual(Calculator.FLUTE_EMBOUCHURE_COEFF, 11.5);
 		});
 
+		test('instrument layout constants', () => {
+			assert.strictEqual(Calculator.HOLE_COUNT, 7);
+			assert.strictEqual(Calculator.THUMB_HOLE, 2);
+		});
+
 		test('music theory constants', () => {
+			assert.strictEqual(Calculator.SEMITONES_PER_OCTAVE, 12);
+			assert.strictEqual(Calculator.CENTS_PER_SEMITONE, 100);
+			assert.strictEqual(Calculator.NOTE_NAMES.length, 12);
 			assert.strictEqual(Calculator.MIDI_A4, 57);
 			assert.strictEqual(Calculator.LOG2_INV, 1.442741049);
 			assert.strictEqual(Calculator.SEMITONE_RATIO, 1.0293);
@@ -184,21 +192,21 @@ describe('Calculator', () => {
 			assert.ok(cBig.holeDiameterRatio(1) > 1);
 		});
 
-		test('quarterWavelength(freq): Vsound * 0.5 / freq', () => {
+		test('halfWavelength(freq): Vsound * 0.5 / freq', () => {
 			const cq = build();
 			cq.calculateHoleDistances();
-			assert.strictEqual(cq.quarterWavelength(440), cq.Vsound * 0.5 / 440);
-			assert.ok(Math.abs(cq.quarterWavelength(440) - 391.5267) < 0.01);
+			assert.strictEqual(cq.halfWavelength(440), cq.Vsound * 0.5 / 440);
+			assert.ok(Math.abs(cq.halfWavelength(440) - 391.5267) < 0.01);
 		});
 
-		test('quarterWavelength before calculation (Vsound=0) is 0', () => {
-			assert.strictEqual(new Calculator().quarterWavelength(440), 0);
+		test('halfWavelength before calculation (Vsound=0) is 0', () => {
+			assert.strictEqual(new Calculator().halfWavelength(440), 0);
 		});
 
-		test('quarterWavelength with zero frequency is Infinity', () => {
+		test('halfWavelength with zero frequency is Infinity', () => {
 			const cq = build();
 			cq.calculateHoleDistances();
-			assert.strictEqual(cq.quarterWavelength(0), Infinity);
+			assert.strictEqual(cq.halfWavelength(0), Infinity);
 		});
 	});
 
@@ -246,24 +254,48 @@ describe('Calculator', () => {
 			assert.strictEqual(c.Cend, 0);
 		});
 
-		test('Cs(): single hole correction after full calculation', () => {
+		test('closedCorrectionSum(from, to) sums Cc over the inclusive range', () => {
+			const c = build();
+			assert.strictEqual(c.closedCorrectionSum(2, 4), c.Cc(2) + c.Cc(3) + c.Cc(4));
+			assert.strictEqual(c.closedCorrectionSum(3, 3), c.Cc(3));
+		});
+
+		test('closedCorrectionSum is 0 for an empty range', () => {
+			assert.strictEqual(build().closedCorrectionSum(1, 0), 0);
+		});
+	});
+
+	describe('hole positioning helpers', () => {
+		test('holeRange(from, to) lists hole numbers inclusive', () => {
+			assert.deepStrictEqual(Calculator.holeRange(1, 7), [1, 2, 3, 4, 5, 6, 7]);
+			assert.deepStrictEqual(Calculator.holeRange(3, 3), [3]);
+			assert.deepStrictEqual(Calculator.holeRange(1, 0), []);
+		});
+
+		test('speedOfSound(tempC) accepts numbers and numeric strings', () => {
+			assert.strictEqual(Calculator.speedOfSound(25), 20055 * Math.sqrt(25 + 270.15));
+			assert.strictEqual(Calculator.speedOfSound('25'), Calculator.speedOfSound(25));
+		});
+
+		test('lowerNeighbour skips the thumb hole only for the hole above it', () => {
+			const c = new Calculator();
+			assert.strictEqual(c.lowerNeighbour(1), 3);
+			assert.strictEqual(c.lowerNeighbour(2), 3);
+			assert.strictEqual(c.lowerNeighbour(6), 7);
+		});
+
+		test('effectiveLength subtracts the closed corrections of the holes above', () => {
 			const c = build();
 			c.calculateHoleDistances();
-			assert.ok(Math.abs(c.Cs() - 27.6742) < 0.0001);
+			assert.strictEqual(c.effectiveLength(1), c.halfWavelength(c.Ff[1]));
+			assert.strictEqual(c.effectiveLength(4), c.halfWavelength(c.Ff[4]) - c.closedCorrectionSum(1, 3));
 		});
 
-		test('Co(n): open hole correction with well-defined spacing', () => {
+		test('lowestHolePosition and holePosition reproduce the calculated positions', () => {
 			const c = build();
-			c._Xf = [0, 200, 150, 0, 0, 0, 0, 0, 0, 0];
-			c._Df = [0, 5.5, 5.5, 0, 0, 0, 0, 0, 0, 0];
-			assert.ok(Math.abs(c.Co(2) - 22.8051) < 0.0001);
-		});
-
-		test('Co(1) uses Xf[0] (zero) as its neighbour', () => {
-			const c = build();
-			c._Xf = [0, 200, 150, 0, 0, 0, 0, 0, 0, 0];
-			c._Df = [0, 5.5, 5.5, 0, 0, 0, 0, 0, 0, 0];
-			assert.ok(Math.abs(c.Co(1) - 42.0459) < 0.0001);
+			c.calculateHoleDistances();
+			assert.strictEqual(c.lowestHolePosition(), c.Xf[7]);
+			for (let n = 1; n < 7; n++) assert.strictEqual(c.holePosition(n), c.Xf[n], `hole ${n}`);
 		});
 	});
 
