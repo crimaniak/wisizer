@@ -88,7 +88,7 @@ describe('diagram', () => {
 describe('page lifecycle', () => {
 	test('loads exactly our scripts, in index.html order', () => {
 		const { SCRIPTS } = require('./helpers/ui-harness.js');
-		assert.deepStrictEqual(SCRIPTS, ['assets/calculator.js', 'assets/acoustics.js', 'assets/whistle-designer-13.js']);
+		assert.deepStrictEqual(SCRIPTS, ['assets/music.js', 'assets/acoustics.js', 'assets/whistle-designer-13.js']);
 	});
 
 	test('resize and slide before the first calculation do nothing', () => {

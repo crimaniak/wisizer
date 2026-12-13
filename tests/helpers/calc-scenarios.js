@@ -1,15 +1,15 @@
-// calc-scenarios.js - Calculator inputs for the calculation golden test, and
+// calc-scenarios.js - acoustic model inputs for the calculation golden test, and
 // a function that collects every computed value of one calculation.
 
-const { Calculator } = require('../../src/assets/calculator.js');
+const { Music } = require('../../src/assets/music.js');
 const { Tube, Hole, Embouchure, WhistleDesign, WhistleModel } = require('../../src/assets/acoustics.js');
 
 const ET_OFFSETS = [11, 10, 9, 7, 5, 4, 2, 0];
 const JUST_RATIOS = [15 / 8, 16 / 9, 5 / 3, 3 / 2, 4 / 3, 5 / 4, 9 / 8, 1];
 
 // [hole1..hole7, end] frequencies for a key given as MIDI code
-const etScale = (midi, calib = 440) => ET_OFFSETS.map((o) => Calculator.midiCodeToFreq(midi + o, calib));
-const justScale = (midi, calib = 440) => JUST_RATIOS.map((r) => Calculator.midiCodeToFreq(midi, calib) * r);
+const etScale = (midi, calib = 440) => ET_OFFSETS.map((o) => Music.midiToFreq(midi + o, calib));
+const justScale = (midi, calib = 440) => JUST_RATIOS.map((r) => Music.midiToFreq(midi, calib) * r);
 
 const D_HOLES = [5.5, 5.5, 6.4, 6.0, 5.0, 8.0, 7.0];
 const LOW_D_HOLES = [9, 8, 10, 10, 8, 11, 10];

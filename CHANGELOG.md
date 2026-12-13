@@ -1,5 +1,14 @@
 # Changelog
 
+## Refactoring, phase 3 (music.js)
+
+- `calculator.js` replaced by `music.js`: `Music.midiToFreq` (now the exact `calib * 2 ** (n / 12)`), `centsOffset` (number) + `formatSigned` (text) instead of the mixed-type `centsDiff`, `normalizeOctave` + `noteName` instead of `freq2Note`
+- Intonations are objects in `Music.INTONATIONS` (page select order): `RatioIntonation` for Just and HB-trad, `TemperedIntonation` for ET, each with `scale(key, calib)`; replaces the `ME`/`MJ`/`MH1` tables and the string-compare chain in `KeyChange`
+- `getKeyIndex` uses `find`; `INTONATION_NAMES`/`getIntonationName` removed
+- Removed unused `raiseFreq`/`lowerFreq` and `CENT_RATIO` (their +/- buttons were removed earlier)
+- Behaviour kept: notes more than ~2 octaves above A still have no name
+- Golden fixtures unchanged
+
 ## Refactoring, phase 2 (domain model)
 
 - New `acoustics.js`: immutable `Tube`, `Hole`, `Embouchure` (`WhistleEmbouchure` / `FluteEmbouchure` replace the `designType` branch), `WhistleDesign` (validated numeric input, holes indexed 0..6) and `WhistleModel.calculate(design)` returning a frozen `AcousticResult` with descriptive names (`tubeLength`, `holePositions`, `cutoffs`, …; original symbols kept in comments)

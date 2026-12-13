@@ -21,8 +21,8 @@ const RESPONSIVE_SCALE_FACTOR = 0.92;
 const MM_PER_INCH = 25.4;
 
 const HOLE_LABELS = ['T1', 'Th', 'T2', 'T3', 'B1', 'B2', 'B3'];
-const INTONATION_NAMES = ['Just', 'HB-trad', 'ET'];
 
+// key select index ranges [first, last, tube size index]
 const KEY_INDEX_RANGES = [
 	[0,1,0], [2,3,1], [4,5,2], [6,7,3], [8,9,4],
 	[10,11,6], [12,13,8], [14,16,9], [17,19,10],
@@ -42,14 +42,10 @@ function getUnitSystem() {
 	return { K: MM_PER_INCH, R: 1000, U: '"', unitLabel: '"' };
 }
 
+// tube size index for a key select index
 function getKeyIndex(key) {
-	for (const [lo, hi, idx] of KEY_INDEX_RANGES)
-		if (key >= lo && key <= hi) return idx;
-	return 0;
-}
-
-function getIntonationName(selectedIndex) {
-	return INTONATION_NAMES[selectedIndex];
+	const range = KEY_INDEX_RANGES.find(([first, last]) => key >= first && key <= last);
+	return range ? range[2] : 0;
 }
 
 // Field name of hole i (0-based) in a per-hole column: holeField('diam', 0) is 'diam1'
@@ -76,10 +72,12 @@ function readDesign(form, K) {
 	});
 }
 
+function formatCents(f, calib) { return Music.formatSigned(Music.centsOffset(f, calib)); }
+
 function writeCentsdiff(form, design) {
 	design.holes.forEach((hole, i) =>
-		form[holeField('centsdiff', i)].value = Calculator.centsDiff(hole.frequency, design.calibration));
-	form.centsdiffEnd.value = Calculator.centsDiff(design.endFrequency, design.calibration);
+		form[holeField('centsdiff', i)].value = formatCents(hole.frequency, design.calibration));
+	form.centsdiffEnd.value = formatCents(design.endFrequency, design.calibration);
 }
 
 function writeDiameters(form, design, K, R) {
@@ -114,8 +112,8 @@ function writeSpacings(form, design, result, K, R, U) {
 
 function writeNotes(form, design) {
 	design.holes.forEach((hole, i) =>
-		form[holeField('note', i)].value = Calculator.freq2Note(hole.frequency, design.calibration));
-	form.noteEnd.value = Calculator.freq2Note(design.endFrequency, design.calibration);
+		form[holeField('note', i)].value = Music.noteName(hole.frequency, design.calibration));
+	form.noteEnd.value = Music.noteName(design.endFrequency, design.calibration);
 }
 
 function updateHeaders(form, design) {
@@ -129,7 +127,7 @@ function updateHeaders(form, design) {
 	let cal;
 	if (c == 440) cal = "";
 	else cal = "<span style='font-size:smaller; padding-left:1em;'><em> A=" + c + "</em></span>";
-	const note = Calculator.freq2Note(design.endFrequency, design.calibration);
+	const note = Music.noteName(design.endFrequency, design.calibration);
 	document.getElementById('keyheader').innerHTML = low + note + cal;
 	document.getElementById('canvasheader').innerHTML = "Diagram: " + low + note;
 	window.addEventListener('resize', DrawWhistle, false);
@@ -192,21 +190,10 @@ function KeyChange(key) {
 	const calib = Number(form.calib.value);
 	const keyMidiCode = MIDI_KEY_BASE - key;
 	form.key2.value = form.key.value;
-	const intonation = getIntonationName(form.intonation.selectedIndex);
-	const ME = [11, 10, 9, 7, 5, 4, 2, 0];
-	const MJ = [15/8, 16/9, 5/3, 3/2, 4/3, 5/4, 9/8, 1];
-	const MH1 = [1.866066, 1.777778, 1.679720, 1.498380, 1.333333, 1.254890, 1.123790, 1];
-	const Fi = new Array(8);
-	for (let i = 1; i <= holeCount + 1; i++) {
-		if (intonation == "Just")
-			Fi[i] = Calculator.midiCodeToFreq(keyMidiCode, calib) * MJ[i - 1];
-		else if (intonation == "HB-trad")
-			Fi[i] = Calculator.midiCodeToFreq(keyMidiCode, calib) * MH1[i - 1];
-		else if (intonation == "ET")
-			Fi[i] = Calculator.midiCodeToFreq(keyMidiCode + ME[i - 1], calib);
-	}
-	for (let i = 1; i <= 8; i++)
-		form['freq' + (i < 8 ? i : 'End')].value = roundTo(Fi[i], 1);
+	const intonation = Music.INTONATIONS[form.intonation.selectedIndex];
+	// the scale lists the hole notes, then the end note
+	intonation.scale(keyMidiCode, calib).forEach((freq, i) =>
+		form[i < holeCount ? holeField('freq', i) : 'freqEnd'].value = roundTo(freq, 1));
 
 	TubeChange(key);
 	Calculate();

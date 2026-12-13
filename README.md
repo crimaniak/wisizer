@@ -20,7 +20,7 @@ src/
   assets/
     acoustics.js          Acoustic model: Tube, Hole, Embouchure, WhistleDesign,
                           WhistleModel.calculate() -> AcousticResult (no DOM)
-    calculator.js         Pitch utilities: note frequencies, cents, note names
+    music.js              Pitch utilities and intonations (Just, HB-trad, ET)
     whistle-designer-13.js DOM interaction and UI logic
     skin.js               Graphics library (jsGraphics)
     wz_jsgraphics.js      Graphics library (jsGraphics)
@@ -28,7 +28,7 @@ src/
     tube_sizes.json       Standard tube sizes data
 tests/
   acoustics.test.js       Unit tests for the acoustic model
-  calculator.test.js      Unit tests for the pitch utilities
+  music.test.js           Unit tests for the pitch utilities and intonations
   tube.test.js            Unit tests for Tube
   golden.test.js          Golden (characterization) tests: calculation + page
   ui.test.js              Behaviour tests for the page script (fake DOM)

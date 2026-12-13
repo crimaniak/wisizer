@@ -1,4 +1,4 @@
-// ui-harness.js - runs the real browser scripts (calculator.js +
+// ui-harness.js - runs the real browser scripts (music.js, acoustics.js,
 // whistle-designer-13.js) in a Node vm context against a fake DOM whose form
 // is built from the <form name="fluteForm"> markup in src/index.html.
 //

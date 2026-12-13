@@ -1,6 +1,6 @@
 const { test, describe } = require('node:test');
 const assert = require('node:assert');
-const { Calculator } = require('../src/assets/calculator.js');
+const { Music } = require('../src/assets/music.js');
 const {
 	Tube, Hole, Embouchure, WhistleEmbouchure, FluteEmbouchure,
 	WhistleDesign, AcousticResult, WhistleModel,
@@ -12,7 +12,7 @@ const D_HOLES = [5.5, 5.5, 6.4, 6.0, 5.0, 8.0, 7.0];
 const D_MIDI = 60;
 
 const etScale = (midi = D_MIDI, calib = 440) =>
-	ET_OFFSETS.map((o) => Calculator.midiCodeToFreq(midi + o, calib));
+	ET_OFFSETS.map((o) => Music.midiToFreq(midi + o, calib));
 
 function design(opts = {}) {
 	const scale = opts.scale ?? etScale(D_MIDI, opts.calib ?? 440);
