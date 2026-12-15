@@ -270,6 +270,94 @@ describe('info icon on a capped hole', () => {
 	});
 });
 
+describe('page start', () => {
+	test('with no stored values the page starts as soprano D', () => {
+		const page = createPage();
+		page.load();
+		assert.strictEqual(page.form.key.selectedIndex, KEY_D);
+		assert.strictEqual(page.form.key.options[KEY_D].text.trim(), 'D');
+		assert.strictEqual(page.elements.keyheader.textContent, 'D');
+		const values = Object.values(page.snapshot().fields).map(String);
+		assert.ok(!values.some((v) => /NaN|Infinity|undefined/.test(v)), 'every field has a value');
+		assert.strictEqual(page.elements.diagram.children.length, 1);
+	});
+
+	test('the start is the same as choosing D', () => {
+		const started = createPage();
+		started.load();
+		const chosen = createPage();
+		chosen.load();
+		chosen.change('key', KEY_D);
+		assert.deepStrictEqual(started.snapshot(), chosen.snapshot());
+	});
+
+	// copies every field of one page into another, as a browser restores a form
+	function restore(from, to) {
+		for (const [name, field] of Object.entries(from.form)) {
+			if (name === 'tubePreset') continue;   // filled by the script at start
+			if ('selectedIndex' in field) to.form[name].selectedIndex = field.selectedIndex;
+			else to.form[name].value = String(field.value);
+		}
+	}
+
+	// a page the user worked on: G in inches, a hole size typed
+	function workedOn() {
+		const page = createPage();
+		page.load();
+		page.change('convert', INCHES);
+		page.change('key', 1);
+		page.change('diam3', '0.2');
+		return page;
+	}
+	const withoutCapNotes = ({ capNotes, ...rest }) => rest;
+
+	test('values restored after the start (Chrome, back/forward) are calculated at pageshow', () => {
+		const before = workedOn();
+		const revisited = createPage();
+		revisited.load();                              // starts as D
+		restore(before, revisited);                    // then the browser restores the form
+		revisited.dispatch(revisited.window, 'pageshow', { persisted: false });
+		assert.deepStrictEqual(withoutCapNotes(revisited.snapshot()), withoutCapNotes(before.snapshot()));
+		assert.strictEqual(revisited.elements.keyheader.textContent, 'G');
+	});
+
+	test('pageshow without restored values, or from the back/forward cache, changes nothing', () => {
+		const page = createPage();
+		page.load();
+		page.change('intonation', 1);
+		page.change('key', 1);                          // HB-trad key 1: the thumb hole is capped
+		const shown = page.snapshot();
+		page.dispatch(page.window, 'pageshow', { persisted: true });
+		assert.deepStrictEqual(page.snapshot(), shown);
+		const fresh = createPage();
+		fresh.load();
+		const started = fresh.snapshot();
+		fresh.dispatch(fresh.window, 'pageshow', { persisted: false });
+		assert.deepStrictEqual(fresh.snapshot(), started);
+	});
+
+	test('restored values drop the cap icons of the start', () => {
+		const capped = createPage();
+		capped.load();
+		capped.change('intonation', 1);
+		capped.change('key', 1);
+		assert.ok(Object.keys(capped.snapshot().capNotes).length > 0);
+		restore(workedOn(), capped);
+		capped.dispatch(capped.window, 'pageshow', { persisted: false });
+		assert.deepStrictEqual(capped.snapshot().capNotes, {});
+	});
+
+	test('values restored by the browser are kept, typed sizes included', () => {
+		// some browsers (Firefox, reload) restore every field before the page script starts
+		const before = workedOn();
+		const reloaded = createPage();
+		restore(before, reloaded);
+		reloaded.load();
+		assert.strictEqual(reloaded.form.diam3.value, '0.2');
+		assert.deepStrictEqual(withoutCapNotes(reloaded.snapshot()), withoutCapNotes(before.snapshot()));
+	});
+});
+
 describe('page lifecycle', () => {
 	test('loads exactly our scripts, in index.html order', () => {
 		const { SCRIPTS } = require('./helpers/ui-harness.js');

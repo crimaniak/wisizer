@@ -3,6 +3,8 @@
 
 class App {
 	static MIDI_KEY_BASE = 68;           // pitch number of the first key option
+	static NO_KEY = 0;                   // key option "select": no key chosen yet
+	static DEFAULT_KEY = 6;              // key option "D": the soprano D whistle
 	static BASS_BELOW = 240;             // Hz: end notes below this are "Bass" instruments
 	static LOW_BELOW = 425;              // Hz: end notes below this are "Low" instruments
 	static STANDARD_CALIBRATION = 440;
@@ -32,10 +34,30 @@ class App {
 		this.caps = new Map(); // holes reduced by the last sizing: index -> { sized, capped }
 	}
 
+	// A browser may restore the form's values when the page is reloaded or
+	// revisited: then they are kept and calculated as they are. Otherwise the
+	// page starts with soprano D.
 	start() {
 		this.form.fillTubePicker(this.catalog);
 		this.bindEvents();
-		this.changeTube();
+		if (this.form.keyIndex === App.NO_KEY) {
+			this.form.writeKeyIndex(App.DEFAULT_KEY);
+			this.changeKey();
+		} else {
+			this.calculate();
+		}
+		this.startValues = this.form.inputValues();
+	}
+
+	// Some browsers (Chrome, going back or forward) restore the form only
+	// after the page has started, just before "pageshow": recalculate with the
+	// restored values. The cap icons belonged to the start's sizing: drop them.
+	// A page from the back/forward cache (persisted) is restored whole.
+	showPage(event) {
+		if (event.persisted || this.form.inputValues() === this.startValues) return;
+		this.caps = new Map();
+		this.form.writeCapNotes(this.caps, this.form.unit);
+		this.calculate();
 	}
 
 	bindEvents() {
@@ -51,6 +73,7 @@ class App {
 		on(['slideCents'], () => this.updateSlide());
 		this.document.getElementById('drawButton').addEventListener('click', () => this.calculate());
 		this.window.addEventListener('resize', () => this.draw());
+		this.window.addEventListener('pageshow', (event) => this.showPage(event));
 	}
 
 	// key, intonation, calibration or units changed: new scale and tube

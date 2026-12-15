@@ -196,8 +196,8 @@ function createPage({ innerWidth = 1280 } = {}) {
 	}
 
 	const inlineHandlers = new Map();
-	function dispatch(target, type) {
-		const event = { type, target, currentTarget: target, preventDefault() {} };
+	function dispatch(target, type, properties = {}) {
+		const event = { type, target, currentTarget: target, preventDefault() {}, ...properties };
 		const code = target.attrs && target.attrs['on' + type];
 		if (code) {
 			if (!inlineHandlers.has(code))

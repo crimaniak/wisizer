@@ -56,8 +56,18 @@ class FormAdapter {
 
 	field(name) { return this.form[name]; }
 
+	// every value the user can enter, to tell whether the form has changed
+	inputValues() {
+		const names = [...FormAdapter.KEY_FIELDS, ...FormAdapter.TUBE_FIELDS, ...FormAdapter.DESIGN_FIELDS, 'tempC', 'slideCents'];
+		return JSON.stringify(names.map((name) => {
+			const f = this.form[name];
+			return 'selectedIndex' in f ? f.selectedIndex : f.value;
+		}));
+	}
+
 	get unit() { return UnitSystem.ALL[this.form.convert.selectedIndex]; }
 	get keyIndex() { return this.form.key.selectedIndex; }
+	writeKeyIndex(index) { this.form.key.selectedIndex = index; }
 	get intonation() { return Music.INTONATIONS[this.form.intonation.selectedIndex]; }
 	get calibration() { return Number(this.form.calib.value); }
 	get calibrationText() { return this.form.calib.value; }

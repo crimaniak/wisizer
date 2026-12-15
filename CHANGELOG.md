@@ -1,5 +1,10 @@
 # Changelog
 
+## Page start
+
+- With no values stored by the browser, the page starts as the soprano D whistle (key "D") instead of an empty page full of NaN / Infinity
+- Values the browser restores are kept and calculated as they are, typed hole sizes included. Firefox restores them before the page script starts. Chrome restores them on back/forward only after the start, which used to leave the header and diagram describing the start while the fields showed the restored values; the page now recalculates at "pageshow" when the inputs differ from the start
+
 ## Holes too large for their note
 
 - A hole whose position equation has no solution (too large to sound its note above the next hole) shows "too large", with a hint to make it smaller, instead of NaN; spacings and cutoffs that depend on it show "—". The diagram leaves such a hole out instead of drawing it at a NaN position
