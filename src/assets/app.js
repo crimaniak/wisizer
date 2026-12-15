@@ -49,34 +49,33 @@ class App {
 		this.design = null;    // last design read from the form
 		this.result = null;    // its calculation result
 		this.caps = new Map(); // holes reduced by the last sizing: index -> { sized, capped }
+		this.session = new FormSession(FormSession.storageOf(window));
 	}
 
-	// A browser may restore the form's values when the page is reloaded or
-	// revisited: then they are kept and calculated as they are. Otherwise the
-	// page starts with soprano D.
+	// Starts with the values saved for this tab (a reload, or coming back),
+	// else as soprano D. The browser's own restore is off (autocomplete="off");
+	// the form is reset in case a browser restores it anyway.
 	start() {
+		this.form.reset();
 		this.form.fillTubePicker(this.catalog);
+		const saved = this.session.load();
+		if (saved) this.form.writeInputs(saved.values);
 		this.labelKeys();
 		this.bindEvents();
-		if (this.form.keyIndex === App.NO_KEY) {
+		if (saved) {
+			this.form.writeTemperature(this.form.field('tempC').value);
+			this.caps = saved.caps;
+			this.form.writeCapNotes(this.caps, this.form.unit);
+			this.calculate();
+		} else {
 			this.form.writeKeyIndex(App.DEFAULT_KEY);
 			this.changeKey();
-		} else {
-			this.calculate();
 		}
-		this.startValues = this.form.inputValues();
 	}
 
-	// Some browsers (Chrome, going back or forward) restore the form only
-	// after the page has started, just before "pageshow": recalculate with the
-	// restored values. The cap icons belonged to the start's sizing: drop them.
-	// A page from the back/forward cache (persisted) is restored whole.
-	showPage(event) {
-		if (event.persisted || this.form.inputValues() === this.startValues) return;
-		this.caps = new Map();
-		this.form.writeCapNotes(this.caps, this.form.unit);
-		this.labelKeys();
-		this.calculate();
+	// remembers the entered values and the cap icons for this tab
+	save() {
+		this.session.save(this.form.readInputs(), this.caps);
 	}
 
 	// key options and hidden key name in the selected notation
@@ -102,10 +101,9 @@ class App {
 		FormAdapter.holeFields('diam').forEach((name, i) => on([name], () => this.typeHoleDiameter(i)));
 		on(['tempC'], () => this.setTemperature(this.form.field('tempC').value));
 		on(['tempF'], () => this.setTemperature(Temperature.fahrenheitToCelsius(this.form.field('tempF').value)));
-		on(['slideCents'], () => this.updateSlide());
+		on(['slideCents'], () => { this.updateSlide(); this.save(); });
 		this.document.getElementById('drawButton').addEventListener('click', () => this.calculate());
 		this.window.addEventListener('resize', () => this.draw());
-		this.window.addEventListener('pageshow', (event) => this.showPage(event));
 	}
 
 	// key, intonation, calibration or units changed: new scale and tube
@@ -174,6 +172,7 @@ class App {
 	typeHoleDiameter(i) {
 		if (!this.caps.delete(i)) return;
 		this.form.writeCapNotes(this.caps, this.form.unit);
+		this.save();
 	}
 
 	setTemperature(celsius) {
@@ -190,6 +189,7 @@ class App {
 		this.syncTubePicker(unit);
 		this.updateSlide();
 		this.updateHeaders();
+		this.save();
 	}
 
 	draw() {

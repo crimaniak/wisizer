@@ -25,6 +25,7 @@ src/
     presets.js            Default tube per key, default embouchure/hole sizing
     form-adapter.js       FormAdapter: the only code that knows the form's field names
     renderer.js           WhistleRenderer (diagram layout as shapes) and SvgPainter
+    session.js            FormSession: entered values saved for the tab (sessionStorage)
     app.js                App: event wiring and page flow (started on DOMContentLoaded)
     skin.js               Site skin behaviour (menus, swipes; third-party, PmWiki skin)
     tube_sizes.json       Standard tubes for the tube picker (edit this)
@@ -40,6 +41,7 @@ tests/
   tube-catalog.test.js    Tube catalog, generated data freshness, tube picker
   renderer.test.js        Diagram layout and SVG painting
   legend.test.js          Label tooltips match the legend
+  session.test.js         Saving and loading the entered values
   tube.test.js            Unit tests for Tube
   golden.test.js          Golden (characterization) tests: calculation + page
   ui.test.js              Behaviour tests for the page script (fake DOM)

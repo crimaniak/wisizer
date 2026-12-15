@@ -141,13 +141,31 @@ function buildForm() {
 			select.appendChild(new FakeOption(decodeText(o[2].replace(/<\/option>[\s\S]*$/, '')), attrs.value));
 		}
 		select.selectedIndex = select.options.length ? selected : -1;
+		select.defaultIndex = select.selectedIndex;
 		form[select.name] = select;
 	}
 	for (const [tag] of formHtml.matchAll(/<input[^>]*>/g)) {
 		const attrs = parseAttrs(tag);
 		if (attrs.name) form[attrs.name] = new FakeInput(attrs);
 	}
+	// like HTMLFormElement.reset(); not enumerable, so not taken for a field
+	Object.defineProperty(form, 'reset', {
+		value() {
+			for (const field of Object.values(form)) {
+				if (field instanceof FakeSelect) field.selectedIndex = field.defaultIndex ?? (field.options.length ? 0 : -1);
+				else field.value = field.attrs.value ?? '';
+			}
+		},
+	});
 	return form;
+}
+
+// like window.sessionStorage
+class FakeStorage {
+	constructor() { this.items = new Map(); }
+	getItem(key) { return this.items.has(key) ? this.items.get(key) : null; }
+	setItem(key, value) { this.items.set(key, String(value)); }
+	removeItem(key) { this.items.delete(key); }
 }
 
 // every element with an id that is not a form field
@@ -169,14 +187,16 @@ function describeTree(element) {
 	]);
 }
 
-// Creates a fresh page. Options: { innerWidth }.
-function createPage({ innerWidth = 1280 } = {}) {
+// Creates a fresh page. Options: { innerWidth, storage }; pass the storage of
+// an earlier page to reload it in the same tab.
+function createPage({ innerWidth = 1280, storage = new FakeStorage() } = {}) {
 	const form = buildForm();
 	const elements = buildElements();
 	const page = { form, elements };
 
 	const window = new FakeElement('window');
 	window.innerWidth = innerWidth;
+	window.sessionStorage = storage;
 	const document = new FakeElement('document');
 	Object.assign(document, {
 		forms: { fluteForm: form },
@@ -208,6 +228,7 @@ function createPage({ innerWidth = 1280 } = {}) {
 	}
 
 	page.context = context;
+	page.storage = storage;
 	page.window = window;
 	page.document = document;
 	page.dispatch = dispatch;
@@ -239,4 +260,4 @@ function createPage({ innerWidth = 1280 } = {}) {
 	return page;
 }
 
-module.exports = { createPage, buildForm, SCRIPTS };
+module.exports = { createPage, buildForm, FakeStorage, SCRIPTS };

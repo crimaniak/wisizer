@@ -271,7 +271,7 @@ describe('info icon on a capped hole', () => {
 });
 
 describe('page start', () => {
-	test('with no stored values the page starts as soprano D', () => {
+	test('with nothing saved for the tab the page starts as soprano D', () => {
 		const page = createPage();
 		page.load();
 		assert.strictEqual(page.form.key.selectedIndex, KEY_D);
@@ -291,70 +291,96 @@ describe('page start', () => {
 		assert.deepStrictEqual(started.snapshot(), chosen.snapshot());
 	});
 
-	// copies every field of one page into another, as a browser restores a form
-	function restore(from, to) {
-		for (const [name, field] of Object.entries(from.form)) {
-			if (name === 'tubePreset') continue;   // filled by the script at start
-			if ('selectedIndex' in field) to.form[name].selectedIndex = field.selectedIndex;
-			else to.form[name].value = String(field.value);
-		}
-	}
-
-	// a page the user worked on: G in inches, a hole size typed
-	function workedOn() {
-		const page = createPage();
-		page.load();
-		page.change('convert', INCHES);
-		page.change('key', 1);
-		page.change('diam3', '0.2');
-		return page;
-	}
-	const withoutCapNotes = ({ capNotes, ...rest }) => rest;
-
-	test('values restored after the start (Chrome, back/forward) are calculated at pageshow', () => {
-		const before = workedOn();
-		const revisited = createPage();
-		revisited.load();                              // starts as D
-		restore(before, revisited);                    // then the browser restores the form
-		revisited.dispatch(revisited.window, 'pageshow', { persisted: false });
-		assert.deepStrictEqual(withoutCapNotes(revisited.snapshot()), withoutCapNotes(before.snapshot()));
-		assert.strictEqual(revisited.elements.keyheader.textContent, 'G');
+	test('the browser\'s own form restore is off', () => {
+		const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '../src/index.html'), 'utf8');
+		assert.match(html, /<form name="fluteForm"[^>]*\sautocomplete="off"/);
 	});
 
-	test('pageshow without restored values, or from the back/forward cache, changes nothing', () => {
+	test('values a browser restores anyway (by position, so maybe wrong) are reset', () => {
 		const page = createPage();
+		page.form.key.selectedIndex = 1;          // as a browser restore before the start
+		page.form.endEfFactor.value = '21';
+		page.form.tempC.value = '69.8';
 		page.load();
-		page.change('intonation', 1);
-		page.change('key', 1);                          // HB-trad key 1: the thumb hole is capped
-		const shown = page.snapshot();
-		page.dispatch(page.window, 'pageshow', { persisted: true });
-		assert.deepStrictEqual(page.snapshot(), shown);
 		const fresh = createPage();
 		fresh.load();
-		const started = fresh.snapshot();
-		fresh.dispatch(fresh.window, 'pageshow', { persisted: false });
-		assert.deepStrictEqual(fresh.snapshot(), started);
+		assert.deepStrictEqual(page.snapshot(), fresh.snapshot());
 	});
+});
 
-	test('restored values drop the cap icons of the start', () => {
-		const capped = createPage();
-		capped.load();
-		capped.change('intonation', 1);
-		capped.change('key', 1);
-		assert.ok(Object.keys(capped.snapshot().capNotes).length > 0);
-		restore(workedOn(), capped);
-		capped.dispatch(capped.window, 'pageshow', { persisted: false });
-		assert.deepStrictEqual(capped.snapshot().capNotes, {});
-	});
+describe('values saved for the tab', () => {
+	const HB_TRAD = 1, SPN = 2;
+	// a page the user worked on: G in inches, HB-trad, SPN, a hole size typed, slide changed
+	function workedOn(storage) {
+		const page = createPage({ storage });
+		page.load();
+		page.change('convert', INCHES);
+		page.change('intonation', HB_TRAD);
+		page.change('notation', SPN);
+		page.change('key', 1);
+		page.change('diam3', '0.2');
+		page.change('tempC', '21');
+		page.change('slideCents', '30');
+		return page;
+	}
+	const reload = (page) => { const again = createPage({ storage: page.storage }); again.load(); return again; };
 
-	test('values restored by the browser are kept, typed sizes included', () => {
-		// some browsers (Firefox, reload) restore every field before the page script starts
+	test('a reload shows the page as it was: values, results, notation, cap icons', () => {
 		const before = workedOn();
-		const reloaded = createPage();
-		restore(before, reloaded);
-		reloaded.load();
-		assert.strictEqual(reloaded.form.diam3.value, '0.2');
-		assert.deepStrictEqual(withoutCapNotes(reloaded.snapshot()), withoutCapNotes(before.snapshot()));
+		assert.ok(Object.keys(before.snapshot().capNotes).length > 0, 'key 1 HB-trad caps the thumb hole');
+		const after = reload(before);
+		assert.deepStrictEqual(after.snapshot(), before.snapshot());
+		assert.strictEqual(after.form.diam3.value, '0.2');
+		assert.strictEqual(after.form.tempF.value, before.form.tempF.value);
+		assert.strictEqual(after.form.key.options[1].text, 'G5');
+	});
+
+	test('the last change is saved, also one that only moves the slide or removes a cap icon', () => {
+		const page = workedOn();
+		page.change('slideCents', '40');
+		page.change('diam2', '0.14');
+		const after = reload(page);
+		assert.strictEqual(after.form.slideCents.value, '40');
+		assert.deepStrictEqual(after.snapshot().capNotes, {});
+	});
+
+	test('a new tab starts fresh', () => {
+		workedOn();
+		const other = createPage();
+		other.load();
+		assert.strictEqual(other.form.key.selectedIndex, KEY_D);
+	});
+
+	test('saved values are matched by name; unknown or unfitting ones are skipped', () => {
+		const saved = createPage();             // a real save of G, then edited by hand
+		saved.load();
+		saved.change('key', 1);
+		const data = JSON.parse(saved.storage.getItem('wisizer.form'));
+		Object.assign(data.values, { intonation: 99, OuterDiam: '13', removedField: 'x', calib: 442 });
+		const page = createPage();
+		page.storage.setItem('wisizer.form', JSON.stringify(data));
+		page.load();
+		assert.strictEqual(page.form.key.selectedIndex, 1);
+		assert.strictEqual(page.form.intonation.selectedIndex, HB_TRAD);   // 99 is no option: default kept
+		assert.strictEqual(page.form.OuterDiam.value, '13');
+		assert.strictEqual(page.form.calib.value, '440');                  // not text: default kept
+		assert.strictEqual(page.elements.keyheader.textContent, 'G');
+	});
+
+	test('a save from another version or unreadable data is ignored', () => {
+		for (const data of [JSON.stringify({ version: 0, values: { key: 1 }, caps: [] }), '{broken', 'null', '"text"']) {
+			const page = createPage();
+			page.storage.setItem('wisizer.form', data);
+			page.load();
+			assert.strictEqual(page.form.key.selectedIndex, KEY_D, data);
+		}
+	});
+
+	test('without session storage the page works and remembers nothing', () => {
+		const page = createPage({ storage: null });
+		page.load();
+		page.change('key', 1);
+		assert.strictEqual(page.elements.keyheader.textContent, 'G');
 	});
 });
 
@@ -417,28 +443,6 @@ describe('notation', () => {
 		assert.strictEqual(page.elements.keyheader.textContent, 'Re A=442');
 		assert.strictEqual(page.form.note5.value, 'Sol');
 	});
-
-	test('a notation restored by the browser labels the page at start and at pageshow', () => {
-		const worked = createPage();
-		worked.load();
-		worked.change('notation', SPN);
-		const early = createPage();             // restored before the start (Firefox)
-		for (const [name, field] of Object.entries(worked.form)) {
-			if (name === 'tubePreset') continue;
-			if ('selectedIndex' in field) early.form[name].selectedIndex = field.selectedIndex;
-			else early.form[name].value = String(field.value);
-		}
-		early.load();
-		assert.strictEqual(early.elements.keyheader.textContent, 'D5');
-		assert.strictEqual(early.form.key.options[KEY_D].text, 'D5');
-		const late = createPage();
-		late.load();
-		late.form.notation.selectedIndex = GERMAN;   // restored after the start (Chrome)
-		late.dispatch(late.window, 'pageshow', { persisted: false });
-		assert.strictEqual(late.form.key.options[1].text, 'G');
-		assert.strictEqual(late.form.key.options[2].text, 'Fis');
-		assert.strictEqual(late.form.note1.value, 'Cis');
-	});
 });
 
 describe('slide', () => {
@@ -478,7 +482,7 @@ describe('slide', () => {
 describe('page lifecycle', () => {
 	test('loads exactly our scripts, in index.html order', () => {
 		const { SCRIPTS } = require('./helpers/ui-harness.js');
-		assert.deepStrictEqual(SCRIPTS, ['assets/music.js', 'assets/units.js', 'assets/acoustics.js', 'assets/presets.js', 'assets/tube-data.js', 'assets/form-adapter.js', 'assets/renderer.js', 'assets/app.js']);
+		assert.deepStrictEqual(SCRIPTS, ['assets/music.js', 'assets/units.js', 'assets/acoustics.js', 'assets/presets.js', 'assets/tube-data.js', 'assets/form-adapter.js', 'assets/renderer.js', 'assets/session.js', 'assets/app.js']);
 	});
 
 	test('resize and slide before the page has loaded do nothing', () => {

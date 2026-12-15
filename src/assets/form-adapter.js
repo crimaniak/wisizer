@@ -22,6 +22,11 @@ class FormAdapter {
 		...FormAdapter.holeFields('freq'), ...FormAdapter.holeFields('diam'),
 	]);
 
+	// every field the user enters a value in (tempF and the tube picker follow from others)
+	static get INPUT_FIELDS() {
+		return [...FormAdapter.KEY_FIELDS, 'notation', ...FormAdapter.TUBE_FIELDS, ...FormAdapter.DESIGN_FIELDS, 'tempC', 'slideCents'];
+	}
+
 	// Field name of hole i (0-based) in a per-hole column: holeField('diam', 0) is 'diam1'
 	static holeField(prefix, i) { return prefix + (i + 1); }
 
@@ -56,13 +61,31 @@ class FormAdapter {
 
 	field(name) { return this.form[name]; }
 
-	// every value the user can enter, to tell whether the form has changed
-	inputValues() {
-		const names = [...FormAdapter.KEY_FIELDS, ...FormAdapter.TUBE_FIELDS, ...FormAdapter.DESIGN_FIELDS, 'tempC', 'slideCents', 'notation'];
-		return JSON.stringify(names.map((name) => {
+	// Puts every field back to its value in the page (its default), whatever
+	// the browser may have restored.
+	reset() { this.form.reset(); }
+
+	// every value the user enters, by field name: an option index for a
+	// select, the text for an input (°F and the tube picker follow from others)
+	readInputs() {
+		return Object.fromEntries(FormAdapter.INPUT_FIELDS.map((name) => {
 			const f = this.form[name];
-			return 'selectedIndex' in f ? f.selectedIndex : f.value;
+			return [name, 'selectedIndex' in f ? f.selectedIndex : f.value];
 		}));
+	}
+
+	// Writes values read by readInputs. Unknown names and values that do not
+	// fit their field (an option index out of range, a non-text) are skipped.
+	writeInputs(values) {
+		for (const name of FormAdapter.INPUT_FIELDS) {
+			const f = this.form[name];
+			const v = values[name];
+			if ('selectedIndex' in f) {
+				if (Number.isInteger(v) && v >= 0 && v < f.options.length) f.selectedIndex = v;
+			} else if (typeof v === 'string') {
+				f.value = v;
+			}
+		}
 	}
 
 	get unit() { return UnitSystem.ALL[this.form.convert.selectedIndex]; }

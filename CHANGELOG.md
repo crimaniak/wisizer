@@ -1,5 +1,11 @@
 # Changelog
 
+## Entered values kept by name
+
+- The browser's own form restore is off (`autocomplete="off"`): Firefox matched restored values to fields by position, so after a page update they landed in the wrong fields (the end effect factor became the temperature, the cents field the old slide length)
+- Instead `FormSession` saves the entered values by field name in `sessionStorage` after every change, with the ⓘ cap icons, and the page restores them at start: a reload or going back keeps them in Firefox and Chrome alike (Chrome kept nothing on reload before). A new tab starts as soprano D. Unknown names and values that do not fit their field are skipped; a save from another version is ignored; without storage the page just forgets
+- The form is reset at start, so values a browser restores anyway cannot mix in; the "pageshow" recalculation for Chrome's late restore is gone
+
 ## Slide fields
 
 - The slide's cents field is a number field wide enough for its value, with a space before "cents"; with no number of cents (or no end note) the slide length shows "—" instead of "NaNmm"
