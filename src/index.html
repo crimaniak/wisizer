@@ -53,19 +53,19 @@
 <tbody><tr>
     <td>Measure in<select class="input" name="convert">
         <option selected="">mm </option><option>inches </option></select> </td>
-  <td><span class="legend-tip" data-legend="notation" title="how note names are written. English: C, C#, D, Eb, E, F, F#, G, G#, A, Bb, B; German: C, Cis, D, Es, E, F, Fis, G, Gis, A, B, H (B is the English Bb, H the English B); SPN = scientific pitch notation: English names with the octave number, C4 is middle C and A4 the calibration A; Solfège (fixed do): Do, Do#, Re, Mib, Mi, Fa, Fa#, Sol, Sol#, La, Sib, Si">notation:</span> <select class="input" name="notation">
+  <td><span class="legend-tip" data-legend="notation" title="how note names are written. English: C, C♯, D, E♭, E, F, F♯, G, G♯, A, B♭, B; German: C, Cis, D, Es, E, F, Fis, G, Gis, A, B, H (B is the English B♭, H the English B); SPN = scientific pitch notation: English names with the octave number, C4 is middle C and A4 the calibration A; Solfège (fixed do): Do, Do♯, Re, Mi♭, Mi, Fa, Fa♯, Sol, Sol♯, La, Si♭, Si">notation:</span> <select class="input" name="notation">
   <option selected="">English</option><option>German</option><option>SPN</option><option>Solfège</option></select> </td>
   <td>design for <select class="input" name="design">
   <option selected="">Whistle </option><option>Flute </option></select> </td>
   <td><span class="legend-tip" data-legend="calibration" title="calibration of middle A (standard is 440 Hz)">A freq</span> <input name="calib" value="440" size="4" class="input"></td>
 	<td>in the key of
 	<select class="input" name="key">
-        <option selected="">select</option><option>G&nbsp;</option><option>F#&nbsp;</option><option>F&nbsp;</option><option>E&nbsp;</option><option>D#&nbsp;
-        </option><option>D&nbsp;</option><option>C#&nbsp;</option><option>C&nbsp;</option><option>B&nbsp;</option><option>Bb&nbsp;</option><option>A&nbsp;
-        </option><option>Low G#&nbsp;</option><option>Low G&nbsp;</option><option>Low F#&nbsp;</option><option>Low F&nbsp;</option><option>Low E&nbsp;</option><option>Low Eb&nbsp;
-        </option><option>Low D&nbsp;</option><option>Low C#&nbsp;</option><option>Low C&nbsp;</option><option>Low B&nbsp;</option><option>Bass Bb&nbsp;</option><option>Bass A&nbsp;
-        </option><option>Bass G#&nbsp;</option><option>Bass G&nbsp;</option><option>Bass F#&nbsp;</option><option>Bass F&nbsp;</option><option>Bass E&nbsp;</option><option>Bass Eb&nbsp;
-        </option><option>Bass D&nbsp;</option><option>Bass C#&nbsp;</option><option>Bass C&nbsp;       	
+        <option selected="">select</option><option>G&nbsp;</option><option>F♯&nbsp;</option><option>F&nbsp;</option><option>E&nbsp;</option><option>E♭&nbsp;
+        </option><option>D&nbsp;</option><option>C♯&nbsp;</option><option>C&nbsp;</option><option>B&nbsp;</option><option>B♭&nbsp;</option><option>A&nbsp;
+        </option><option>Low G♯&nbsp;</option><option>Low G&nbsp;</option><option>Low F♯&nbsp;</option><option>Low F&nbsp;</option><option>Low E&nbsp;</option><option>Low E♭&nbsp;
+        </option><option>Low D&nbsp;</option><option>Low C♯&nbsp;</option><option>Low C&nbsp;</option><option>Low B&nbsp;</option><option>Bass B♭&nbsp;</option><option>Bass A&nbsp;
+        </option><option>Bass G♯&nbsp;</option><option>Bass G&nbsp;</option><option>Bass F♯&nbsp;</option><option>Bass F&nbsp;</option><option>Bass E&nbsp;</option><option>Bass E♭&nbsp;
+        </option><option>Bass D&nbsp;</option><option>Bass C♯&nbsp;</option><option>Bass C&nbsp;       	
   </option></select> </td>     
   <td><span class="legend-tip" data-legend="intonation" title="ET = equal tempered; just = just intonation (sweet intervals); HB-trad = my preferred intonation for traditional tuning, a variation of just intoned, arrived at purely empirically.">intonation:</span> <select class="input" name="intonation">
   <option>Just</option><option selected="">HB-trad</option><option>ET</option></select>
@@ -219,7 +219,7 @@
 </dd><dt> hole </dt><dd> T1, T2, T3 = top 3 finger holes, Th = top thumb hole, B1, B2, B3 = bottom 3 finger holes. Enter 0 for thumb hole diameter to see no thumb hole, or just ignore that value (the thumb hole value does not affect the others) 
 </dd><dt> freq </dt><dd> note frequency in Hz
 </dd><dt> note </dt><dd> common note name
-</dd><dt> notation </dt><dd> how note names are written. English: C, C#, D, Eb, E, F, F#, G, G#, A, Bb, B; German: C, Cis, D, Es, E, F, Fis, G, Gis, A, B, H (B is the English Bb, H the English B); SPN = scientific pitch notation: English names with the octave number, C4 is middle C and A4 the calibration A; Solfège (fixed do): Do, Do#, Re, Mib, Mi, Fa, Fa#, Sol, Sol#, La, Sib, Si
+</dd><dt> notation </dt><dd> how note names are written. English: C, C♯, D, E♭, E, F, F♯, G, G♯, A, B♭, B; German: C, Cis, D, Es, E, F, Fis, G, Gis, A, B, H (B is the English B♭, H the English B); SPN = scientific pitch notation: English names with the octave number, C4 is middle C and A4 the calibration A; Solfège (fixed do): Do, Do♯, Re, Mi♭, Mi, Fa, Fa♯, Sol, Sol♯, La, Si♭, Si
 </dd><dt> c &#916; ET </dt><dd> difference in cents from equal tempered note
 </dd><dt> hole diameter </dt><dd> choosen hole diameter (drill hole first a little smaller, and check tuning)
 </dd><dt> from end </dt><dd> calculated distance of hole centre from end of tube

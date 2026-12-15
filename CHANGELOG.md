@@ -6,8 +6,9 @@
 
 ## Note name notation
 
-- New "notation" selector: English (C, C#, D, Eb … Bb, B), German (Cis, Es, B = Bb, H = B …), SPN (scientific pitch notation: D5, C#6; octave numbers replace Low/Bass) and Solfège (fixed do: Do, Re, Mi …). It relabels the key list, the note columns, the end note, the header and the diagram title; the design itself does not change
-- The key list is generated from the notation: in English the 5th key now reads "Eb" like its header and note fields (it read "D#")
+- New "notation" selector: English (C, C♯, D, E♭ … B♭, B), German (Cis, Es, B = B♭, H = B …), SPN (scientific pitch notation: D5, C♯6; octave numbers replace Low/Bass) and Solfège (fixed do: Do, Re, Mi …). It relabels the key list, the note columns, the end note, the header and the diagram title; the design itself does not change
+- Sharps and flats are written with the music symbols ♯ (U+266F) and ♭ (U+266D) instead of # and b, in every notation, the key list and the legend
+- The key list is generated from the notation: in English the 5th key now reads "E♭" like its header and note fields (it read "D#")
 - `Music.notePitch` finds the note as before and adds the nearest octave; `Notation` names a pitch
 - The note fields are one character wider so "Sol#" fits
 - The header shows "?" instead of "undefined" when the end note has no name (end frequency 0)

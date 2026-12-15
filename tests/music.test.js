@@ -91,9 +91,9 @@ describe('noteName', () => {
 	const calib = 440;
 	test('maps the chromatic scale within one octave', () => {
 		const expected = {
-			440: 'A', 466: 'Bb', 494: 'B', 523: 'C', 554: 'C#',
-			587: 'D', 622: 'Eb', 659: 'E', 698: 'F', 740: 'F#',
-			784: 'G', 831: 'G#'
+			440: 'A', 466: 'B♭', 494: 'B', 523: 'C', 554: 'C♯',
+			587: 'D', 622: 'E♭', 659: 'E', 698: 'F', 740: 'F♯',
+			784: 'G', 831: 'G♯'
 		};
 		for (const [freq, note] of Object.entries(expected))
 			assert.strictEqual(Music.noteName(+freq, calib), note, `freq ${freq}`);
@@ -119,7 +119,7 @@ describe('noteName', () => {
 	test('honours the calibration reference', () => {
 		assert.strictEqual(Music.noteName(442, 442), 'A');
 		assert.strictEqual(Music.noteName(880, 442), 'A');
-		assert.strictEqual(Music.noteName(466, 442), 'Bb');
+		assert.strictEqual(Music.noteName(466, 442), 'B♭');
 	});
 });
 
@@ -194,9 +194,9 @@ describe('Notation', () => {
 	});
 
 	test('pitch names', () => {
-		assert.deepStrictEqual([D5, A4, BB4, B4].map((p) => english.pitchName(p)), ['D', 'A', 'Bb', 'B']);
+		assert.deepStrictEqual([D5, A4, BB4, B4].map((p) => english.pitchName(p)), ['D', 'A', 'B♭', 'B']);
 		assert.deepStrictEqual([D5, A4, BB4, B4].map((p) => german.pitchName(p)), ['D', 'A', 'B', 'H']);
-		assert.deepStrictEqual([D5, A4, BB4, B4].map((p) => solfege.pitchName(p)), ['Re', 'La', 'Sib', 'Si']);
+		assert.deepStrictEqual([D5, A4, BB4, B4].map((p) => solfege.pitchName(p)), ['Re', 'La', 'Si♭', 'Si']);
 	});
 
 	test('SPN adds the octave, which starts at C', () => {
@@ -206,6 +206,18 @@ describe('Notation', () => {
 
 	test('English names are the legacy note names', () => {
 		for (let s = 0; s < 12; s++) assert.strictEqual(english.pitchName(A4 + s), Music.NOTE_NAMES[s]);
+	});
+
+	test('sharps and flats are the music symbols U+266F and U+266D', () => {
+		assert.strictEqual(Notation.SHARP, '\u266F');
+		assert.strictEqual(Notation.FLAT, '\u266D');
+		for (const notation of Music.NOTATIONS) {
+			assert.ok(notation.names.every((n) => !n.includes('#') && !/[a-z]b$|^[A-G]b$/.test(n)), notation.name);
+		}
+		assert.deepStrictEqual(english.names.filter((n) => n.length > 1),
+			['C\u266F', 'E\u266D', 'F\u266F', 'G\u266F', 'B\u266D']);
+		assert.deepStrictEqual(solfege.names.filter((n) => /[\u266D\u266F]/.test(n)),
+			['Do\u266F', 'Mi\u266D', 'Fa\u266F', 'Sol\u266F', 'Si\u266D']);
 	});
 
 	test('needs 12 names', () => {
@@ -222,7 +234,7 @@ describe('notePitch and noteName in a notation', () => {
 		assert.strictEqual(Music.notePitch(73.42, 440), 26);      // D2
 		assert.strictEqual(Music.notePitch(1108.73, 440), 73);    // C#6
 		assert.strictEqual(Music.noteName(73.42, 440, spn), 'D2');
-		assert.strictEqual(Music.noteName(1108.73, 440, spn), 'C#6');
+		assert.strictEqual(Music.noteName(1108.73, 440, spn), 'C♯6');
 	});
 
 	test('a detuned note keeps its octave across the B/C boundary', () => {

@@ -369,8 +369,8 @@ describe('notation', () => {
 		const page = createPage();
 		page.load();
 		assert.strictEqual(page.form.notation.selectedIndex, 0);
-		assert.deepStrictEqual(keyTexts(page).slice(0, 7), ['G', 'F#', 'F', 'E', 'Eb', 'D', 'C#']);
-		assert.deepStrictEqual(keyTexts(page).slice(-3), ['Bass D', 'Bass C#', 'Bass C']);
+		assert.deepStrictEqual(keyTexts(page).slice(0, 7), ['G', 'F♯', 'F', 'E', 'E♭', 'D', 'C♯']);
+		assert.deepStrictEqual(keyTexts(page).slice(-3), ['Bass D', 'Bass C♯', 'Bass C']);
 	});
 
 	test('switching relabels keys, notes and headers, and keeps the design', () => {
@@ -390,7 +390,7 @@ describe('notation', () => {
 		const page = createPage();
 		page.load();
 		page.change('notation', SPN);
-		assert.deepStrictEqual(keyTexts(page).slice(0, 3), ['G5', 'F#5', 'F5']);
+		assert.deepStrictEqual(keyTexts(page).slice(0, 3), ['G5', 'F♯5', 'F5']);
 		assert.strictEqual(keyTexts(page)[LOW_D - 1], 'D4');
 		assert.strictEqual(keyTexts(page).at(-1), 'C3');
 		page.change('key', LOW_D);

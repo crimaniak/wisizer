@@ -39,8 +39,12 @@ class TemperedIntonation extends Intonation {
 }
 
 // A way of writing note names: twelve names per octave, starting at C,
-// optionally followed by the octave number.
+// optionally followed by the octave number. Sharps and flats are the music
+// symbols ♯ (U+266F) and ♭ (U+266D), not # and b.
 class Notation {
+	static SHARP = '\u266F';
+	static FLAT = '\u266D';
+
 	constructor(name, names, withOctave = false) {
 		if (names.length !== 12) throw new RangeError(`${name}: 12 note names expected`);
 		this.name = name;
@@ -62,17 +66,17 @@ class Music {
 	static MIDI_A4 = 57;                     // pitch number of A4 (the calibration note)
 	static LOG2_INV = 1.442741049;           // ≈ 1/ln(2) (legacy approximation of 1.442695…)
 	static SEMITONE_RATIO = 1.0293;          // ≈ 2^(1/24) — ratio for 50 cents
-	static NOTE_NAMES = Object.freeze(['A', 'Bb', 'B', 'C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#']);
+	static NOTE_NAMES = Object.freeze(['A', 'B♭', 'B', 'C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯']);
 
 	// In the order of the page's notation select.
 	static NOTATIONS = Object.freeze([
-		new Notation('English', ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B']),
+		new Notation('English', ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B']),
 		// B is the English Bb, H the English B
 		new Notation('German', ['C', 'Cis', 'D', 'Es', 'E', 'F', 'Fis', 'G', 'Gis', 'A', 'B', 'H']),
 		// scientific pitch notation: English names with the octave, C4 is middle C
-		new Notation('SPN', ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'], true),
+		new Notation('SPN', ['C', 'C♯', 'D', 'E♭', 'E', 'F', 'F♯', 'G', 'G♯', 'A', 'B♭', 'B'], true),
 		// fixed do
-		new Notation('Solfège', ['Do', 'Do#', 'Re', 'Mib', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'Sib', 'Si']),
+		new Notation('Solfège', ['Do', 'Do♯', 'Re', 'Mi♭', 'Mi', 'Fa', 'Fa♯', 'Sol', 'Sol♯', 'La', 'Si♭', 'Si']),
 	]);
 	static ENGLISH = Music.NOTATIONS[0];
 
