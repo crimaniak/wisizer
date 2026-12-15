@@ -2,6 +2,10 @@
 
 A browser-based tool for calculating hole positions on whistles and flutes, based on the Bracker Music acoustic model.
 
+**Online:** https://crimaniak.github.io/wisizer/ — or open `src/index.html` from disk; both work the same.
+
+Every push to `main` runs the tests and, when they pass, publishes the `src/` folder to GitHub Pages (`.github/workflows/pages.yml`).
+
 ## Features
 
 - Calculates hole positions from desired frequencies

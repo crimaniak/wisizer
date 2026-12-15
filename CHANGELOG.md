@@ -1,5 +1,9 @@
 # Changelog
 
+## GitHub Pages
+
+- Published at https://crimaniak.github.io/wisizer/ by a workflow that runs the tests and then deploys `src/` on every push to `main`
+
 ## Settings line
 
 - Settings for the whole page have their own first line: Measure in, notation, A freq and temperature (°C = °F); the instrument row below keeps design, key, intonation and tube. The temperature left the bottom row of the hole table, where its cell stays empty so the slide keeps its column
