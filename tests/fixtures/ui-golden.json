@@ -2,6 +2,7 @@
 	"initial page load": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -76,7 +77,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -124,6 +125,7 @@
 	"key 1, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 1,
 			"intonation": 1,
@@ -198,7 +200,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "6.3mm",
-			"key2": "G "
+			"key2": "G"
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
@@ -244,6 +246,7 @@
 	"key 2, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 2,
 			"intonation": 1,
@@ -318,7 +321,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "6.6mm",
-			"key2": "F# "
+			"key2": "F#"
 		},
 		"keyheader": "F#",
 		"canvasheader": "Diagram: F#",
@@ -363,6 +366,7 @@
 	"key 3, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 3,
 			"intonation": 1,
@@ -437,7 +441,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "7mm",
-			"key2": "F "
+			"key2": "F"
 		},
 		"keyheader": "F",
 		"canvasheader": "Diagram: F",
@@ -482,6 +486,7 @@
 	"key 4, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 4,
 			"intonation": 1,
@@ -556,7 +561,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "7.4mm",
-			"key2": "E "
+			"key2": "E"
 		},
 		"keyheader": "E",
 		"canvasheader": "Diagram: E",
@@ -604,6 +609,7 @@
 	"key 5, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 5,
 			"intonation": 1,
@@ -678,7 +684,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "7.9mm",
-			"key2": "D# "
+			"key2": "Eb"
 		},
 		"keyheader": "Eb",
 		"canvasheader": "Diagram: Eb",
@@ -725,6 +731,7 @@
 	"key 6, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -799,7 +806,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -847,6 +854,7 @@
 	"key 7, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 7,
 			"intonation": 1,
@@ -921,7 +929,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.8mm",
-			"key2": "C# "
+			"key2": "C#"
 		},
 		"keyheader": "C#",
 		"canvasheader": "Diagram: C#",
@@ -969,6 +977,7 @@
 	"key 8, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 8,
 			"intonation": 1,
@@ -1043,7 +1052,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "9.4mm",
-			"key2": "C "
+			"key2": "C"
 		},
 		"keyheader": "C",
 		"canvasheader": "Diagram: C",
@@ -1092,6 +1101,7 @@
 	"key 9, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 9,
 			"intonation": 1,
@@ -1166,7 +1176,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "9.9mm",
-			"key2": "B "
+			"key2": "B"
 		},
 		"keyheader": "B",
 		"canvasheader": "Diagram: B",
@@ -1216,6 +1226,7 @@
 	"key 10, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 10,
 			"intonation": 1,
@@ -1290,7 +1301,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "10.5mm",
-			"key2": "Bb "
+			"key2": "Bb"
 		},
 		"keyheader": "Bb",
 		"canvasheader": "Diagram: Bb",
@@ -1341,6 +1352,7 @@
 	"key 11, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 11,
 			"intonation": 1,
@@ -1415,7 +1427,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "11.1mm",
-			"key2": "A "
+			"key2": "A"
 		},
 		"keyheader": "A",
 		"canvasheader": "Diagram: A",
@@ -1467,6 +1479,7 @@
 	"key 12, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 12,
 			"intonation": 1,
@@ -1541,7 +1554,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "11.8mm",
-			"key2": "Low G# "
+			"key2": "Low G#"
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
@@ -1594,6 +1607,7 @@
 	"key 13, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 13,
 			"intonation": 1,
@@ -1668,7 +1682,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "12.5mm",
-			"key2": "Low G "
+			"key2": "Low G"
 		},
 		"keyheader": "Low G",
 		"canvasheader": "Diagram: Low G",
@@ -1723,6 +1737,7 @@
 	"key 14, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 14,
 			"intonation": 1,
@@ -1797,7 +1812,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "13.3mm",
-			"key2": "Low F# "
+			"key2": "Low F#"
 		},
 		"keyheader": "Low F#",
 		"canvasheader": "Diagram: Low F#",
@@ -1853,6 +1868,7 @@
 	"key 15, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 15,
 			"intonation": 1,
@@ -1927,7 +1943,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "14mm",
-			"key2": "Low F "
+			"key2": "Low F"
 		},
 		"keyheader": "Low F",
 		"canvasheader": "Diagram: Low F",
@@ -1984,6 +2000,7 @@
 	"key 16, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 16,
 			"intonation": 1,
@@ -2058,7 +2075,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "14.9mm",
-			"key2": "Low E "
+			"key2": "Low E"
 		},
 		"keyheader": "Low E",
 		"canvasheader": "Diagram: Low E",
@@ -2117,6 +2134,7 @@
 	"key 17, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 17,
 			"intonation": 1,
@@ -2191,7 +2209,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "15.8mm",
-			"key2": "Low Eb "
+			"key2": "Low Eb"
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
@@ -2251,6 +2269,7 @@
 	"key 18, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 18,
 			"intonation": 1,
@@ -2325,7 +2344,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "16.7mm",
-			"key2": "Low D "
+			"key2": "Low D"
 		},
 		"keyheader": "Low D",
 		"canvasheader": "Diagram: Low D",
@@ -2387,6 +2406,7 @@
 	"key 19, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 19,
 			"intonation": 1,
@@ -2461,7 +2481,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "17.7mm",
-			"key2": "Low C# "
+			"key2": "Low C#"
 		},
 		"keyheader": "Low C#",
 		"canvasheader": "Diagram: Low C#",
@@ -2525,6 +2545,7 @@
 	"key 20, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 20,
 			"intonation": 1,
@@ -2599,7 +2620,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "18.7mm",
-			"key2": "Low C "
+			"key2": "Low C"
 		},
 		"keyheader": "Low C",
 		"canvasheader": "Diagram: Low C",
@@ -2665,6 +2686,7 @@
 	"key 21, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 21,
 			"intonation": 1,
@@ -2739,7 +2761,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "19.9mm",
-			"key2": "Low B "
+			"key2": "Low B"
 		},
 		"keyheader": "Low B",
 		"canvasheader": "Diagram: Low B",
@@ -2807,6 +2829,7 @@
 	"key 22, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 22,
 			"intonation": 1,
@@ -2881,7 +2904,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "21mm",
-			"key2": "Bass Bb "
+			"key2": "Bass Bb"
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
@@ -2951,6 +2974,7 @@
 	"key 23, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 23,
 			"intonation": 1,
@@ -3025,7 +3049,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "22.3mm",
-			"key2": "Bass A "
+			"key2": "Bass A"
 		},
 		"keyheader": "Bass A",
 		"canvasheader": "Diagram: Bass A",
@@ -3097,6 +3121,7 @@
 	"key 24, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 24,
 			"intonation": 1,
@@ -3171,7 +3196,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "23.6mm",
-			"key2": "Bass G# "
+			"key2": "Bass G#"
 		},
 		"keyheader": "Bass G#",
 		"canvasheader": "Diagram: Bass G#",
@@ -3245,6 +3270,7 @@
 	"key 25, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 25,
 			"intonation": 1,
@@ -3319,7 +3345,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "25mm",
-			"key2": "Bass G "
+			"key2": "Bass G"
 		},
 		"keyheader": "Bass G",
 		"canvasheader": "Diagram: Bass G",
@@ -3396,6 +3422,7 @@
 	"key 26, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 26,
 			"intonation": 1,
@@ -3470,7 +3497,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "26.5mm",
-			"key2": "Bass F# "
+			"key2": "Bass F#"
 		},
 		"keyheader": "Bass F#",
 		"canvasheader": "Diagram: Bass F#",
@@ -3549,6 +3576,7 @@
 	"key 27, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 27,
 			"intonation": 1,
@@ -3623,7 +3651,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "28.1mm",
-			"key2": "Bass F "
+			"key2": "Bass F"
 		},
 		"keyheader": "Bass F",
 		"canvasheader": "Diagram: Bass F",
@@ -3705,6 +3733,7 @@
 	"key 28, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 28,
 			"intonation": 1,
@@ -3779,7 +3808,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "29.8mm",
-			"key2": "Bass E "
+			"key2": "Bass E"
 		},
 		"keyheader": "Bass E",
 		"canvasheader": "Diagram: Bass E",
@@ -3864,6 +3893,7 @@
 	"key 29, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 29,
 			"intonation": 1,
@@ -3938,7 +3968,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "31.5mm",
-			"key2": "Bass Eb "
+			"key2": "Bass Eb"
 		},
 		"keyheader": "Bass Eb",
 		"canvasheader": "Diagram: Bass Eb",
@@ -4026,6 +4056,7 @@
 	"key 30, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 30,
 			"intonation": 1,
@@ -4100,7 +4131,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "33.4mm",
-			"key2": "Bass D "
+			"key2": "Bass D"
 		},
 		"keyheader": "Bass D",
 		"canvasheader": "Diagram: Bass D",
@@ -4192,6 +4223,7 @@
 	"key 31, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 31,
 			"intonation": 1,
@@ -4266,7 +4298,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "35.4mm",
-			"key2": "Bass C# "
+			"key2": "Bass C#"
 		},
 		"keyheader": "Bass C#",
 		"canvasheader": "Diagram: Bass C#",
@@ -4362,6 +4394,7 @@
 	"key 32, mm, HB-trad": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 32,
 			"intonation": 1,
@@ -4436,7 +4469,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "37.5mm",
-			"key2": "Bass C "
+			"key2": "Bass C"
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
@@ -4536,6 +4569,7 @@
 	"key 1, mm, just": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 1,
 			"intonation": 0,
@@ -4610,7 +4644,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "6.3mm",
-			"key2": "G "
+			"key2": "G"
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
@@ -4654,6 +4688,7 @@
 	"key 6, mm, just": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 0,
@@ -4728,7 +4763,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -4775,6 +4810,7 @@
 	"key 12, mm, just": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 12,
 			"intonation": 0,
@@ -4849,7 +4885,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "11.8mm",
-			"key2": "Low G# "
+			"key2": "Low G#"
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
@@ -4902,6 +4938,7 @@
 	"key 17, mm, just": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 17,
 			"intonation": 0,
@@ -4976,7 +5013,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "15.8mm",
-			"key2": "Low Eb "
+			"key2": "Low Eb"
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
@@ -5036,6 +5073,7 @@
 	"key 22, mm, just": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 22,
 			"intonation": 0,
@@ -5110,7 +5148,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "21mm",
-			"key2": "Bass Bb "
+			"key2": "Bass Bb"
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
@@ -5179,6 +5217,7 @@
 	"key 32, mm, just": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 32,
 			"intonation": 0,
@@ -5253,7 +5292,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "37.5mm",
-			"key2": "Bass C "
+			"key2": "Bass C"
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
@@ -5352,6 +5391,7 @@
 	"key 1, mm, et": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 1,
 			"intonation": 2,
@@ -5426,7 +5466,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "6.3mm",
-			"key2": "G "
+			"key2": "G"
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
@@ -5470,6 +5510,7 @@
 	"key 6, mm, et": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 2,
@@ -5544,7 +5585,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -5591,6 +5632,7 @@
 	"key 12, mm, et": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 12,
 			"intonation": 2,
@@ -5665,7 +5707,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "11.8mm",
-			"key2": "Low G# "
+			"key2": "Low G#"
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
@@ -5718,6 +5760,7 @@
 	"key 17, mm, et": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 17,
 			"intonation": 2,
@@ -5792,7 +5835,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "15.8mm",
-			"key2": "Low Eb "
+			"key2": "Low Eb"
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
@@ -5852,6 +5895,7 @@
 	"key 22, mm, et": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 22,
 			"intonation": 2,
@@ -5926,7 +5970,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "21mm",
-			"key2": "Bass Bb "
+			"key2": "Bass Bb"
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
@@ -5995,6 +6039,7 @@
 	"key 32, mm, et": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 32,
 			"intonation": 2,
@@ -6069,7 +6114,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "37.5mm",
-			"key2": "Bass C "
+			"key2": "Bass C"
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
@@ -6168,6 +6213,7 @@
 	"key 1, inches, just": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 1,
 			"intonation": 0,
@@ -6242,7 +6288,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.246\"",
-			"key2": "G "
+			"key2": "G"
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
@@ -6286,6 +6332,7 @@
 	"key 6, inches, just": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 0,
@@ -6360,7 +6407,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.329\"",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -6407,6 +6454,7 @@
 	"key 12, inches, just": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 12,
 			"intonation": 0,
@@ -6481,7 +6529,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.465\"",
-			"key2": "Low G# "
+			"key2": "Low G#"
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
@@ -6534,6 +6582,7 @@
 	"key 17, inches, just": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 17,
 			"intonation": 0,
@@ -6608,7 +6657,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.621\"",
-			"key2": "Low Eb "
+			"key2": "Low Eb"
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
@@ -6668,6 +6717,7 @@
 	"key 22, inches, just": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 22,
 			"intonation": 0,
@@ -6742,7 +6792,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.828\"",
-			"key2": "Bass Bb "
+			"key2": "Bass Bb"
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
@@ -6811,6 +6861,7 @@
 	"key 32, inches, just": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 32,
 			"intonation": 0,
@@ -6885,7 +6936,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "1.476\"",
-			"key2": "Bass C "
+			"key2": "Bass C"
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
@@ -6984,6 +7035,7 @@
 	"key 1, inches, hbTrad": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 1,
 			"intonation": 1,
@@ -7058,7 +7110,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.246\"",
-			"key2": "G "
+			"key2": "G"
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
@@ -7104,6 +7156,7 @@
 	"key 6, inches, hbTrad": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -7178,7 +7231,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.329\"",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -7225,6 +7278,7 @@
 	"key 12, inches, hbTrad": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 12,
 			"intonation": 1,
@@ -7299,7 +7353,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.465\"",
-			"key2": "Low G# "
+			"key2": "Low G#"
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
@@ -7352,6 +7406,7 @@
 	"key 17, inches, hbTrad": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 17,
 			"intonation": 1,
@@ -7426,7 +7481,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.621\"",
-			"key2": "Low Eb "
+			"key2": "Low Eb"
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
@@ -7486,6 +7541,7 @@
 	"key 22, inches, hbTrad": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 22,
 			"intonation": 1,
@@ -7560,7 +7616,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.828\"",
-			"key2": "Bass Bb "
+			"key2": "Bass Bb"
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
@@ -7629,6 +7685,7 @@
 	"key 32, inches, hbTrad": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 32,
 			"intonation": 1,
@@ -7703,7 +7760,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "1.476\"",
-			"key2": "Bass C "
+			"key2": "Bass C"
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
@@ -7802,6 +7859,7 @@
 	"key 1, inches, et": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 1,
 			"intonation": 2,
@@ -7876,7 +7934,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.246\"",
-			"key2": "G "
+			"key2": "G"
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
@@ -7920,6 +7978,7 @@
 	"key 6, inches, et": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 2,
@@ -7994,7 +8053,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.329\"",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -8041,6 +8100,7 @@
 	"key 12, inches, et": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 12,
 			"intonation": 2,
@@ -8115,7 +8175,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.465\"",
-			"key2": "Low G# "
+			"key2": "Low G#"
 		},
 		"keyheader": "Low G#",
 		"canvasheader": "Diagram: Low G#",
@@ -8168,6 +8228,7 @@
 	"key 17, inches, et": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 17,
 			"intonation": 2,
@@ -8242,7 +8303,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.621\"",
-			"key2": "Low Eb "
+			"key2": "Low Eb"
 		},
 		"keyheader": "Low Eb",
 		"canvasheader": "Diagram: Low Eb",
@@ -8302,6 +8363,7 @@
 	"key 22, inches, et": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 22,
 			"intonation": 2,
@@ -8376,7 +8438,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.828\"",
-			"key2": "Bass Bb "
+			"key2": "Bass Bb"
 		},
 		"keyheader": "Bass Bb",
 		"canvasheader": "Diagram: Bass Bb",
@@ -8445,6 +8507,7 @@
 	"key 32, inches, et": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 32,
 			"intonation": 2,
@@ -8519,7 +8582,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "1.476\"",
-			"key2": "Bass C "
+			"key2": "Bass C"
 		},
 		"keyheader": "Bass C",
 		"canvasheader": "Diagram: Bass C",
@@ -8617,6 +8680,7 @@
 	"D: calibration 442": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -8691,7 +8755,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.3mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D A=442",
 		"canvasheader": "Diagram: D",
@@ -8738,6 +8802,7 @@
 	"D: flute design": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 1,
 			"key": 6,
 			"intonation": 1,
@@ -8812,7 +8877,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -8860,6 +8925,7 @@
 	"D: thumb hole closed": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -8934,7 +9000,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -8981,6 +9047,7 @@
 	"D: lowest hole closed": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -9055,7 +9122,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -9102,6 +9169,7 @@
 	"D: hole 1 frequency zero closes the hole": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -9176,7 +9244,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -9224,6 +9292,7 @@
 	"D: edited frequencies": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -9298,7 +9367,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.3mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -9343,6 +9412,7 @@
 	"D: temperature 20 C": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -9417,7 +9487,7 @@
 			"tempF": "68",
 			"slideCents": "50",
 			"slideLength": "8.3mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -9464,6 +9534,7 @@
 	"D: temperature from 50 F": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -9538,7 +9609,7 @@
 			"tempF": "50",
 			"slideCents": "50",
 			"slideLength": "8.1mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -9585,6 +9656,7 @@
 	"D: end effect and tip length": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -9659,7 +9731,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -9707,6 +9779,7 @@
 	"D: slide 25 cents": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -9781,7 +9854,7 @@
 			"tempF": "77",
 			"slideCents": "25",
 			"slideLength": "4.2mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -9829,6 +9902,7 @@
 	"D: embouchure edited": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -9903,7 +9977,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -9951,6 +10025,7 @@
 	"D mm: tube OD changed (HoleInit)": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -10025,7 +10100,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -10072,6 +10147,7 @@
 	"D inches: tube OD changed (HoleInit)": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -10146,7 +10222,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.329\"",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -10193,6 +10269,7 @@
 	"D: narrow window": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -10267,7 +10344,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -10315,6 +10392,7 @@
 	"D: resize redraw": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -10389,7 +10467,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -10437,6 +10515,7 @@
 	"D: catalog tube 16 mm pressure pipe": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -10511,7 +10590,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -10558,6 +10637,7 @@
 	"D inches: catalog tube 3/4 in PVC Schedule 40": {
 		"fields": {
 			"convert": 1,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -10632,7 +10712,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "0.329\"",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -10681,6 +10761,7 @@
 	"D: catalog tube, then non-standard wall": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -10755,7 +10836,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -10804,6 +10885,7 @@
 	"D: typed size of a catalog tube selects it": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 6,
 			"intonation": 1,
@@ -10878,7 +10960,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "8.4mm",
-			"key2": "D "
+			"key2": "D"
 		},
 		"keyheader": "D",
 		"canvasheader": "Diagram: D",
@@ -10927,6 +11009,7 @@
 	"key 1, Just: 1 in tube, sized lower hole capped to fit": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 1,
 			"intonation": 0,
@@ -11001,7 +11084,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "6.3mm",
-			"key2": "G "
+			"key2": "G"
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
@@ -11045,6 +11128,7 @@
 	"key 1, Just: 1 in tube, typed hole too large": {
 		"fields": {
 			"convert": 0,
+			"notation": 0,
 			"design": 0,
 			"key": 1,
 			"intonation": 0,
@@ -11119,7 +11203,7 @@
 			"tempF": "77",
 			"slideCents": "50",
 			"slideLength": "6.3mm",
-			"key2": "G "
+			"key2": "G"
 		},
 		"keyheader": "G",
 		"canvasheader": "Diagram: G",
@@ -11152,6 +11236,786 @@
 			["text", "x=681.379 y=163.847 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B1"],
 			["text", "x=746.734 y=163.847 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B2"],
 			["text", "x=885.125 y=163.847 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B3"]
+		]
+	},
+	"notation german: D": {
+		"fields": {
+			"convert": 0,
+			"notation": 1,
+			"design": 0,
+			"key": 6,
+			"intonation": 1,
+			"tubePreset": 0,
+			"calib": "440",
+			"OuterDiam": "15",
+			"wall": "1",
+			"bore2": "13",
+			"optimumBore": "12.9",
+			"diff2OptBore": "0.7",
+			"diamEmb1": "4.2",
+			"diamEmb2": "7.4",
+			"embWall": "2",
+			"resultEmb": "266.1",
+			"tipLength": "0",
+			"resultLength": "266.1",
+			"freq1": "1096",
+			"note1": "Cis",
+			"centsdiff1": "-20",
+			"diam1": "5.1",
+			"result1": "146.1",
+			"spacing1": "19.5",
+			"cutoff1": "24.1",
+			"freq2": "1044.1",
+			"note2": "C",
+			"centsdiff2": "-4",
+			"diam2": "5.1",
+			"result2": "132.4",
+			"spacing2": "13.7",
+			"cutoff2": "39",
+			"freq3": "986.5",
+			"note3": "H",
+			"centsdiff3": "-2",
+			"diam3": "6",
+			"result3": "126.6",
+			"spacing3": "19.4",
+			"cutoff3": "24.8",
+			"freq4": "880",
+			"note4": "A",
+			"centsdiff4": "0",
+			"diam4": "5.6",
+			"result4": "107.2",
+			"spacing4": "38.9",
+			"cutoff4": "24.5",
+			"freq5": "783.1",
+			"note5": "G",
+			"centsdiff5": "-2",
+			"diam5": "4.7",
+			"result5": "84.2",
+			"spacing5": "17.9",
+			"cutoff5": "28.1",
+			"freq6": "737",
+			"note6": "Fis",
+			"centsdiff6": "-7",
+			"diam6": "7.4",
+			"result6": "66.2",
+			"spacing6": "25.6",
+			"cutoff6": "32.7",
+			"freq7": "660",
+			"note7": "E",
+			"centsdiff7": "+2",
+			"diam7": "6.5",
+			"result7": "40.6",
+			"spacing7": "43.5",
+			"cutoff7": "26.9",
+			"freqEnd": "587.3",
+			"noteEnd": "D",
+			"centsdiffEnd": "0",
+			"bore": "13",
+			"endEfFactor": "0.5",
+			"tempC": "25",
+			"tempF": "77",
+			"slideCents": "50",
+			"slideLength": "8.4mm",
+			"key2": "D"
+		},
+		"keyheader": "D",
+		"canvasheader": "Diagram: D",
+		"capNotes": {},
+		"draw": [
+			["svg", "width=1153.91 height=94.734 viewBox=-13.91 -13.91 1153.91 94.734 role=img aria-label=Instrument diagram"],
+			["rect", "x=-13.91 y=-13.91 width=1153.91 height=94.734 fill=#ffffff"],
+			["rect", "x=0 y=0 width=1120 height=50.825 fill=#bdb"],
+			["rect", "x=-1.955 y=-1.955 width=1123.91 height=54.734 fill=none stroke=green stroke-width=3.91"],
+			["line", "x1=1080.904 y1=45.825 x2=1080.904 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=1041.808 y1=45.825 x2=1041.808 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=1002.713 y1=45.825 x2=1002.713 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=963.617 y1=45.825 x2=963.617 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=924.521 y1=45.825 x2=924.521 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=885.425 y1=45.825 x2=885.425 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=846.329 y1=45.825 x2=846.329 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=807.233 y1=45.825 x2=807.233 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=768.138 y1=45.825 x2=768.138 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=729.042 y1=45.825 x2=729.042 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=689.946 y1=45.825 x2=689.946 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=650.85 y1=45.825 x2=650.85 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=611.754 y1=45.825 x2=611.754 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=572.658 y1=45.825 x2=572.658 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=533.563 y1=45.825 x2=533.563 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=494.467 y1=45.825 x2=494.467 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=455.371 y1=45.825 x2=455.371 y2=50.825 stroke=white stroke-width=1"],
+			["rect", "x=0 y=10.947 width=16.42 height=28.931 fill=maroon"],
+			["ellipse", "cx=538.746 cy=25.412 rx=9.969 ry=9.969 fill=#990000"],
+			["ellipse", "cx=592.385 cy=25.412 rx=9.969 ry=9.969 fill=#990000"],
+			["ellipse", "cx=613.264 cy=25.412 rx=11.729 ry=11.729 fill=#990000"],
+			["ellipse", "cx=689.862 cy=25.412 rx=10.947 ry=10.947 fill=#990000"],
+			["ellipse", "cx=781.696 cy=25.412 rx=9.188 ry=9.188 fill=#990000"],
+			["ellipse", "cx=846.563 cy=25.412 rx=14.465 ry=14.465 fill=#990000"],
+			["ellipse", "cx=948.417 cy=25.412 rx=12.706 ry=12.706 fill=#990000"],
+			["ellipse", "cx=592.385 cy=25.412 rx=9.969 ry=9.969 fill=#FF9494"],
+			["text", "x=530.776 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T1"],
+			["text", "x=584.416 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "Th"],
+			["text", "x=603.535 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T2"],
+			["text", "x=680.915 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T3"],
+			["text", "x=774.508 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B1"],
+			["text", "x=834.097 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B2"],
+			["text", "x=937.711 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B3"]
+		]
+	},
+	"notation german: Low D in ET": {
+		"fields": {
+			"convert": 0,
+			"notation": 1,
+			"design": 0,
+			"key": 18,
+			"intonation": 2,
+			"tubePreset": 0,
+			"calib": "440",
+			"OuterDiam": "25.4",
+			"wall": "1.2",
+			"bore2": "23",
+			"optimumBore": "23",
+			"diff2OptBore": "0",
+			"diamEmb1": "7.4",
+			"diamEmb2": "13.1",
+			"embWall": "2.4",
+			"resultEmb": "544.8",
+			"tipLength": "0",
+			"resultLength": "544.8",
+			"freq1": "554.4",
+			"note1": "Cis",
+			"centsdiff1": "0",
+			"diam1": "9",
+			"result1": "294.1",
+			"spacing1": "42.2",
+			"cutoff1": "26.2",
+			"freq2": "523.3",
+			"note2": "C",
+			"centsdiff2": "0",
+			"diam2": "9",
+			"result2": "266.8",
+			"spacing2": "27.4",
+			"cutoff2": "37.8",
+			"freq3": "493.9",
+			"note3": "H",
+			"centsdiff3": "0",
+			"diam3": "10.6",
+			"result3": "252",
+			"spacing3": "39.8",
+			"cutoff3": "26.8",
+			"freq4": "440",
+			"note4": "A",
+			"centsdiff4": "0",
+			"diam4": "9.9",
+			"result4": "212.1",
+			"spacing4": "82",
+			"cutoff4": "26.6",
+			"freq5": "392",
+			"note5": "G",
+			"centsdiff5": "0",
+			"diam5": "8.3",
+			"result5": "165",
+			"spacing5": "32",
+			"cutoff5": "32.7",
+			"freq6": "370",
+			"note6": "Fis",
+			"centsdiff6": "0",
+			"diam6": "13.1",
+			"result6": "133",
+			"spacing6": "54.5",
+			"cutoff6": "34.4",
+			"freq7": "329.6",
+			"note7": "E",
+			"centsdiff7": "0",
+			"diam7": "11.5",
+			"result7": "78.5",
+			"spacing7": "86.5",
+			"cutoff7": "30",
+			"freqEnd": "293.7",
+			"noteEnd": "D",
+			"centsdiffEnd": "0",
+			"bore": "23",
+			"endEfFactor": "0.5",
+			"tempC": "25",
+			"tempF": "77",
+			"slideCents": "50",
+			"slideLength": "16.7mm",
+			"key2": "Low D"
+		},
+		"keyheader": "Low D",
+		"canvasheader": "Diagram: Low D",
+		"capNotes": {},
+		"draw": [
+			["svg", "width=1152.339 height=87.167 viewBox=-12.339 -12.339 1152.339 87.167 role=img aria-label=Instrument diagram"],
+			["rect", "x=-12.339 y=-12.339 width=1152.339 height=87.167 fill=#ffffff"],
+			["rect", "x=0 y=0 width=1120 height=44.829 fill=#bdb"],
+			["rect", "x=-1.169 y=-1.169 width=1122.339 height=47.167 fill=none stroke=green stroke-width=2.339"],
+			["line", "x1=1100.509 y1=39.829 x2=1100.509 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1081.019 y1=39.829 x2=1081.019 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1061.528 y1=39.829 x2=1061.528 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1042.037 y1=39.829 x2=1042.037 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1022.547 y1=39.829 x2=1022.547 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1003.056 y1=39.829 x2=1003.056 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=983.565 y1=39.829 x2=983.565 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=964.075 y1=39.829 x2=964.075 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=944.584 y1=39.829 x2=944.584 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=925.093 y1=39.829 x2=925.093 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=905.603 y1=39.829 x2=905.603 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=886.112 y1=39.829 x2=886.112 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=866.621 y1=39.829 x2=866.621 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=847.131 y1=39.829 x2=847.131 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=827.64 y1=39.829 x2=827.64 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=808.149 y1=39.829 x2=808.149 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=788.659 y1=39.829 x2=788.659 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=769.168 y1=39.829 x2=769.168 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=749.678 y1=39.829 x2=749.678 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=730.187 y1=39.829 x2=730.187 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=710.696 y1=39.829 x2=710.696 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=691.206 y1=39.829 x2=691.206 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=671.715 y1=39.829 x2=671.715 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=652.224 y1=39.829 x2=652.224 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=632.734 y1=39.829 x2=632.734 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=613.243 y1=39.829 x2=613.243 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=593.752 y1=39.829 x2=593.752 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=574.262 y1=39.829 x2=574.262 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=554.771 y1=39.829 x2=554.771 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=535.28 y1=39.829 x2=535.28 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=515.79 y1=39.829 x2=515.79 y2=44.829 stroke=white stroke-width=1"],
+			["rect", "x=0 y=9.648 width=14.423 height=25.533 fill=maroon"],
+			["ellipse", "cx=537.942 cy=22.414 rx=8.771 ry=8.771 fill=#990000"],
+			["ellipse", "cx=591.296 cy=22.414 rx=8.771 ry=8.771 fill=#990000"],
+			["ellipse", "cx=618.552 cy=22.414 rx=10.33 ry=10.33 fill=#990000"],
+			["ellipse", "cx=696.89 cy=22.414 rx=9.648 ry=9.648 fill=#990000"],
+			["ellipse", "cx=790.321 cy=22.414 rx=8.089 ry=8.089 fill=#990000"],
+			["ellipse", "cx=848.065 cy=22.414 rx=12.766 ry=12.766 fill=#990000"],
+			["ellipse", "cx=955.788 cy=22.414 rx=11.207 ry=11.207 fill=#990000"],
+			["ellipse", "cx=591.296 cy=22.414 rx=8.771 ry=8.771 fill=#FF9494"],
+			["text", "x=531.171 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T1"],
+			["text", "x=584.525 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "Th"],
+			["text", "x=610.222 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T2"],
+			["text", "x=689.242 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T3"],
+			["text", "x=784.232 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B1"],
+			["text", "x=837.298 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B2"],
+			["text", "x=946.581 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B3"]
+		]
+	},
+	"notation spn: D": {
+		"fields": {
+			"convert": 0,
+			"notation": 2,
+			"design": 0,
+			"key": 6,
+			"intonation": 1,
+			"tubePreset": 0,
+			"calib": "440",
+			"OuterDiam": "15",
+			"wall": "1",
+			"bore2": "13",
+			"optimumBore": "12.9",
+			"diff2OptBore": "0.7",
+			"diamEmb1": "4.2",
+			"diamEmb2": "7.4",
+			"embWall": "2",
+			"resultEmb": "266.1",
+			"tipLength": "0",
+			"resultLength": "266.1",
+			"freq1": "1096",
+			"note1": "C#6",
+			"centsdiff1": "-20",
+			"diam1": "5.1",
+			"result1": "146.1",
+			"spacing1": "19.5",
+			"cutoff1": "24.1",
+			"freq2": "1044.1",
+			"note2": "C6",
+			"centsdiff2": "-4",
+			"diam2": "5.1",
+			"result2": "132.4",
+			"spacing2": "13.7",
+			"cutoff2": "39",
+			"freq3": "986.5",
+			"note3": "B5",
+			"centsdiff3": "-2",
+			"diam3": "6",
+			"result3": "126.6",
+			"spacing3": "19.4",
+			"cutoff3": "24.8",
+			"freq4": "880",
+			"note4": "A5",
+			"centsdiff4": "0",
+			"diam4": "5.6",
+			"result4": "107.2",
+			"spacing4": "38.9",
+			"cutoff4": "24.5",
+			"freq5": "783.1",
+			"note5": "G5",
+			"centsdiff5": "-2",
+			"diam5": "4.7",
+			"result5": "84.2",
+			"spacing5": "17.9",
+			"cutoff5": "28.1",
+			"freq6": "737",
+			"note6": "F#5",
+			"centsdiff6": "-7",
+			"diam6": "7.4",
+			"result6": "66.2",
+			"spacing6": "25.6",
+			"cutoff6": "32.7",
+			"freq7": "660",
+			"note7": "E5",
+			"centsdiff7": "+2",
+			"diam7": "6.5",
+			"result7": "40.6",
+			"spacing7": "43.5",
+			"cutoff7": "26.9",
+			"freqEnd": "587.3",
+			"noteEnd": "D5",
+			"centsdiffEnd": "0",
+			"bore": "13",
+			"endEfFactor": "0.5",
+			"tempC": "25",
+			"tempF": "77",
+			"slideCents": "50",
+			"slideLength": "8.4mm",
+			"key2": "D5"
+		},
+		"keyheader": "D5",
+		"canvasheader": "Diagram: D5",
+		"capNotes": {},
+		"draw": [
+			["svg", "width=1153.91 height=94.734 viewBox=-13.91 -13.91 1153.91 94.734 role=img aria-label=Instrument diagram"],
+			["rect", "x=-13.91 y=-13.91 width=1153.91 height=94.734 fill=#ffffff"],
+			["rect", "x=0 y=0 width=1120 height=50.825 fill=#bdb"],
+			["rect", "x=-1.955 y=-1.955 width=1123.91 height=54.734 fill=none stroke=green stroke-width=3.91"],
+			["line", "x1=1080.904 y1=45.825 x2=1080.904 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=1041.808 y1=45.825 x2=1041.808 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=1002.713 y1=45.825 x2=1002.713 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=963.617 y1=45.825 x2=963.617 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=924.521 y1=45.825 x2=924.521 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=885.425 y1=45.825 x2=885.425 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=846.329 y1=45.825 x2=846.329 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=807.233 y1=45.825 x2=807.233 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=768.138 y1=45.825 x2=768.138 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=729.042 y1=45.825 x2=729.042 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=689.946 y1=45.825 x2=689.946 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=650.85 y1=45.825 x2=650.85 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=611.754 y1=45.825 x2=611.754 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=572.658 y1=45.825 x2=572.658 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=533.563 y1=45.825 x2=533.563 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=494.467 y1=45.825 x2=494.467 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=455.371 y1=45.825 x2=455.371 y2=50.825 stroke=white stroke-width=1"],
+			["rect", "x=0 y=10.947 width=16.42 height=28.931 fill=maroon"],
+			["ellipse", "cx=538.746 cy=25.412 rx=9.969 ry=9.969 fill=#990000"],
+			["ellipse", "cx=592.385 cy=25.412 rx=9.969 ry=9.969 fill=#990000"],
+			["ellipse", "cx=613.264 cy=25.412 rx=11.729 ry=11.729 fill=#990000"],
+			["ellipse", "cx=689.862 cy=25.412 rx=10.947 ry=10.947 fill=#990000"],
+			["ellipse", "cx=781.696 cy=25.412 rx=9.188 ry=9.188 fill=#990000"],
+			["ellipse", "cx=846.563 cy=25.412 rx=14.465 ry=14.465 fill=#990000"],
+			["ellipse", "cx=948.417 cy=25.412 rx=12.706 ry=12.706 fill=#990000"],
+			["ellipse", "cx=592.385 cy=25.412 rx=9.969 ry=9.969 fill=#FF9494"],
+			["text", "x=530.776 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T1"],
+			["text", "x=584.416 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "Th"],
+			["text", "x=603.535 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T2"],
+			["text", "x=680.915 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T3"],
+			["text", "x=774.508 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B1"],
+			["text", "x=834.097 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B2"],
+			["text", "x=937.711 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B3"]
+		]
+	},
+	"notation spn: Low D in ET": {
+		"fields": {
+			"convert": 0,
+			"notation": 2,
+			"design": 0,
+			"key": 18,
+			"intonation": 2,
+			"tubePreset": 0,
+			"calib": "440",
+			"OuterDiam": "25.4",
+			"wall": "1.2",
+			"bore2": "23",
+			"optimumBore": "23",
+			"diff2OptBore": "0",
+			"diamEmb1": "7.4",
+			"diamEmb2": "13.1",
+			"embWall": "2.4",
+			"resultEmb": "544.8",
+			"tipLength": "0",
+			"resultLength": "544.8",
+			"freq1": "554.4",
+			"note1": "C#5",
+			"centsdiff1": "0",
+			"diam1": "9",
+			"result1": "294.1",
+			"spacing1": "42.2",
+			"cutoff1": "26.2",
+			"freq2": "523.3",
+			"note2": "C5",
+			"centsdiff2": "0",
+			"diam2": "9",
+			"result2": "266.8",
+			"spacing2": "27.4",
+			"cutoff2": "37.8",
+			"freq3": "493.9",
+			"note3": "B4",
+			"centsdiff3": "0",
+			"diam3": "10.6",
+			"result3": "252",
+			"spacing3": "39.8",
+			"cutoff3": "26.8",
+			"freq4": "440",
+			"note4": "A4",
+			"centsdiff4": "0",
+			"diam4": "9.9",
+			"result4": "212.1",
+			"spacing4": "82",
+			"cutoff4": "26.6",
+			"freq5": "392",
+			"note5": "G4",
+			"centsdiff5": "0",
+			"diam5": "8.3",
+			"result5": "165",
+			"spacing5": "32",
+			"cutoff5": "32.7",
+			"freq6": "370",
+			"note6": "F#4",
+			"centsdiff6": "0",
+			"diam6": "13.1",
+			"result6": "133",
+			"spacing6": "54.5",
+			"cutoff6": "34.4",
+			"freq7": "329.6",
+			"note7": "E4",
+			"centsdiff7": "0",
+			"diam7": "11.5",
+			"result7": "78.5",
+			"spacing7": "86.5",
+			"cutoff7": "30",
+			"freqEnd": "293.7",
+			"noteEnd": "D4",
+			"centsdiffEnd": "0",
+			"bore": "23",
+			"endEfFactor": "0.5",
+			"tempC": "25",
+			"tempF": "77",
+			"slideCents": "50",
+			"slideLength": "16.7mm",
+			"key2": "D4"
+		},
+		"keyheader": "D4",
+		"canvasheader": "Diagram: D4",
+		"capNotes": {},
+		"draw": [
+			["svg", "width=1152.339 height=87.167 viewBox=-12.339 -12.339 1152.339 87.167 role=img aria-label=Instrument diagram"],
+			["rect", "x=-12.339 y=-12.339 width=1152.339 height=87.167 fill=#ffffff"],
+			["rect", "x=0 y=0 width=1120 height=44.829 fill=#bdb"],
+			["rect", "x=-1.169 y=-1.169 width=1122.339 height=47.167 fill=none stroke=green stroke-width=2.339"],
+			["line", "x1=1100.509 y1=39.829 x2=1100.509 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1081.019 y1=39.829 x2=1081.019 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1061.528 y1=39.829 x2=1061.528 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1042.037 y1=39.829 x2=1042.037 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1022.547 y1=39.829 x2=1022.547 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1003.056 y1=39.829 x2=1003.056 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=983.565 y1=39.829 x2=983.565 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=964.075 y1=39.829 x2=964.075 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=944.584 y1=39.829 x2=944.584 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=925.093 y1=39.829 x2=925.093 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=905.603 y1=39.829 x2=905.603 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=886.112 y1=39.829 x2=886.112 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=866.621 y1=39.829 x2=866.621 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=847.131 y1=39.829 x2=847.131 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=827.64 y1=39.829 x2=827.64 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=808.149 y1=39.829 x2=808.149 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=788.659 y1=39.829 x2=788.659 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=769.168 y1=39.829 x2=769.168 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=749.678 y1=39.829 x2=749.678 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=730.187 y1=39.829 x2=730.187 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=710.696 y1=39.829 x2=710.696 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=691.206 y1=39.829 x2=691.206 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=671.715 y1=39.829 x2=671.715 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=652.224 y1=39.829 x2=652.224 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=632.734 y1=39.829 x2=632.734 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=613.243 y1=39.829 x2=613.243 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=593.752 y1=39.829 x2=593.752 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=574.262 y1=39.829 x2=574.262 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=554.771 y1=39.829 x2=554.771 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=535.28 y1=39.829 x2=535.28 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=515.79 y1=39.829 x2=515.79 y2=44.829 stroke=white stroke-width=1"],
+			["rect", "x=0 y=9.648 width=14.423 height=25.533 fill=maroon"],
+			["ellipse", "cx=537.942 cy=22.414 rx=8.771 ry=8.771 fill=#990000"],
+			["ellipse", "cx=591.296 cy=22.414 rx=8.771 ry=8.771 fill=#990000"],
+			["ellipse", "cx=618.552 cy=22.414 rx=10.33 ry=10.33 fill=#990000"],
+			["ellipse", "cx=696.89 cy=22.414 rx=9.648 ry=9.648 fill=#990000"],
+			["ellipse", "cx=790.321 cy=22.414 rx=8.089 ry=8.089 fill=#990000"],
+			["ellipse", "cx=848.065 cy=22.414 rx=12.766 ry=12.766 fill=#990000"],
+			["ellipse", "cx=955.788 cy=22.414 rx=11.207 ry=11.207 fill=#990000"],
+			["ellipse", "cx=591.296 cy=22.414 rx=8.771 ry=8.771 fill=#FF9494"],
+			["text", "x=531.171 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T1"],
+			["text", "x=584.525 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "Th"],
+			["text", "x=610.222 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T2"],
+			["text", "x=689.242 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T3"],
+			["text", "x=784.232 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B1"],
+			["text", "x=837.298 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B2"],
+			["text", "x=946.581 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B3"]
+		]
+	},
+	"notation solfege: D": {
+		"fields": {
+			"convert": 0,
+			"notation": 3,
+			"design": 0,
+			"key": 6,
+			"intonation": 1,
+			"tubePreset": 0,
+			"calib": "440",
+			"OuterDiam": "15",
+			"wall": "1",
+			"bore2": "13",
+			"optimumBore": "12.9",
+			"diff2OptBore": "0.7",
+			"diamEmb1": "4.2",
+			"diamEmb2": "7.4",
+			"embWall": "2",
+			"resultEmb": "266.1",
+			"tipLength": "0",
+			"resultLength": "266.1",
+			"freq1": "1096",
+			"note1": "Do#",
+			"centsdiff1": "-20",
+			"diam1": "5.1",
+			"result1": "146.1",
+			"spacing1": "19.5",
+			"cutoff1": "24.1",
+			"freq2": "1044.1",
+			"note2": "Do",
+			"centsdiff2": "-4",
+			"diam2": "5.1",
+			"result2": "132.4",
+			"spacing2": "13.7",
+			"cutoff2": "39",
+			"freq3": "986.5",
+			"note3": "Si",
+			"centsdiff3": "-2",
+			"diam3": "6",
+			"result3": "126.6",
+			"spacing3": "19.4",
+			"cutoff3": "24.8",
+			"freq4": "880",
+			"note4": "La",
+			"centsdiff4": "0",
+			"diam4": "5.6",
+			"result4": "107.2",
+			"spacing4": "38.9",
+			"cutoff4": "24.5",
+			"freq5": "783.1",
+			"note5": "Sol",
+			"centsdiff5": "-2",
+			"diam5": "4.7",
+			"result5": "84.2",
+			"spacing5": "17.9",
+			"cutoff5": "28.1",
+			"freq6": "737",
+			"note6": "Fa#",
+			"centsdiff6": "-7",
+			"diam6": "7.4",
+			"result6": "66.2",
+			"spacing6": "25.6",
+			"cutoff6": "32.7",
+			"freq7": "660",
+			"note7": "Mi",
+			"centsdiff7": "+2",
+			"diam7": "6.5",
+			"result7": "40.6",
+			"spacing7": "43.5",
+			"cutoff7": "26.9",
+			"freqEnd": "587.3",
+			"noteEnd": "Re",
+			"centsdiffEnd": "0",
+			"bore": "13",
+			"endEfFactor": "0.5",
+			"tempC": "25",
+			"tempF": "77",
+			"slideCents": "50",
+			"slideLength": "8.4mm",
+			"key2": "Re"
+		},
+		"keyheader": "Re",
+		"canvasheader": "Diagram: Re",
+		"capNotes": {},
+		"draw": [
+			["svg", "width=1153.91 height=94.734 viewBox=-13.91 -13.91 1153.91 94.734 role=img aria-label=Instrument diagram"],
+			["rect", "x=-13.91 y=-13.91 width=1153.91 height=94.734 fill=#ffffff"],
+			["rect", "x=0 y=0 width=1120 height=50.825 fill=#bdb"],
+			["rect", "x=-1.955 y=-1.955 width=1123.91 height=54.734 fill=none stroke=green stroke-width=3.91"],
+			["line", "x1=1080.904 y1=45.825 x2=1080.904 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=1041.808 y1=45.825 x2=1041.808 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=1002.713 y1=45.825 x2=1002.713 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=963.617 y1=45.825 x2=963.617 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=924.521 y1=45.825 x2=924.521 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=885.425 y1=45.825 x2=885.425 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=846.329 y1=45.825 x2=846.329 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=807.233 y1=45.825 x2=807.233 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=768.138 y1=45.825 x2=768.138 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=729.042 y1=45.825 x2=729.042 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=689.946 y1=45.825 x2=689.946 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=650.85 y1=45.825 x2=650.85 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=611.754 y1=45.825 x2=611.754 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=572.658 y1=45.825 x2=572.658 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=533.563 y1=45.825 x2=533.563 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=494.467 y1=45.825 x2=494.467 y2=50.825 stroke=white stroke-width=1"],
+			["line", "x1=455.371 y1=45.825 x2=455.371 y2=50.825 stroke=white stroke-width=1"],
+			["rect", "x=0 y=10.947 width=16.42 height=28.931 fill=maroon"],
+			["ellipse", "cx=538.746 cy=25.412 rx=9.969 ry=9.969 fill=#990000"],
+			["ellipse", "cx=592.385 cy=25.412 rx=9.969 ry=9.969 fill=#990000"],
+			["ellipse", "cx=613.264 cy=25.412 rx=11.729 ry=11.729 fill=#990000"],
+			["ellipse", "cx=689.862 cy=25.412 rx=10.947 ry=10.947 fill=#990000"],
+			["ellipse", "cx=781.696 cy=25.412 rx=9.188 ry=9.188 fill=#990000"],
+			["ellipse", "cx=846.563 cy=25.412 rx=14.465 ry=14.465 fill=#990000"],
+			["ellipse", "cx=948.417 cy=25.412 rx=12.706 ry=12.706 fill=#990000"],
+			["ellipse", "cx=592.385 cy=25.412 rx=9.969 ry=9.969 fill=#FF9494"],
+			["text", "x=530.776 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T1"],
+			["text", "x=584.416 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "Th"],
+			["text", "x=603.535 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T2"],
+			["text", "x=680.915 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T3"],
+			["text", "x=774.508 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B1"],
+			["text", "x=834.097 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B2"],
+			["text", "x=937.711 y=54.734 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B3"]
+		]
+	},
+	"notation solfege: Low D in ET": {
+		"fields": {
+			"convert": 0,
+			"notation": 3,
+			"design": 0,
+			"key": 18,
+			"intonation": 2,
+			"tubePreset": 0,
+			"calib": "440",
+			"OuterDiam": "25.4",
+			"wall": "1.2",
+			"bore2": "23",
+			"optimumBore": "23",
+			"diff2OptBore": "0",
+			"diamEmb1": "7.4",
+			"diamEmb2": "13.1",
+			"embWall": "2.4",
+			"resultEmb": "544.8",
+			"tipLength": "0",
+			"resultLength": "544.8",
+			"freq1": "554.4",
+			"note1": "Do#",
+			"centsdiff1": "0",
+			"diam1": "9",
+			"result1": "294.1",
+			"spacing1": "42.2",
+			"cutoff1": "26.2",
+			"freq2": "523.3",
+			"note2": "Do",
+			"centsdiff2": "0",
+			"diam2": "9",
+			"result2": "266.8",
+			"spacing2": "27.4",
+			"cutoff2": "37.8",
+			"freq3": "493.9",
+			"note3": "Si",
+			"centsdiff3": "0",
+			"diam3": "10.6",
+			"result3": "252",
+			"spacing3": "39.8",
+			"cutoff3": "26.8",
+			"freq4": "440",
+			"note4": "La",
+			"centsdiff4": "0",
+			"diam4": "9.9",
+			"result4": "212.1",
+			"spacing4": "82",
+			"cutoff4": "26.6",
+			"freq5": "392",
+			"note5": "Sol",
+			"centsdiff5": "0",
+			"diam5": "8.3",
+			"result5": "165",
+			"spacing5": "32",
+			"cutoff5": "32.7",
+			"freq6": "370",
+			"note6": "Fa#",
+			"centsdiff6": "0",
+			"diam6": "13.1",
+			"result6": "133",
+			"spacing6": "54.5",
+			"cutoff6": "34.4",
+			"freq7": "329.6",
+			"note7": "Mi",
+			"centsdiff7": "0",
+			"diam7": "11.5",
+			"result7": "78.5",
+			"spacing7": "86.5",
+			"cutoff7": "30",
+			"freqEnd": "293.7",
+			"noteEnd": "Re",
+			"centsdiffEnd": "0",
+			"bore": "23",
+			"endEfFactor": "0.5",
+			"tempC": "25",
+			"tempF": "77",
+			"slideCents": "50",
+			"slideLength": "16.7mm",
+			"key2": "Low Re"
+		},
+		"keyheader": "Low Re",
+		"canvasheader": "Diagram: Low Re",
+		"capNotes": {},
+		"draw": [
+			["svg", "width=1152.339 height=87.167 viewBox=-12.339 -12.339 1152.339 87.167 role=img aria-label=Instrument diagram"],
+			["rect", "x=-12.339 y=-12.339 width=1152.339 height=87.167 fill=#ffffff"],
+			["rect", "x=0 y=0 width=1120 height=44.829 fill=#bdb"],
+			["rect", "x=-1.169 y=-1.169 width=1122.339 height=47.167 fill=none stroke=green stroke-width=2.339"],
+			["line", "x1=1100.509 y1=39.829 x2=1100.509 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1081.019 y1=39.829 x2=1081.019 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1061.528 y1=39.829 x2=1061.528 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1042.037 y1=39.829 x2=1042.037 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1022.547 y1=39.829 x2=1022.547 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=1003.056 y1=39.829 x2=1003.056 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=983.565 y1=39.829 x2=983.565 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=964.075 y1=39.829 x2=964.075 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=944.584 y1=39.829 x2=944.584 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=925.093 y1=39.829 x2=925.093 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=905.603 y1=39.829 x2=905.603 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=886.112 y1=39.829 x2=886.112 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=866.621 y1=39.829 x2=866.621 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=847.131 y1=39.829 x2=847.131 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=827.64 y1=39.829 x2=827.64 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=808.149 y1=39.829 x2=808.149 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=788.659 y1=39.829 x2=788.659 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=769.168 y1=39.829 x2=769.168 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=749.678 y1=39.829 x2=749.678 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=730.187 y1=39.829 x2=730.187 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=710.696 y1=39.829 x2=710.696 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=691.206 y1=39.829 x2=691.206 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=671.715 y1=39.829 x2=671.715 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=652.224 y1=39.829 x2=652.224 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=632.734 y1=39.829 x2=632.734 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=613.243 y1=39.829 x2=613.243 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=593.752 y1=39.829 x2=593.752 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=574.262 y1=39.829 x2=574.262 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=554.771 y1=39.829 x2=554.771 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=535.28 y1=39.829 x2=535.28 y2=44.829 stroke=white stroke-width=1"],
+			["line", "x1=515.79 y1=39.829 x2=515.79 y2=44.829 stroke=white stroke-width=1"],
+			["rect", "x=0 y=9.648 width=14.423 height=25.533 fill=maroon"],
+			["ellipse", "cx=537.942 cy=22.414 rx=8.771 ry=8.771 fill=#990000"],
+			["ellipse", "cx=591.296 cy=22.414 rx=8.771 ry=8.771 fill=#990000"],
+			["ellipse", "cx=618.552 cy=22.414 rx=10.33 ry=10.33 fill=#990000"],
+			["ellipse", "cx=696.89 cy=22.414 rx=9.648 ry=9.648 fill=#990000"],
+			["ellipse", "cx=790.321 cy=22.414 rx=8.089 ry=8.089 fill=#990000"],
+			["ellipse", "cx=848.065 cy=22.414 rx=12.766 ry=12.766 fill=#990000"],
+			["ellipse", "cx=955.788 cy=22.414 rx=11.207 ry=11.207 fill=#990000"],
+			["ellipse", "cx=591.296 cy=22.414 rx=8.771 ry=8.771 fill=#FF9494"],
+			["text", "x=531.171 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T1"],
+			["text", "x=584.525 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "Th"],
+			["text", "x=610.222 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T2"],
+			["text", "x=689.242 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "T3"],
+			["text", "x=784.232 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B1"],
+			["text", "x=837.298 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B2"],
+			["text", "x=946.581 y=47.167 fill=maroon dominant-baseline=hanging font-family=verdana,geneva,helvetica,sans-serif font-size=12", "B3"]
 		]
 	}
 }

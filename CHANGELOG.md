@@ -1,5 +1,14 @@
 # Changelog
 
+## Note name notation
+
+- New "notation" selector: English (C, C#, D, Eb … Bb, B), German (Cis, Es, B = Bb, H = B …), SPN (scientific pitch notation: D5, C#6; octave numbers replace Low/Bass) and Solfège (fixed do: Do, Re, Mi …). It relabels the key list, the note columns, the end note, the header and the diagram title; the design itself does not change
+- The key list is generated from the notation: in English the 5th key now reads "Eb" like its header and note fields (it read "D#")
+- `Music.notePitch` finds the note as before and adds the nearest octave; `Notation` names a pitch
+- The note fields are one character wider so "Sol#" fits
+- The header shows "?" instead of "undefined" when the end note has no name (end frequency 0)
+- Golden fixtures: the notation field in every scenario; the hidden key name `key2` loses its trailing no-break space; 6 notation scenarios
+
 ## Hole names
 
 - Table rows use the legend's and the diagram's hole names: T1, Th, T2, T3, B1, B2, B3 (were L1, LTh, L2, L3, R1, R2, R3); finger spacing labels follow (T1-2, T1-Th, T2-3, T1-3, B1-2, B2-3, B1-3). A test keeps rows, diagram labels and legend in step

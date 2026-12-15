@@ -358,6 +358,89 @@ describe('page start', () => {
 	});
 });
 
+describe('notation', () => {
+	const GERMAN = 1, SPN = 2, SOLFEGE = 3;
+	const LOW_D = 18;
+	const keyTexts = (page) => page.form.key.options.slice(1).map((o) => o.text);
+	const numbers = (page) => Object.fromEntries(Object.entries(page.snapshot().fields)
+		.filter(([k]) => !/^(note|key2|notation)/.test(k)));
+
+	test('English by default; the key list is generated from it', () => {
+		const page = createPage();
+		page.load();
+		assert.strictEqual(page.form.notation.selectedIndex, 0);
+		assert.deepStrictEqual(keyTexts(page).slice(0, 7), ['G', 'F#', 'F', 'E', 'Eb', 'D', 'C#']);
+		assert.deepStrictEqual(keyTexts(page).slice(-3), ['Bass D', 'Bass C#', 'Bass C']);
+	});
+
+	test('switching relabels keys, notes and headers, and keeps the design', () => {
+		const page = createPage();
+		page.load();
+		const before = numbers(page);
+		page.change('notation', GERMAN);
+		assert.strictEqual(page.form.key.selectedIndex, KEY_D);
+		assert.deepStrictEqual(keyTexts(page).slice(0, 7), ['G', 'Fis', 'F', 'E', 'Es', 'D', 'Cis']);
+		assert.strictEqual(page.form.key2.value, 'D');
+		assert.strictEqual(page.form.note1.value, 'Cis');
+		assert.strictEqual(page.form.note3.value, 'H');
+		assert.deepStrictEqual(numbers(page), before);
+	});
+
+	test('SPN: octave numbers replace Low and Bass', () => {
+		const page = createPage();
+		page.load();
+		page.change('notation', SPN);
+		assert.deepStrictEqual(keyTexts(page).slice(0, 3), ['G5', 'F#5', 'F5']);
+		assert.strictEqual(keyTexts(page)[LOW_D - 1], 'D4');
+		assert.strictEqual(keyTexts(page).at(-1), 'C3');
+		page.change('key', LOW_D);
+		assert.strictEqual(page.elements.keyheader.textContent, 'D4');
+		assert.strictEqual(page.elements.canvasheader.textContent, 'Diagram: D4');
+		assert.strictEqual(page.form.noteEnd.value, 'D4');
+	});
+
+	test('an end note with no name shows "?" in every notation', () => {
+		const page = createPage();
+		page.load();
+		for (const notation of [0, GERMAN, SPN, SOLFEGE]) {
+			page.change('notation', notation);
+			page.change('freqEnd', '0');
+			assert.match(page.elements.keyheader.textContent, /^(key )?\?$/);
+		}
+	});
+
+	test('Solfège, with the calibration note in the header', () => {
+		const page = createPage();
+		page.load();
+		page.change('notation', SOLFEGE);
+		page.change('calib', '442');
+		assert.strictEqual(page.elements.keyheader.textContent, 'Re A=442');
+		assert.strictEqual(page.form.note5.value, 'Sol');
+	});
+
+	test('a notation restored by the browser labels the page at start and at pageshow', () => {
+		const worked = createPage();
+		worked.load();
+		worked.change('notation', SPN);
+		const early = createPage();             // restored before the start (Firefox)
+		for (const [name, field] of Object.entries(worked.form)) {
+			if (name === 'tubePreset') continue;
+			if ('selectedIndex' in field) early.form[name].selectedIndex = field.selectedIndex;
+			else early.form[name].value = String(field.value);
+		}
+		early.load();
+		assert.strictEqual(early.elements.keyheader.textContent, 'D5');
+		assert.strictEqual(early.form.key.options[KEY_D].text, 'D5');
+		const late = createPage();
+		late.load();
+		late.form.notation.selectedIndex = GERMAN;   // restored after the start (Chrome)
+		late.dispatch(late.window, 'pageshow', { persisted: false });
+		assert.strictEqual(late.form.key.options[1].text, 'G');
+		assert.strictEqual(late.form.key.options[2].text, 'Fis');
+		assert.strictEqual(late.form.note1.value, 'Cis');
+	});
+});
+
 describe('page lifecycle', () => {
 	test('loads exactly our scripts, in index.html order', () => {
 		const { SCRIPTS } = require('./helpers/ui-harness.js');

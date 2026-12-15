@@ -143,4 +143,16 @@ add('key 1, Just: 1 in tube, typed hole too large', (p) => {
 	p.change('diam4', '11.5');
 });
 
+const NOTATIONS = { english: 0, german: 1, spn: 2, solfege: 3 };
+for (const [notation, index] of Object.entries(NOTATIONS).slice(1)) {
+	add(`notation ${notation}: D`, (p) => {
+		chooseKey(p, { key: KEY_D });
+		p.change('notation', index);
+	});
+	add(`notation ${notation}: Low D in ET`, (p) => {
+		chooseKey(p, { key: 18, intonation: INTONATIONS.et });
+		p.change('notation', index);
+	});
+}
+
 module.exports = { scenarios };

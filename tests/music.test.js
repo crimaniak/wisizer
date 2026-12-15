@@ -181,3 +181,66 @@ describe('intonations', () => {
 		assert.throws(() => new Intonation('x').scale(D, 440));
 	});
 });
+
+describe('Notation', () => {
+	const { Notation } = require('../src/assets/music.js');
+	const [english, german, spn, solfege] = Music.NOTATIONS;
+	const D5 = 62, A4 = 57, C4 = 48, B3 = 47, BB4 = 58, B4 = 59;
+
+	test('the four notations, in the page select\'s order', () => {
+		assert.deepStrictEqual(Music.NOTATIONS.map((n) => n.name), ['English', 'German', 'SPN', 'Solfège']);
+		assert.strictEqual(Music.ENGLISH, english);
+		assert.ok(Music.NOTATIONS.every((n) => n.names.length === 12 && Object.isFrozen(n)));
+	});
+
+	test('pitch names', () => {
+		assert.deepStrictEqual([D5, A4, BB4, B4].map((p) => english.pitchName(p)), ['D', 'A', 'Bb', 'B']);
+		assert.deepStrictEqual([D5, A4, BB4, B4].map((p) => german.pitchName(p)), ['D', 'A', 'B', 'H']);
+		assert.deepStrictEqual([D5, A4, BB4, B4].map((p) => solfege.pitchName(p)), ['Re', 'La', 'Sib', 'Si']);
+	});
+
+	test('SPN adds the octave, which starts at C', () => {
+		assert.deepStrictEqual([D5, A4, C4, B3].map((p) => spn.pitchName(p)), ['D5', 'A4', 'C4', 'B3']);
+		assert.strictEqual(spn.pitchName(-1), 'B-1');
+	});
+
+	test('English names are the legacy note names', () => {
+		for (let s = 0; s < 12; s++) assert.strictEqual(english.pitchName(A4 + s), Music.NOTE_NAMES[s]);
+	});
+
+	test('needs 12 names', () => {
+		assert.throws(() => new Notation('short', ['C']), /12 note names/);
+	});
+});
+
+describe('notePitch and noteName in a notation', () => {
+	const [english, german, spn, solfege] = Music.NOTATIONS;
+
+	test('the nearest note, with its octave', () => {
+		assert.strictEqual(Music.notePitch(440, 440), 57);
+		assert.strictEqual(Music.notePitch(587.33, 440), 62);
+		assert.strictEqual(Music.notePitch(73.42, 440), 26);      // D2
+		assert.strictEqual(Music.notePitch(1108.73, 440), 73);    // C#6
+		assert.strictEqual(Music.noteName(73.42, 440, spn), 'D2');
+		assert.strictEqual(Music.noteName(1108.73, 440, spn), 'C#6');
+	});
+
+	test('a detuned note keeps its octave across the B/C boundary', () => {
+		const c5 = Music.midiToFreq(60, 440);
+		assert.strictEqual(Music.noteName(c5 * 0.99, 440, spn), 'C5');   // 17 cents flat
+		assert.strictEqual(Music.noteName(c5 / 0.99, 440, spn), 'C5');
+	});
+
+	test('calibration moves the notes', () => {
+		assert.strictEqual(Music.noteName(466.16, 466.16, spn), 'A4');
+	});
+
+	test('the default is English; out of range is undefined in every notation', () => {
+		assert.strictEqual(Music.noteName(587.33, 440), 'D');
+		for (const n of [english, german, spn, solfege]) assert.strictEqual(Music.noteName(5000, 440, n), undefined);
+	});
+
+	test('the same frequency in each notation', () => {
+		assert.deepStrictEqual([english, german, spn, solfege].map((n) => Music.noteName(493.88, 440, n)), ['B', 'H', 'B4', 'Si']);
+	});
+});

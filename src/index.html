@@ -53,6 +53,8 @@
 <tbody><tr>
     <td>Measure in<select class="input" name="convert">
         <option selected="">mm </option><option>inches </option></select> </td>
+  <td><span class="legend-tip" data-legend="notation" title="how note names are written. English: C, C#, D, Eb, E, F, F#, G, G#, A, Bb, B; German: C, Cis, D, Es, E, F, Fis, G, Gis, A, B, H (B is the English Bb, H the English B); SPN = scientific pitch notation: English names with the octave number, C4 is middle C and A4 the calibration A; Solfège (fixed do): Do, Do#, Re, Mib, Mi, Fa, Fa#, Sol, Sol#, La, Sib, Si">notation:</span> <select class="input" name="notation">
+  <option selected="">English</option><option>German</option><option>SPN</option><option>Solfège</option></select> </td>
   <td>design for <select class="input" name="design">
   <option selected="">Whistle </option><option>Flute </option></select> </td>
   <td><span class="legend-tip" data-legend="calibration" title="calibration of middle A (standard is 440 Hz)">A freq</span> <input name="calib" value="440" size="4" class="input"></td>
@@ -111,7 +113,7 @@
   <tr>
     <td>T1&nbsp;</td>
     <td><input name="freq1" type="number" value="" size="4" min="50" max="3000" step="0.5" class="input">
-			<input name="note1" size="1" class="output">
+			<input name="note1" size="2" class="output">
 			<input name="centsdiff1" size="1" class="output"></td>
     <td><span id="capNote1" class="cap-note" role="img" hidden>ⓘ</span><input name="diam1" type="number" value="" size="3" min="0" max="25" step="0.1" class="input">   	</td>
     <td><input name="result1" size="6" class="output"></td>
@@ -121,7 +123,7 @@
   <tr>
     <td>Th&nbsp;</td>
      <td><input name="freq2" type="number" value="" size="4" min="50" max="3000" step="0.5" class="input">
-			<input name="note2" size="1" class="output">
+			<input name="note2" size="2" class="output">
 			<input name="centsdiff2" size="1" class="output"></td>
     <td><span id="capNote2" class="cap-note" role="img" hidden>ⓘ</span><input name="diam2" type="number" value="" size="3" min="0" max="25" step="0.1" class="input"></td>
     <td><input name="result2" size="6" class="output"></td>
@@ -131,7 +133,7 @@
   <tr>
     <td>T2&nbsp;</td>
     <td><input name="freq3" type="number" value="" size="4" min="50" max="3000" step="0.5" class="input">
-			<input name="note3" size="1" class="output">
+			<input name="note3" size="2" class="output">
 			<input name="centsdiff3" size="1" class="output"></td>
     <td><span id="capNote3" class="cap-note" role="img" hidden>ⓘ</span><input name="diam3" type="number" value="" size="3" min="0" max="25" step="0.1" class="input"></td>
     <td><input name="result3" size="6" class="output"></td>
@@ -141,7 +143,7 @@
   <tr>
     <td>T3&nbsp;</td>
     <td><input name="freq4" type="number" value="" size="4" min="50" max="3000" step="0.5" class="input">
-			<input name="note4" size="1" class="output">
+			<input name="note4" size="2" class="output">
 			<input name="centsdiff4" size="1" class="output"></td>
     <td><span id="capNote4" class="cap-note" role="img" hidden>ⓘ</span><input name="diam4" type="number" value="" size="3" min="0" max="25" step="0.1" class="input"></td>
     <td><input name="result4" size="6" class="output"></td>
@@ -151,7 +153,7 @@
   <tr>
     <td>B1&nbsp;</td>
     <td><input name="freq5" type="number" value="" size="4" min="50" max="3000" step="0.5" class="input">
-			<input name="note5" size="1" class="output">
+			<input name="note5" size="2" class="output">
 			<input name="centsdiff5" size="1" class="output"></td>
 		<td><span id="capNote5" class="cap-note" role="img" hidden>ⓘ</span><input name="diam5" type="number" value="" size="3" min="0" max="25" step="0.1" class="input"></td>
     <td><input name="result5" size="6" class="output"></td>
@@ -161,7 +163,7 @@
   <tr>
     <td>B2&nbsp;</td>
     <td><input name="freq6" type="number" value="" size="4" min="50" max="3000" step="0.5" class="input">
-    	<input name="note6" size="1" class="output">
+    	<input name="note6" size="2" class="output">
     	<input name="centsdiff6" size="1" class="output"></td>
     <td><span id="capNote6" class="cap-note" role="img" hidden>ⓘ</span><input name="diam6" type="number" value="" size="3" min="0" max="25" step="0.1" class="input"></td>
     <td><input name="result6" size="6" class="output"></td>
@@ -171,7 +173,7 @@
   <tr>
     <td>B3&nbsp;</td>
     <td><input name="freq7" type="number" value="" size="4" min="50" max="3000" step="0.5" class="input">
-			<input name="note7" size="1" class="output">
+			<input name="note7" size="2" class="output">
 			<input name="centsdiff7" size="1" class="output"></td>
     <td><span id="capNote7" class="cap-note" role="img" hidden>ⓘ</span><input name="diam7" type="number" value="" size="3" min="0" max="25" step="0.1" class="input"></td>
     <td><input name="result7" size="6" class="output"></td>
@@ -181,7 +183,7 @@
 	<tr>  	
     <td>End&nbsp;</td>
     <td><input name="freqEnd" type="number" value="" size="4" min="50" max="3000" step="0.5" class="input">
-    	<input name="noteEnd" size="1" class="output">
+    	<input name="noteEnd" size="2" class="output">
     	<input name="centsdiffEnd" size="1" class="output"></td>
     <td colspan="5"><input size="3" name="bore" class="output"> <span class="legend-tip" data-legend="bore" title="inner diameter of tube, outer diameter less 2x wall thickness">bore (cylindrical)</span>
     	</td></tr>
@@ -217,6 +219,7 @@
 </dd><dt> hole </dt><dd> T1, T2, T3 = top 3 finger holes, Th = top thumb hole, B1, B2, B3 = bottom 3 finger holes. Enter 0 for thumb hole diameter to see no thumb hole, or just ignore that value (the thumb hole value does not affect the others) 
 </dd><dt> freq </dt><dd> note frequency in Hz
 </dd><dt> note </dt><dd> common note name
+</dd><dt> notation </dt><dd> how note names are written. English: C, C#, D, Eb, E, F, F#, G, G#, A, Bb, B; German: C, Cis, D, Es, E, F, Fis, G, Gis, A, B, H (B is the English Bb, H the English B); SPN = scientific pitch notation: English names with the octave number, C4 is middle C and A4 the calibration A; Solfège (fixed do): Do, Do#, Re, Mib, Mi, Fa, Fa#, Sol, Sol#, La, Sib, Si
 </dd><dt> c &#916; ET </dt><dd> difference in cents from equal tempered note
 </dd><dt> hole diameter </dt><dd> choosen hole diameter (drill hole first a little smaller, and check tuning)
 </dd><dt> from end </dt><dd> calculated distance of hole centre from end of tube

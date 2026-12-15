@@ -58,7 +58,7 @@ class FormAdapter {
 
 	// every value the user can enter, to tell whether the form has changed
 	inputValues() {
-		const names = [...FormAdapter.KEY_FIELDS, ...FormAdapter.TUBE_FIELDS, ...FormAdapter.DESIGN_FIELDS, 'tempC', 'slideCents'];
+		const names = [...FormAdapter.KEY_FIELDS, ...FormAdapter.TUBE_FIELDS, ...FormAdapter.DESIGN_FIELDS, 'tempC', 'slideCents', 'notation'];
 		return JSON.stringify(names.map((name) => {
 			const f = this.form[name];
 			return 'selectedIndex' in f ? f.selectedIndex : f.value;
@@ -69,6 +69,12 @@ class FormAdapter {
 	get keyIndex() { return this.form.key.selectedIndex; }
 	writeKeyIndex(index) { this.form.key.selectedIndex = index; }
 	get intonation() { return Music.INTONATIONS[this.form.intonation.selectedIndex]; }
+	get notation() { return Music.NOTATIONS[this.form.notation.selectedIndex]; }
+
+	// texts of the key options after "select", in their order
+	writeKeyLabels(labels) {
+		labels.forEach((label, i) => { this.form.key.options[i + 1].text = label; });
+	}
 	get calibration() { return Number(this.form.calib.value); }
 	get calibrationText() { return this.form.calib.value; }
 	get slideCents() { return this.form.slideCents.value; }
@@ -192,7 +198,7 @@ class FormAdapter {
 
 		design.holes.forEach((h, i) => {
 			const tooLarge = result.isTooLarge(i);
-			hole('note', i).value = Music.noteName(h.frequency, calib);
+			hole('note', i).value = Music.noteName(h.frequency, calib, this.notation);
 			hole('centsdiff', i).value = cents(h.frequency);
 			hole('diam', i).value = unit.round(h.diameter);
 			hole('result', i).value = !h.isOpen ? 0
@@ -201,7 +207,7 @@ class FormAdapter {
 			hole('result', i).title = tooLarge ? FormAdapter.TOO_LARGE_HINT : '';
 			hole('cutoff', i).value = h.isOpen ? orDash(10 * result.cutoffs[i], (v) => FormAdapter.roundTo(v, 1)) : 0;
 		});
-		f.noteEnd.value = Music.noteName(design.endFrequency, calib);
+		f.noteEnd.value = Music.noteName(design.endFrequency, calib, this.notation);
 		f.centsdiffEnd.value = cents(design.endFrequency);
 
 		const x = result.holePositions;

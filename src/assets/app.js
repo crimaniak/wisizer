@@ -15,6 +15,23 @@ class App {
 		document.addEventListener('DOMContentLoaded', () => new App(document, window).start());
 	}
 
+	static KEY_COUNT = 32;               // key options after "select"
+
+	static UNKNOWN_NOTE = '?';           // when no note is near the end frequency (e.g. 0)
+
+	// Name of an instrument by its end note: "Low D", or "D4" in a notation
+	// with octave numbers, which make the range prefix redundant.
+	static keyName(endFrequency, calib, notation) {
+		const note = Music.noteName(endFrequency, calib, notation) ?? App.UNKNOWN_NOTE;
+		return notation.withOctave ? note : App.rangePrefix(endFrequency) + note;
+	}
+
+	// key option texts, in the page's order (the option's pitch is MIDI_KEY_BASE - index)
+	static keyLabels(notation) {
+		return Array.from({ length: App.KEY_COUNT }, (_, i) => App.keyName(
+			Music.midiToFreq(App.MIDI_KEY_BASE - (i + 1), App.STANDARD_CALIBRATION), App.STANDARD_CALIBRATION, notation));
+	}
+
 	// prefix of the instrument name for an end note frequency
 	static rangePrefix(endFrequency) {
 		if (endFrequency == 0) return 'key ';
@@ -39,6 +56,7 @@ class App {
 	// page starts with soprano D.
 	start() {
 		this.form.fillTubePicker(this.catalog);
+		this.labelKeys();
 		this.bindEvents();
 		if (this.form.keyIndex === App.NO_KEY) {
 			this.form.writeKeyIndex(App.DEFAULT_KEY);
@@ -57,6 +75,19 @@ class App {
 		if (event.persisted || this.form.inputValues() === this.startValues) return;
 		this.caps = new Map();
 		this.form.writeCapNotes(this.caps, this.form.unit);
+		this.labelKeys();
+		this.calculate();
+	}
+
+	// key options and hidden key name in the selected notation
+	labelKeys() {
+		this.form.writeKeyLabels(App.keyLabels(this.form.notation));
+		this.form.writeKeyName();
+	}
+
+	// note names change, the design does not
+	changeNotation() {
+		this.labelKeys();
 		this.calculate();
 	}
 
@@ -64,6 +95,7 @@ class App {
 		const on = (names, handler) => names.forEach((name) =>
 			this.form.field(name).addEventListener('change', handler));
 		on(FormAdapter.KEY_FIELDS, () => this.changeKey());
+		on(['notation'], () => this.changeNotation());
 		on(FormAdapter.TUBE_FIELDS, () => this.changeTube());
 		on(['tubePreset'], () => this.pickTube());
 		on(FormAdapter.DESIGN_FIELDS, () => this.calculate());
@@ -175,8 +207,7 @@ class App {
 	}
 
 	updateHeaders() {
-		const name = App.rangePrefix(this.design.endFrequency) +
-			Music.noteName(this.design.endFrequency, this.design.calibration);
+		const name = App.keyName(this.design.endFrequency, this.design.calibration, this.form.notation);
 		const calibration = this.form.calibrationText;
 		const header = this.document.getElementById('keyheader');
 		if (calibration == App.STANDARD_CALIBRATION) {

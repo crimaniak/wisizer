@@ -38,6 +38,24 @@ class TemperedIntonation extends Intonation {
 	}
 }
 
+// A way of writing note names: twelve names per octave, starting at C,
+// optionally followed by the octave number.
+class Notation {
+	constructor(name, names, withOctave = false) {
+		if (names.length !== 12) throw new RangeError(`${name}: 12 note names expected`);
+		this.name = name;
+		this.names = Object.freeze(names);   // C, C#/Db, D, ... B
+		this.withOctave = withOctave;
+		Object.freeze(this);
+	}
+
+	// name of a pitch number (A4 = 57, so C4 = 48: octaves start at C)
+	pitchName(pitch) {
+		const name = this.names[((pitch % 12) + 12) % 12];
+		return this.withOctave ? name + Math.floor(pitch / 12) : name;
+	}
+}
+
 class Music {
 	static SEMITONES_PER_OCTAVE = 12;
 	static CENTS_PER_SEMITONE = 100;
@@ -45,6 +63,18 @@ class Music {
 	static LOG2_INV = 1.442741049;           // ≈ 1/ln(2) (legacy approximation of 1.442695…)
 	static SEMITONE_RATIO = 1.0293;          // ≈ 2^(1/24) — ratio for 50 cents
 	static NOTE_NAMES = Object.freeze(['A', 'Bb', 'B', 'C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#']);
+
+	// In the order of the page's notation select.
+	static NOTATIONS = Object.freeze([
+		new Notation('English', ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B']),
+		// B is the English Bb, H the English B
+		new Notation('German', ['C', 'Cis', 'D', 'Es', 'E', 'F', 'Fis', 'G', 'Gis', 'A', 'B', 'H']),
+		// scientific pitch notation: English names with the octave, C4 is middle C
+		new Notation('SPN', ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'], true),
+		// fixed do
+		new Notation('Solfège', ['Do', 'Do#', 'Re', 'Mib', 'Mi', 'Fa', 'Fa#', 'Sol', 'Sol#', 'La', 'Sib', 'Si']),
+	]);
+	static ENGLISH = Music.NOTATIONS[0];
 
 	// In the order of the page's intonation select.
 	static INTONATIONS = Object.freeze([
@@ -82,18 +112,30 @@ class Music {
 		return f;
 	}
 
-	// name of the note nearest to f, or undefined when out of range
-	static noteName(f, calib) {
+	// Pitch number of the note nearest to f, or undefined when out of range.
+	// The note within the octave is found as it always was (so names do not
+	// change); the octave is the one whose note is nearest to f.
+	static notePitch(f, calib) {
 		const low = calib / Music.SEMITONE_RATIO;      // a quarter tone below A
 		const high = calib * Music.SEMITONE_RATIO;     // a quarter tone above A
 		const shifted = Music.normalizeOctave(f, low);
-		return Music.NOTE_NAMES.find((_, semitone) => {
-			const step = Math.pow(2, semitone / Music.SEMITONES_PER_OCTAVE);
+		const semitone = Music.NOTE_NAMES.findIndex((_, s) => {
+			const step = Math.pow(2, s / Music.SEMITONES_PER_OCTAVE);
 			return shifted > low * step && shifted < high * step;
 		});
+		if (semitone < 0) return undefined;
+		const fromA4 = Music.SEMITONES_PER_OCTAVE * Math.log2(f / calib);   // semitones, not rounded
+		const octaves = Math.round((fromA4 - semitone) / Music.SEMITONES_PER_OCTAVE);
+		return Music.MIDI_A4 + semitone + Music.SEMITONES_PER_OCTAVE * octaves;
+	}
+
+	// name of the note nearest to f, or undefined when out of range
+	static noteName(f, calib, notation = Music.ENGLISH) {
+		const pitch = Music.notePitch(f, calib);
+		return pitch === undefined ? undefined : notation.pitchName(pitch);
 	}
 }
 
 if (typeof module !== 'undefined' && module.exports) {
-	module.exports = { Music, Intonation, RatioIntonation, TemperedIntonation };
+	module.exports = { Music, Notation, Intonation, RatioIntonation, TemperedIntonation };
 }
