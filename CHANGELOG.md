@@ -1,5 +1,9 @@
 # Changelog
 
+## Hole names
+
+- Table rows use the legend's and the diagram's hole names: T1, Th, T2, T3, B1, B2, B3 (were L1, LTh, L2, L3, R1, R2, R3); finger spacing labels follow (T1-2, T1-Th, T2-3, T1-3, B1-2, B2-3, B1-3). A test keeps rows, diagram labels and legend in step
+
 ## Label tooltips
 
 - Field labels show the legend's explanation as a tooltip (title attribute), marked with a dotted underline and a help cursor; `tests/legend.test.js` fails when a tooltip and its legend entry drift apart, or a legend entry has no label

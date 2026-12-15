@@ -49,3 +49,26 @@ describe('label tooltips from the legend', () => {
 		assert.ok(spans.every((s) => s.includes('class="legend-tip"')));
 	});
 });
+
+describe('hole names', () => {
+	global.WhistleDesign = require('../src/assets/acoustics.js').WhistleDesign;
+	const { WhistleRenderer } = require('../src/assets/renderer.js');
+	const rowLabels = () => {
+		const table = HTML.slice(HTML.indexOf('name="diamEmb1"'), HTML.indexOf('name="freqEnd"'));
+		return [...table.matchAll(/<tr>\s*<td>([^<]*)<\/td>/g)].map(([, label]) => plain(label)).filter(Boolean);
+	};
+
+	test('the table rows are named like the diagram labels', () => {
+		assert.deepStrictEqual(rowLabels(), [...WhistleRenderer.HOLE_LABELS, 'End']);
+	});
+
+	test('the legend explains every hole name', () => {
+		const text = legend().get('hole');
+		for (const name of WhistleRenderer.HOLE_LABELS) assert.match(text, new RegExp(`\\b${name}\\b`), name);
+	});
+
+	test('finger spacing labels use the same names', () => {
+		const spacings = [...HTML.matchAll(/style="font-size:x-small">([^<]*)<\/td>/g)].map(([, label]) => plain(label));
+		assert.deepStrictEqual(spacings, ['T1-2', 'T1-Th', 'T2-3', 'T1-3', 'B1-2', 'B2-3', 'B1-3']);
+	});
+});
