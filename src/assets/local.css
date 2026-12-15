@@ -243,3 +243,6 @@ h6, dt { cursor: pointer; }
 /* first line: settings for the whole page (units, note names, tuning A, air temperature) */
 .settings { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3em 2em; margin: 0.3em 0 0.6em 2px; }
 .setting { white-space: nowrap; }
+
+/* a label that stays on one line */
+.nowrap { white-space: nowrap; }
