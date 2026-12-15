@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  test:
+  build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -25,21 +25,36 @@ jobs:
         with:
           node-version: lts/*
       - run: npm test
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: src
 
+  # deploy-pages can look for the artifact before GitHub lists it and fail
+  # with 'No artifacts named "github-pages"' (actions/deploy-pages#451). The
+  # deploy runs in its own job, later than the upload, and is tried again
+  # after 20 s and 60 s; a retry never uploads again (a re-run of a failed
+  # job would, and then fails on two artifacts).
   deploy:
-    needs: test
+    needs: build
     runs-on: ubuntu-latest
     permissions:
       pages: write
       id-token: write
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deploy1.outputs.page_url || steps.deploy2.outputs.page_url || steps.deploy3.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/configure-pages@v6
-      - uses: actions/upload-pages-artifact@v5
-        with:
-          path: src
-      - id: deployment
+      - id: deploy1
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.deploy1.outcome == 'failure'
+        run: sleep 20
+      - id: deploy2
+        if: steps.deploy1.outcome == 'failure'
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      - if: steps.deploy2.outcome == 'failure'
+        run: sleep 60
+      - id: deploy3
+        if: steps.deploy2.outcome == 'failure'
         uses: actions/deploy-pages@v5
