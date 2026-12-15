@@ -441,6 +441,40 @@ describe('notation', () => {
 	});
 });
 
+describe('slide', () => {
+	function dPage() {
+		const page = createPage();
+		page.load();
+		return page;
+	}
+
+	test('length for a number of cents', () => {
+		const page = dPage();
+		assert.strictEqual(page.form.slideLength.value, '8.4mm');
+		page.change('slideCents', '25');
+		assert.match(page.form.slideLength.value, /^\d+(\.\d)?mm$/);
+	});
+
+	test('no number of cents shows a dash, not NaN', () => {
+		const page = dPage();
+		for (const cents of ['', '  ', '5mm', 'abc']) {
+			page.change('slideCents', cents);
+			assert.strictEqual(page.form.slideLength.value, '—', JSON.stringify(cents));
+		}
+	});
+
+	test('no end note shows a dash', () => {
+		const page = dPage();
+		page.change('freqEnd', '0');
+		assert.strictEqual(page.form.slideLength.value, '—');
+	});
+
+	test('the cents field takes numbers only', () => {
+		const html = require('node:fs').readFileSync(require('node:path').join(__dirname, '../src/index.html'), 'utf8');
+		assert.match(html, /<input name="slideCents" type="number"[^>]*> cents/);
+	});
+});
+
 describe('page lifecycle', () => {
 	test('loads exactly our scripts, in index.html order', () => {
 		const { SCRIPTS } = require('./helpers/ui-harness.js');

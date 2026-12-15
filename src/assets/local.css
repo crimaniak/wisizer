@@ -236,3 +236,6 @@ h6, dt { cursor: pointer; }
 
 /* field label with a tooltip from the legend */
 .legend-tip { cursor: help; text-decoration: underline dotted; text-underline-offset: 0.15em; }
+
+/* slide range in cents: room for "100" and the number spinner */
+.slide-cents { width: 4.5em; }

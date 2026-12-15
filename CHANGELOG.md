@@ -1,5 +1,9 @@
 # Changelog
 
+## Slide fields
+
+- The slide's cents field is a number field wide enough for its value, with a space before "cents"; with no number of cents (or no end note) the slide length shows "—" instead of "NaNmm"
+
 ## Note name notation
 
 - New "notation" selector: English (C, C#, D, Eb … Bb, B), German (Cis, Es, B = Bb, H = B …), SPN (scientific pitch notation: D5, C#6; octave numbers replace Low/Bass) and Solfège (fixed do: Do, Re, Mi …). It relabels the key list, the note columns, the end note, the header and the diagram title; the design itself does not change

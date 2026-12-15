@@ -192,7 +192,7 @@
   <td style="font-size:90%"><span class="legend-tip" data-legend="end effect" title="end effect factor, a factor used in the calculation to determine how far the vibrating air column protrudes beyond the end of the tube. It can vary a little, depending on the roundness of the edges at the tube end. Tweak this if all your calculated distances are off by about the same amount to your experimental results.">endeff:</span> <input name="endEfFactor" value="0.5" size="1" class="input"></td>
    <td style="font-size:90%"><span class="legend-tip" data-legend="temperature" title="temperature of air inside the tube the whistle or flute is designed for (usually a bit higher than room temperature).">temp:</span> <input name="tempC" value="25" size="1" class="input">°C
    = <input name="tempF" value="77" size="1" class="input">°F</td>
-  <td colspan="4" style="font-size:90%"><span class="legend-tip" data-legend="slide" title="can be used to calculate slide length for a given variation in tuning (±50 cents is half a semi tone up or down)">slide:</span> ± <input name="slideCents" value="50" size="2" class="input">cents
+  <td colspan="4" style="font-size:90%"><span class="legend-tip" data-legend="slide" title="can be used to calculate slide length for a given variation in tuning (±50 cents is half a semi tone up or down)">slide:</span> ± <input name="slideCents" type="number" value="50" min="0" step="any" class="input slide-cents"> cents
 	  	=  ± <input name="slideLength" size="5" class="output">
   </td></tr>
   </tbody></table><input type="hidden" name="key2" value="D" size="1" class="output">

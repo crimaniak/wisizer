@@ -203,7 +203,8 @@ class App {
 		const f = fEnd * Math.pow(2, this.form.slideCents / App.CENTS_PER_OCTAVE);
 		const slide = this.result.halfWavelength(fEnd) - this.result.halfWavelength(f);
 		const unit = this.form.unit;
-		this.form.writeSlide(unit.round(slide) + unit.label);
+		// no number of cents, or no end note: nothing to show
+		this.form.writeSlide(Number.isFinite(slide) ? unit.round(slide) + unit.label : FormAdapter.NO_VALUE);
 	}
 
 	updateHeaders() {

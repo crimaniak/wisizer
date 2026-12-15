@@ -77,7 +77,11 @@ class FormAdapter {
 	}
 	get calibration() { return Number(this.form.calib.value); }
 	get calibrationText() { return this.form.calib.value; }
-	get slideCents() { return this.form.slideCents.value; }
+	// the slide's tuning range in cents; NaN when the field holds no number
+	get slideCents() {
+		const text = String(this.form.slideCents.value).trim();
+		return text === '' ? NaN : Number(text);
+	}
 	get tubePreset() { return this.form.tubePreset.value; }
 
 	// tube size as entered, in the unit's own units
