@@ -233,3 +233,6 @@ h6, dt { cursor: pointer; }
 /* info icon before a hole diameter that sizing reduced; keeps its space when hidden */
 .cap-note { cursor: help; color: #7a5c00; margin-right: 0.2em; }
 .cap-note[hidden] { display: inline; visibility: hidden; }
+
+/* field label with a tooltip from the legend */
+.legend-tip { cursor: help; text-decoration: underline dotted; text-underline-offset: 0.15em; }

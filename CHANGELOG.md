@@ -1,5 +1,9 @@
 # Changelog
 
+## Label tooltips
+
+- Field labels show the legend's explanation as a tooltip (title attribute), marked with a dotted underline and a help cursor; `tests/legend.test.js` fails when a tooltip and its legend entry drift apart, or a legend entry has no label
+
 ## Page start
 
 - With no values stored by the browser, the page starts as the soprano D whistle (key "D") instead of an empty page full of NaN / Infinity

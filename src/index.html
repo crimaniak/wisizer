@@ -55,7 +55,7 @@
         <option selected="">mm </option><option>inches </option></select> </td>
   <td>design for <select class="input" name="design">
   <option selected="">Whistle </option><option>Flute </option></select> </td>
-  <td>A freq <input name="calib" value="440" size="4" class="input"></td>
+  <td><span class="legend-tip" data-legend="calibration" title="calibration of middle A (standard is 440 Hz)">A freq</span> <input name="calib" value="440" size="4" class="input"></td>
 	<td>in the key of
 	<select class="input" name="key">
         <option selected="">select</option><option>G&nbsp;</option><option>F#&nbsp;</option><option>F&nbsp;</option><option>E&nbsp;</option><option>D#&nbsp;
@@ -65,15 +65,15 @@
         </option><option>Bass G#&nbsp;</option><option>Bass G&nbsp;</option><option>Bass F#&nbsp;</option><option>Bass F&nbsp;</option><option>Bass E&nbsp;</option><option>Bass Eb&nbsp;
         </option><option>Bass D&nbsp;</option><option>Bass C#&nbsp;</option><option>Bass C&nbsp;       	
   </option></select> </td>     
-  <td>intonation: <select class="input" name="intonation">
+  <td><span class="legend-tip" data-legend="intonation" title="ET = equal tempered; just = just intonation (sweet intervals); HB-trad = my preferred intonation for traditional tuning, a variation of just intoned, arrived at purely empirically.">intonation:</span> <select class="input" name="intonation">
   <option>Just</option><option selected="">HB-trad</option><option>ET</option></select>
    </td>
   <td>tube: <select class="input" name="tubePreset" title="standard tube, or enter any OD and wall"></select></td>
-  <td>tube OD: <input name="OuterDiam" value="15" size="3" class="input"></td>
-  <td>wall: <input name="wall" value="1" size="3" class="input"></td>
-  <td>bore: <input size="3" name="bore2" class="output"></td>
-  <td>optimum: <input size="2" name="optimumBore" class="output"></td>
-  <td>% diff: <input size="2" name="diff2OptBore" class="output"></td>
+  <td><span class="legend-tip" data-legend="tube OD" title="outer diameter of tube">tube OD:</span> <input name="OuterDiam" value="15" size="3" class="input"></td>
+  <td><span class="legend-tip" data-legend="wall" title="thickness of tube wall">wall:</span> <input name="wall" value="1" size="3" class="input"></td>
+  <td><span class="legend-tip" data-legend="bore" title="inner diameter of tube, outer diameter less 2x wall thickness">bore:</span> <input size="3" name="bore2" class="output"></td>
+  <td><span class="legend-tip" data-legend="optimum" title="calculated optimum bore according to lowest frequency, see also Searching For The Optimal Whistle Bore">optimum:</span> <input size="2" name="optimumBore" class="output"></td>
+  <td><span class="legend-tip" data-legend="% diff" title="difference in percent of bore to optimum bore. Negative values mean narrower bore, positive values wider bore">% diff:</span> <input size="2" name="diff2OptBore" class="output"></td>
 	</tr>
 
  <!--TABLE border=1>   
@@ -92,7 +92,7 @@
 
 <table border="1">
   <tbody><tr>
-    <td colspan="3" align="left">Window/embouch L x W x H &nbsp;
+    <td colspan="3" align="left"><span class="legend-tip" data-legend="window/embouchure L x W x H" title="length (along the tube), width (across the tube), height (wall or box thickness at window)">Window/embouch L x W x H</span> &nbsp;
     <input size="2" value="" name="diamEmb1" class="input">
     	  <input size="2" value="" name="diamEmb2" class="input">
     	  <input name="embWall" value="" size="2" class="input"> </td>
@@ -100,12 +100,12 @@
     + tip <input name="tipLength" value="" size="3" class="input">
 		= <span id="tlentext">total</span> length <input name="resultLength" size="3" class="output"></td></tr>
   <tr>
-    <td width="7%">Hole</td>
-    <td width="20%">freq&nbsp;| note&nbsp;| c&nbsp;&#916;&nbsp;ET</td>
-    <td width="15%">hole diameter</td>
-    <td width="15%">from end</td>
+    <td width="7%"><span class="legend-tip" data-legend="hole" title="T1, T2, T3 = top 3 finger holes, Th = top thumb hole, B1, B2, B3 = bottom 3 finger holes. Enter 0 for thumb hole diameter to see no thumb hole, or just ignore that value (the thumb hole value does not affect the others)">Hole</span></td>
+    <td width="20%"><span class="legend-tip" data-legend="freq" title="note frequency in Hz">freq</span>&nbsp;| <span class="legend-tip" data-legend="note" title="common note name">note</span>&nbsp;| <span class="legend-tip" data-legend="c Δ ET" title="difference in cents from equal tempered note">c&nbsp;&#916;&nbsp;ET</span></td>
+    <td width="15%"><span class="legend-tip" data-legend="hole diameter" title="choosen hole diameter (drill hole first a little smaller, and check tuning)">hole diameter</span></td>
+    <td width="15%"><span class="legend-tip" data-legend="from end" title="calculated distance of hole centre from end of tube">from end</span></td>
     <td width="15%" colspan="2">finger spacing</td>
-    <td width="7%">cutoff*f</td></tr>
+    <td width="7%"><span class="legend-tip" data-legend="cutoff*f" title="factor for cutoff frequency (should be 2 or more to get second octave note)">cutoff*f</span></td></tr>
 
   
   <tr>
@@ -183,14 +183,14 @@
     <td><input name="freqEnd" type="number" value="" size="4" min="50" max="3000" step="0.5" class="input">
     	<input name="noteEnd" size="1" class="output">
     	<input name="centsdiffEnd" size="1" class="output"></td>
-    <td colspan="5"><input size="3" name="bore" class="output"> bore (cylindrical)
+    <td colspan="5"><input size="3" name="bore" class="output"> <span class="legend-tip" data-legend="bore" title="inner diameter of tube, outer diameter less 2x wall thickness">bore (cylindrical)</span>
     	</td></tr>
   <tr>
   	<td></td>
-  <td style="font-size:90%">endeff: <input name="endEfFactor" value="0.5" size="1" class="input"></td>
-   <td style="font-size:90%">temp: <input name="tempC" value="25" size="1" class="input">°C
+  <td style="font-size:90%"><span class="legend-tip" data-legend="end effect" title="end effect factor, a factor used in the calculation to determine how far the vibrating air column protrudes beyond the end of the tube. It can vary a little, depending on the roundness of the edges at the tube end. Tweak this if all your calculated distances are off by about the same amount to your experimental results.">endeff:</span> <input name="endEfFactor" value="0.5" size="1" class="input"></td>
+   <td style="font-size:90%"><span class="legend-tip" data-legend="temperature" title="temperature of air inside the tube the whistle or flute is designed for (usually a bit higher than room temperature).">temp:</span> <input name="tempC" value="25" size="1" class="input">°C
    = <input name="tempF" value="77" size="1" class="input">°F</td>
-  <td colspan="4" style="font-size:90%">slide: ± <input name="slideCents" value="50" size="2" class="input">cents
+  <td colspan="4" style="font-size:90%"><span class="legend-tip" data-legend="slide" title="can be used to calculate slide length for a given variation in tuning (±50 cents is half a semi tone up or down)">slide:</span> ± <input name="slideCents" value="50" size="2" class="input">cents
 	  	=  ± <input name="slideLength" size="5" class="output">
   </td></tr>
   </tbody></table><input type="hidden" name="key2" value="D" size="1" class="output">

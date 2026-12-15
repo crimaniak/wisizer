@@ -39,6 +39,7 @@ tests/
   presets.test.js         Unit tests for tube presets and sizing rules
   tube-catalog.test.js    Tube catalog, generated data freshness, tube picker
   renderer.test.js        Diagram layout and SVG painting
+  legend.test.js          Label tooltips match the legend
   tube.test.js            Unit tests for Tube
   golden.test.js          Golden (characterization) tests: calculation + page
   ui.test.js              Behaviour tests for the page script (fake DOM)
