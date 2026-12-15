@@ -239,3 +239,7 @@ h6, dt { cursor: pointer; }
 
 /* slide range in cents: room for "100" and the number spinner */
 .slide-cents { width: 4.5em; }
+
+/* first line: settings for the whole page (units, note names, tuning A, air temperature) */
+.settings { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3em 2em; margin: 0.3em 0 0.6em 2px; }
+.setting { white-space: nowrap; }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Settings line
+
+- Settings for the whole page have their own first line: Measure in, notation, A freq and temperature (°C = °F); the instrument row below keeps design, key, intonation and tube. The temperature left the bottom row of the hole table, where its cell stays empty so the slide keeps its column
+
 ## Entered values kept by name
 
 - The browser's own form restore is off (`autocomplete="off"`): Firefox matched restored values to fields by position, so after a page update they landed in the wrong fields (the end effect factor became the temperature, the cents field the old slide length)
