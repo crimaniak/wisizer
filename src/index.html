@@ -195,7 +195,7 @@
     	</td></tr>
   <tr>
   	<td></td>
-  <td style="font-size:90%"><span class="legend-tip" data-legend="end effect" title="end effect factor, a factor used in the calculation to determine how far the vibrating air column protrudes beyond the end of the tube. It can vary a little, depending on the roundness of the edges at the tube end. Tweak this if all your calculated distances are off by about the same amount to your experimental results.">endeff:</span> <input name="endEfFactor" value="0.5" size="1" class="input"></td>
+  <td style="font-size:90%"><span class="legend-tip" data-legend="end effect" title="end effect factor, a factor used in the calculation to determine how far the vibrating air column protrudes beyond the end of the tube. It can vary a little, depending on the roundness of the edges at the tube end. Tweak this if all your calculated distances are off by about the same amount to your experimental results. The default 0.5 is larger than the textbook 0.31 for a plain tube end on purpose: it also makes up for the friction at the bore wall, which the formulas leave out and which lowers every note a little.">endeff:</span> <input name="endEfFactor" value="0.5" size="1" class="input"></td>
    <td></td>
   <td colspan="4" style="font-size:90%"><span class="legend-tip" data-legend="slide" title="can be used to calculate slide length for a given variation in tuning (±50 cents is half a semi tone up or down)">slide:</span> ± <input name="slideCents" type="number" value="50" min="0" step="any" class="input slide-cents"> cents
 	  	=  ± <input name="slideLength" size="5" class="output">
@@ -230,7 +230,7 @@
 </dd><dt> from end </dt><dd> calculated distance of hole centre from end of tube
 </dd><dt> cutoff*f </dt><dd> factor for cutoff frequency (should be 2 or more to get second octave note)
 </dd><dt> calibration </dt><dd> calibration of middle A (standard is 440 Hz)
-</dd><dt> end effect </dt><dd> end effect factor, a factor used in the calculation to determine how far the vibrating air column protrudes beyond the end of the tube. It can vary a little, depending on the roundness of the edges at the tube end. Tweak this if all your calculated distances are off by about the same amount to your experimental results.
+</dd><dt> end effect </dt><dd> end effect factor, a factor used in the calculation to determine how far the vibrating air column protrudes beyond the end of the tube. It can vary a little, depending on the roundness of the edges at the tube end. Tweak this if all your calculated distances are off by about the same amount to your experimental results. The default 0.5 is larger than the textbook 0.31 for a plain tube end on purpose: it also makes up for the friction at the bore wall, which the formulas leave out and which lowers every note a little.
 </dd><dt> slide </dt><dd> can be used to calculate slide length for a given variation in tuning (±50 cents is half a semi tone up or down) 
 </dd><dt> temperature </dt><dd> temperature of air inside the tube the whistle or flute is designed for (usually a bit higher than room temperature).
 </dd></dl><div class="vspace"></div></div>

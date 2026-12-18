@@ -143,8 +143,9 @@ class AcousticResult {
 // are the individual steps.
 class WhistleModel {
 	// Physics
-	static SOUND_SPEED_FACTOR = 20055;       // ≈ 331.3/√273.15 × 1000 (mm/s·√K⁻¹)
-	static ABS_ZERO_OFFSET = 270.15;         // Temperature offset to Kelvin (empirical)
+	// speed of sound in dry air: c = c₀·√(T/273.15 K), c₀ = 331.45 m/s at 0 °C
+	static SOUND_SPEED_FACTOR = 20055;       // ≈ 331.45/√273.15 × 1000 (mm/s·√K⁻¹)
+	static ABS_ZERO_OFFSET = 273.15;         // °C to kelvin (the original page had 270.15, 3 °C off)
 
 	// Hole acoustics
 	static HOLE_END_EFFECT = 0.75;           // Air column extends ¾ past hole edge
@@ -229,7 +230,14 @@ class WhistleModel {
 		return WhistleModel.range(from, to).reduce((sum, i) => sum + this.closedHoleCorrection(i), 0);
 	}
 
-	// [Cend]
+	// [Cend] how far the air column reaches past the open bottom end. The
+	// default factor 0.5 × bore is larger than the textbook 0.3066 × bore
+	// (0.6133 × radius, Levine & Schwinger) of Kosel's Flutomat on purpose: the
+	// formulas leave out the friction at the bore wall, which lowers every note
+	// (about 18 cents in a 13 mm bore), and the longer end correction makes up
+	// for it. Checked against a transfer-matrix model with wall losses
+	// (tools/tmm_check.py): with 0.5 the notes land within about ±10 cents of
+	// the bottom note, with 0.3066 they come out 6–29 cents sharp.
 	endCorrection() {
 		return this.design.endEffectFactor * this.bore;
 	}
@@ -267,14 +275,15 @@ class WhistleModel {
 		return WhistleModel.solveQuadratic(2, b, c);
 	}
 
-	// cutoff frequency of hole i relative to its note [fc]; 0 for a closed hole
+	// cutoff frequency of hole i relative to its note [fc]; 0 for a closed hole.
+	// The spacing reaches to the open hole below, the one the position is
+	// solved against (past the thumb hole for the top hole; past closed holes,
+	// which take the position of the hole below), or to the tube end.
 	cutoff(i, positions, tubeLength) {
 		const hole = this.holes[i];
 		if (!hole.isOpen) return 0;
-		let spacing;
-		if (i === this.lastHole) spacing = tubeLength - positions[i];
-		else if (this.holes[i + 1].isOpen) spacing = positions[i + 1] - positions[i];
-		else spacing = positions[i + 2] - positions[i];
+		const below = this.lowerNeighbour(i);
+		const spacing = (below > this.lastHole ? tubeLength : positions[below]) - positions[i];
 		const fc = this.soundSpeed / 2 / Math.PI * hole.diameter / this.bore / Math.sqrt(this.effectiveWall(i) * spacing);
 		return fc / hole.frequency;
 	}

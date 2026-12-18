@@ -2,3 +2,4 @@ original/
 .DS_Store
 .project
 .settings/
+__pycache__/

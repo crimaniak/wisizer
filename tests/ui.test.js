@@ -128,7 +128,9 @@ describe('a hole too large for its note', () => {
 		const f = dPage('6').form;
 		assert.strictEqual(f.result2.value, 'too large');
 		assert.match(f.result2.title, /too large .* make it smaller/);
-		for (const name of ['spacing2', 'cutoff1', 'cutoff2']) assert.strictEqual(f[name].value, '—', name);
+		for (const name of ['spacing2', 'cutoff2']) assert.strictEqual(f[name].value, '—', name);
+		// the top hole is placed against hole 3 (the thumb hole is closed for its note): it has a cutoff
+		assert.match(f.cutoff1.value, /^\d+(\.\d)?$/);
 		const values = Object.values(page_fields(f));
 		assert.ok(!values.some((v) => /NaN/.test(v)), 'no NaN on the page');
 	});
@@ -187,9 +189,9 @@ describe('sizing caps holes so they fit', () => {
 		assert.match(page.form.result2.value, /^\d+(\.\d)?$/);
 	});
 
-	test('inches: the largest 0.001" size that fits', () => {
-		const page = sized((p) => { p.change('convert', 1); p.change('intonation', HB_TRAD); p.change('key', 1); });
-		assert.strictEqual(Number(page.form.diam2.value), 0.145);
+	test('inches: the largest 0.001" size that fits (key 2, HB-trad)', () => {
+		const page = sized((p) => { p.change('convert', 1); p.change('intonation', HB_TRAD); p.change('key', 2); });
+		assert.strictEqual(Number(page.form.diam2.value), 0.156);   // the rule's 0.158" does not fit
 		assert.match(page.form.result2.value, /"$/);
 	});
 
@@ -241,10 +243,11 @@ describe('info icon on a capped hole', () => {
 	});
 
 	test('in inches the sizes are in inches', () => {
-		const page = cappedPage();
+		const page = cappedPage();   // in inches key 1 fits; key 2 is reduced from 0.158" to 0.156"
 		page.change('convert', INCHES);
+		page.change('key', 2);
 		assert.deepStrictEqual(shown(page), [2]);
-		assert.match(icon(page, 2).title, /^Reduced from 0\.146" to 0\.145": at 0\.146" /);
+		assert.match(icon(page, 2).title, /^Reduced from 0\.158" to 0\.156": at 0\.158" /);
 	});
 
 	test('typing that diameter removes the icon; typing another one does not', () => {
@@ -310,14 +313,14 @@ describe('page start', () => {
 
 describe('values saved for the tab', () => {
 	const HB_TRAD = 1, SPN = 2;
-	// a page the user worked on: G in inches, HB-trad, SPN, a hole size typed, slide changed
+	// a page the user worked on: F♯ in inches, HB-trad, SPN, a hole size typed, slide changed
 	function workedOn(storage) {
 		const page = createPage({ storage });
 		page.load();
 		page.change('convert', INCHES);
 		page.change('intonation', HB_TRAD);
 		page.change('notation', SPN);
-		page.change('key', 1);
+		page.change('key', 2);
 		page.change('diam3', '0.2');
 		page.change('tempC', '21');
 		page.change('slideCents', '30');
@@ -327,7 +330,7 @@ describe('values saved for the tab', () => {
 
 	test('a reload shows the page as it was: values, results, notation, cap icons', () => {
 		const before = workedOn();
-		assert.ok(Object.keys(before.snapshot().capNotes).length > 0, 'key 1 HB-trad caps the thumb hole');
+		assert.ok(Object.keys(before.snapshot().capNotes).length > 0, 'key 2 HB-trad in inches caps the thumb hole');
 		const after = reload(before);
 		assert.deepStrictEqual(after.snapshot(), before.snapshot());
 		assert.strictEqual(after.form.diam3.value, '0.2');

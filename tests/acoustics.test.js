@@ -119,9 +119,10 @@ describe('WhistleDesign', () => {
 
 describe('WhistleModel static helpers', () => {
 	test('speedOfSound(tempC)', () => {
-		assert.strictEqual(WhistleModel.speedOfSound(25), 20055 * Math.sqrt(25 + 270.15));
-		close(WhistleModel.speedOfSound(20), 341612.6574, 0.1);
-		close(WhistleModel.speedOfSound(0), 329628.8021, 0.1);
+		assert.strictEqual(WhistleModel.speedOfSound(25), 20055 * Math.sqrt(25 + 273.15));
+		close(WhistleModel.speedOfSound(20), 343374.1644, 0.1);
+		// 331.45 m/s at 0 °C
+		close(WhistleModel.speedOfSound(0), 331454.0033, 0.1);
 	});
 
 	test('halfWavelength(soundSpeed, freq)', () => {
@@ -206,13 +207,36 @@ describe('WhistleModel steps', () => {
 
 	test('cutoff: closed hole is 0, otherwise uses the spacing to the next open hole', () => {
 		const r = calculate();
-		const expected = [2.3476, 3.8663, 2.5076, 2.5090, 2.9663, 3.2601, 2.7861];
+		const expected = [1.9799, 3.8606, 2.5135, 2.5152, 2.9747, 3.2684, 2.7938];
 		r.cutoffs.forEach((fc, i) => close(fc, expected[i], 1e-4, `cutoff ${i}`));
-		// with the next hole closed, the spacing reaches to the hole after it
-		const nextClosed = model({ holes: [5.5, 5.5, 6.4, 6.0, 5.0, 0, 7.0] });
-		close(nextClosed.cutoff(4, r.holePositions, r.tubeLength), 1.8346, 1e-4);
 		const closed = model({ holes: [5.5, 5.5, 0, 6.0, 5.0, 8.0, 7.0] });
 		assert.strictEqual(closed.cutoff(2, r.holePositions, r.tubeLength), 0);
+	});
+
+	// fc for hole i over a given spacing, as cutoff() computes it
+	const cutoffOver = (m, i, spacing) => m.soundSpeed / 2 / Math.PI * m.holes[i].diameter / m.bore /
+		Math.sqrt(m.effectiveWall(i) * spacing) / m.holes[i].frequency;
+
+	test('cutoff: the top hole spacing reaches past the thumb hole, which is closed for its note', () => {
+		const m = model();
+		const x = m.calculate().holePositions;
+		close(m.cutoff(0, x, 0), cutoffOver(m, 0, x[2] - x[0]), 1e-12);
+	});
+
+	test('cutoff: with the next hole closed, the spacing reaches to the open hole after it', () => {
+		const m = model({ holes: [5.5, 5.5, 6.4, 6.0, 5.0, 0, 7.0] });
+		const r = m.calculate();
+		const x = r.holePositions;
+		close(r.cutoffs[4], cutoffOver(m, 4, x[6] - x[4]), 1e-12);
+		close(r.cutoffs[4], 1.7219, 1e-4);
+	});
+
+	test('cutoff: with the lowest hole closed, the spacing above it reaches to the tube end', () => {
+		const m = model({ holes: [5.5, 5.5, 6.4, 6.0, 5.0, 8.0, 0] });
+		const r = m.calculate();
+		assert.ok(Number.isFinite(r.cutoffs[5]));
+		close(r.cutoffs[5], cutoffOver(m, 5, r.tubeLength - r.holePositions[5]), 1e-12);
+		assert.strictEqual(r.cutoffs[6], 0);
 	});
 });
 
@@ -227,16 +251,16 @@ describe('WhistleModel.calculate', () => {
 
 	test('lengths and corrections for the D whistle', () => {
 		const r = calculate();
-		close(r.soundSpeed, 344543.4992, 0.1);
-		close(r.uncorrectedLength, 329.2334, 0.01);
+		close(r.soundSpeed, 346290.0979, 0.1);
+		close(r.uncorrectedLength, 330.9024, 0.01);
 		assert.strictEqual(r.endCorrection, 7);
 		close(r.closedHoleCorrection, 0.3514, 1e-4);
-		close(r.tubeLength, 321.8820, 0.01);
+		close(r.tubeLength, 323.5510, 0.01);
 		close(r.embouchureCorrection, 21.0972, 1e-4);
 	});
 
 	test('hole positions for the D whistle', () => {
-		const expected = [155.7757, 172.6155, 179.5846, 201.8344, 227.7877, 246.5986, 276.9638];
+		const expected = [156.6340, 173.4907, 180.5513, 202.9216, 229.0102, 247.9054, 278.4241];
 		calculate().holePositions.forEach((x, i) => close(x, expected[i], 0.01, `hole ${i}`));
 	});
 
@@ -255,13 +279,13 @@ describe('WhistleModel.calculate', () => {
 	test('lowest hole closed: it sits at the tube end', () => {
 		const r = calculate({ holes: [5.5, 5.5, 6.4, 6.0, 5.0, 8.0, 0] });
 		assert.strictEqual(r.holePositions[6], r.tubeLength);
-		close(r.tubeLength, 321.9445, 0.01);
+		close(r.tubeLength, 323.6135, 0.01);
 	});
 
 	test('closed thumb hole takes the position of the hole below', () => {
 		const r = calculate({ holes: [5.5, 0, 6.4, 6.0, 5.0, 8.0, 7.0] });
 		assert.strictEqual(r.holePositions[1], r.holePositions[2]);
-		close(r.holePositions[1], 179.6232, 0.01);
+		close(r.holePositions[1], 180.5898, 0.01);
 	});
 
 	test('all holes closed: every hole sits at the tube end', () => {
@@ -291,7 +315,7 @@ describe('AcousticResult', () => {
 	test('halfWavelength uses the calculated speed of sound', () => {
 		const r = calculate();
 		assert.strictEqual(r.halfWavelength(440), r.soundSpeed * 0.5 / 440);
-		close(r.halfWavelength(440), 391.5267, 0.01);
+		close(r.halfWavelength(440), 393.5115, 0.01);
 	});
 });
 

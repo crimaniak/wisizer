@@ -1,5 +1,14 @@
 # Changelog
 
+## Model fixes and checks
+
+- Speed of sound: the temperature is converted to kelvin with 273.15 (the original page used 270.15, so it calculated for air 3 °C cooler than entered). At 25 °C the speed is 346.3 m/s instead of 344.5 m/s, and every length grows by about 0.5 %
+- Cutoff of the top hole: the spacing now reaches to the hole below the thumb hole, the one its position is solved against (the thumb hole is closed for its note). It used to reach to the thumb hole, which gave too high a value, or "—" when the thumb hole had no position
+- Cutoff of hole 6 when the lowest hole is closed: the spacing reaches to the tube end; it used to show "—" (NaN)
+- The end effect factor is documented: the default 0.5 × bore is larger than the textbook 0.31 × bore on purpose, because it makes up for wall friction (tooltip, legend, `acoustics.js`, README)
+- New `tools/`: export the page's designs and check them against a transfer-matrix model with wall losses (`tmm_check.py`), or solve exact positions with it (`tmm_solve.py`); the same in D for rdmd (`tmm_check.d`, `tmm_solve.d`, sharing `tmm.d`); results and references in `tools/README.md`
+- Golden fixtures regenerated (lengths and cutoffs). In inches, key 1 HB-trad no longer needs its thumb hole reduced, so the inch cap tests use key 2
+
 ## GitHub Pages
 
 - Published at https://crimaniak.github.io/wisizer/ by a workflow that runs the tests and then deploys `src/` on every push to `main`

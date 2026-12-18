@@ -37,6 +37,8 @@ src/
     tube-data.js          GENERATED from the two JSON files: npm run build:tubes
 scripts/
   build-tube-data.js      Generates tube-data.js (pages opened from disk cannot fetch JSON)
+tools/                    Checks of the acoustic model against a transfer-matrix model
+                          (Python, and D for rdmd; not used by the page; see tools/README.md)
 tests/
   acoustics.test.js       Unit tests for the acoustic model
   music.test.js           Unit tests for the pitch utilities and intonations
@@ -74,6 +76,17 @@ when a change in behaviour is intended, regenerate and review the fixture diff.
 The acoustic model in `src/assets/acoustics.js` is DOM-free: build an immutable
 `WhistleDesign` (numbers only, lengths in mm, holes indexed 0..6 from the top)
 and `WhistleModel.calculate(design)` returns an immutable `AcousticResult`.
+
+## Accuracy of the model
+
+The hole positions use Benade's finger-hole equations, as in Pete Kosel's
+Flutomat. Checked against a transfer-matrix model with wall losses
+(`tools/`), most notes come out within about ±10 cents, slightly flat; the
+thumb hole is about 15–25 cents flat. The end effect factor defaults to
+0.5 × bore, more than the textbook 0.31 × bore for a plain tube end, because
+it also makes up for the friction at the bore wall, which the equations leave
+out. Details, and the window and embouchure corrections the check does not
+cover, are in [tools/README.md](tools/README.md).
 
 ## Usage
 
